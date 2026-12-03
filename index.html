@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a8f5a">
 <title>Home Coach</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +95,9 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 #next{flex:2;background:var(--go);color:#fff}
 #result{text-align:center}
 #result .dcard div{text-align:left}
+.coach{float:right;width:84px;height:84px;margin:-6px -4px 0 8px;border-radius:18px;background:#fff}
+.big-coach{float:none;display:block;width:160px;height:160px;margin:24px auto 8px;border-radius:32px}
+.warn{background:var(--tint);color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:18px}
 .badge{width:88px;height:88px;border-radius:50%;margin:24px auto 8px;display:grid;place-items:center;font-size:48px;color:#fff;background:var(--go)}
 .badge.star{background:var(--sun)}
 .up{background:var(--sun);color:#17201b;border-radius:16px;padding:16px;margin:16px 0;font-size:20px;font-weight:800;text-align:left}
@@ -146,10 +152,10 @@ const KEY="homecoach2",GOAL=2; // GOAL: workouts a day (Mom + Dad taking turns)
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",
-  cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",kick:"Heels up to your bottom",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",
-  cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",kick:"एड़ी पीछे तक लाइए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
+ en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+  cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
+ hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+  cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
 
@@ -157,17 +163,13 @@ const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु
 const FLOOR=`<path class="prop" d="M4 64H68"/>`;
 const FIG={
  march:`<circle class="hd" cx="36" cy="12" r="6"/><path d="M36 19V62M36 40H51V57M36 25L27 37M36 25L45 35"/>`,
- kick:`<circle class="hd" cx="36" cy="12" r="6"/><path d="M36 19V62M36 40L40 52L28 46M36 25L27 37M36 25L45 35"/>`,
- jacks:`<circle class="hd" cx="36" cy="13" r="6"/><path d="M36 20V42L22 62M36 42L50 62M36 25L22 7M36 25L50 7"/>`,
- squat:`<circle class="hd" cx="40" cy="14" r="6"/><path d="M38 21L30 40L46 44L44 62M37 27L56 30"/>`,
- lunge:FLOOR+`<circle class="hd" cx="36" cy="10" r="6"/><path d="M36 17V40L50 48V62M36 40L26 52L14 60M36 24V38"/>`,
- hinge:`<circle class="hd" cx="60" cy="21" r="6"/><path d="M34 38V62M34 38L54 26M54 26L48 20"/>`,
- wall:`<path class="prop" d="M18 4V66"/><circle class="hd" cx="27" cy="12" r="6"/><path d="M26 19V40H46V62M26 25L40 32"/>`,
- push:`<path class="prop" d="M60 6V66"/><circle class="hd" cx="46" cy="16" r="6"/><path d="M43 23L24 62M41 27L50 34L60 30"/>`,
- dip:`<path class="prop" d="M6 44H26M9 44V64M23 44V64"/><circle class="hd" cx="36" cy="14" r="6"/><path d="M36 21V46H56L58 64M36 26L26 34L22 44"/>`,
- climb:FLOOR+`<circle class="hd" cx="10" cy="28" r="6"/><path d="M16 32L42 38L64 58M42 38L32 50L42 58M20 34V60"/>`,
- plank:FLOOR+`<circle class="hd" cx="10" cy="38" r="6"/><path d="M16 42L66 58M20 44V58H30"/>`,
- situp:FLOOR+`<circle class="hd" cx="18" cy="30" r="6"/><path d="M22 37L34 60L46 44L58 60M22 40L36 44"/>`
+ raise:`<circle class="hd" cx="36" cy="16" r="6"/><path d="M36 23V44L29 62M36 44L43 62M36 28L29 6M36 28L43 6"/>`,
+ squat:`<path class="prop" d="M8 44H30M10 20V64M28 44V64"/><circle class="hd" cx="40" cy="14" r="6"/><path d="M38 21L30 40L46 44L44 62M37 27L56 30"/>`,
+ punch:`<circle class="hd" cx="28" cy="12" r="6"/><path d="M28 19V42L20 62M28 42L36 62M28 26H62M28 26L20 34L27 39"/>`,
+ step:`<circle class="hd" cx="36" cy="12" r="6"/><path d="M36 19V40L16 62M36 40L56 62M36 25L27 42M36 25L45 42"/>`,
+ jacks:`<circle class="hd" cx="36" cy="13" r="6"/><path d="M36 20V42L26 62M36 42L46 62M36 25L22 7M36 25L50 7"/>`,
+ bend:`<circle class="hd" cx="25" cy="15" r="6"/><path d="M29 21L36 42L31 62M36 42L42 62M30 25L20 38M30 25L26 5"/>`,
+ hinge:`<circle class="hd" cx="60" cy="21" r="6"/><path d="M34 38V62M34 38L54 26M54 26L48 20"/>`
 };
 const fig=id=>`<svg class="fig" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">${FIG[id]}</svg>`;
 
@@ -188,87 +190,71 @@ const L2=(en,hi,n)=>[en,hi,n];
 
 // ---------- exercises ----------
 // Reps: leave rest, pass `act` (counted), come back to rest. Not reaching `ideal` = counted but flagged with `endCue`.
-// low=true: the angle drops during the move (squat); false: it rises (jacks).
-// Holds (`hold`): seconds count only while hold(lm) is true. Targets are in seconds.
-// levels: [English, Hindi, target]. Pitched at fit-enough people in their 40s.
+// low=true: the metric drops during the move (sit to stand); false: it rises (arm raise).
+// Every move is standing and low-impact (no floor, no jumping, no push-ups): pitched at parents in their 50s-60s.
+// Front-view moves need the whole body, ankles included, so waving arms close to the phone counts nothing.
+// levels: [English, Hindi, target].
+const FULL=[11,12,13,14,15,16,23,24,27,28];
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 const EX=[
- {id:"march",view:"side",sideOn:true,need:[11,23,25],en:"High knees",hi:"ऊँचे घुटने",
-  tip:{en:"March or jog on the spot, knees up to hip height.",hi:"एक जगह मार्च या जॉग, घुटने कमर तक।"},
-  levels:[L2("March","मार्च",30),L2("Brisk march","तेज़ मार्च",40),L2("Brisk march","तेज़ मार्च",50),L2("High-knee jog","घुटने ऊपर जॉग",50),L2("High-knee jog","घुटने ऊपर जॉग",60),L2("High-knee jog","घुटने ऊपर जॉग",80)],
-  // ponytail: one state machine on the higher knee; fast jogging can merge two lifts. Per-leg machines if it undercounts.
-  low:true,rest:150,act:140,ideal:125,endCue:"knee",
+ {id:"march",view:"side",sideOn:true,need:[11,23,25],en:"March on the spot",hi:"एक जगह मार्च",
+  tip:{en:"March in place, lift each knee up towards hip height.",hi:"एक जगह मार्च करें, घुटना कमर की ओर उठाएँ।"},
+  levels:[L2("Easy march","आराम से मार्च",20),L2("March","मार्च",30),L2("March","मार्च",40),L2("Brisk march","तेज़ मार्च",40),L2("Brisk march","तेज़ मार्च",50),L2("Brisk march","तेज़ मार्च",60)],
+  // ponytail: one state machine on the higher knee; fast marching can merge two lifts. Per-leg machines if it undercounts.
+  low:true,rest:155,act:145,ideal:130,endCue:"knee",
   metric:(lm,w)=>both(lm,w,11,23,25),
   live:lm=>lean(lm[11],lm[23])>25?"tall":null},
- {id:"squat",view:"side",sideOn:true,need:[11,23,25,27],en:"Squat",hi:"स्क्वाट",
-  tip:{en:"Feet hip-width, sit back like into a chair, stand up.",hi:"पैर कमर जितने खुले, कुर्सी की तरह पीछे बैठें, फिर उठें।"},
-  levels:[L2("Chair squat","कुर्सी स्क्वाट",12),L2("Squat","स्क्वाट",12),L2("Squat","स्क्वाट",16),L2("Squat","स्क्वाट",20),L2("Squat, 3 s down","स्क्वाट, 3 सेकंड में नीचे",12),L2("Squat","स्क्वाट",30)],
-  low:true,rest:155,act:130,ideal:115,endCue:"low",
+ {id:"raise",view:"front",need:FULL,en:"Arm raise",hi:"हाथ ऊपर",
+  tip:{en:"Raise both arms up over your head, then lower them to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर नीचे लाएँ।"},
+  levels:[L2("Arm raise","हाथ ऊपर",10),L2("Arm raise","हाथ ऊपर",14),L2("Arm raise","हाथ ऊपर",18),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",12),L2("Arm raise","हाथ ऊपर",24),L2("Holding water bottles","पानी की बोतल लेकर",16)],
+  low:false,rest:40,act:120,ideal:150,endCue:"higher",
+  metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
+  live:()=>null},
+ {id:"squat",view:"side",sideOn:true,need:[11,23,25,27],en:"Sit to stand",hi:"कुर्सी से उठना-बैठना",
+  tip:{en:"Sit down on a chair and stand up again. Try not to use your hands.",hi:"कुर्सी पर बैठें और फिर खड़े हों। हाथों का सहारा न लें।"},
+  levels:[L2("Hands on knees if needed","ज़रूरत हो तो घुटनों पर हाथ",6),L2("No hands","बिना हाथ",8),L2("No hands","बिना हाथ",10),L2("No hands","बिना हाथ",12),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",10),L2("No hands","बिना हाथ",15)],
+  low:true,rest:155,act:130,ideal:110,endCue:"low",
   metric:lm=>{const[h,k,a]=side(lm,[23,25,27]);return ang(h,k,a)},
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>65?"chest":null}},
- {id:"push",view:"side",sideOn:true,need:[11,13,15,23,25],en:"Push-up",hi:"पुश-अप",
-  tip:{en:"Body straight from head to knees. Lower your chest, push back.",hi:"सिर से घुटनों तक शरीर सीधा। सीना नीचे, फिर ऊपर।"},
-  levels:[L2("Kitchen counter","किचन स्लैब पर",12),L2("Kitchen counter","किचन स्लैब पर",16),L2("Knee push-up","घुटनों पर पुश-अप",10),L2("Knee push-up","घुटनों पर पुश-अप",15),L2("Full push-up","पूरा पुश-अप",8),L2("Full push-up","पूरा पुश-अप",15)],
-  low:true,rest:150,act:125,ideal:110,endCue:"bend",
-  metric:lm=>{const[s,e,w]=side(lm,[11,13,15]);return ang(s,e,w)},
-  // shoulder-hip-knee, so knee push-ups are judged the same way as full ones.
-  live:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)<155?"straight":null}},
- {id:"jacks",view:"front",need:[11,12,13,14,15,16,23,24],en:"Jumping jack",hi:"जंपिंग जैक",
-  tip:{en:"Arms up overhead as your feet go wide.",hi:"पैर खोलते समय हाथ सिर के ऊपर।"},
-  levels:[L2("Step jack, no jump","स्टेप जैक, बिना कूदे",20),L2("Jumping jack","जंपिंग जैक",20),L2("Jumping jack","जंपिंग जैक",30),L2("Jumping jack","जंपिंग जैक",40),L2("Jumping jack","जंपिंग जैक",50),L2("Jumping jack","जंपिंग जैक",60)],
+ {id:"punch",view:"front",need:FULL,en:"Punches",hi:"मुक्के",
+  tip:{en:"Fists up by your chin. Punch straight out, one arm then the other.",hi:"मुट्ठी ठोड़ी के पास। एक-एक हाथ से सीधा मुक्का मारें।"},
+  levels:[L2("Slow punches","धीरे मुक्के",20),L2("Punches","मुक्के",30),L2("Punches","मुक्के",40),L2("Fast punches","तेज़ मुक्के",40),L2("Fast punches","तेज़ मुक्के",50),L2("Fast punches","तेज़ मुक्के",60)],
+  // Arms point at the phone, so 2D elbow angles foreshorten: use 3D world landmarks when there are any.
+  // ponytail: one machine on the straighter arm; overlapping punches can merge. Per-arm machines if it undercounts.
+  low:false,rest:115,act:140,ideal:155,endCue:"reach",
+  metric:(lm,w)=>w?Math.max(ang3(w[11],w[13],w[15]),ang3(w[12],w[14],w[16])):Math.max(ang(lm[11],lm[13],lm[15]),ang(lm[12],lm[14],lm[16])),
+  live:()=>null},
+ {id:"step",view:"front",need:FULL,en:"Side steps",hi:"साइड स्टेप",
+  tip:{en:"Step one foot out to the side and back, then the other. Swing your arms.",hi:"एक पैर बगल में रखें और वापस लाएँ, फिर दूसरा। हाथ भी चलाएँ।"},
+  levels:[L2("Side steps","साइड स्टेप",16),L2("Side steps","साइड स्टेप",24),L2("Side steps","साइड स्टेप",30),L2("Brisk side steps","तेज़ साइड स्टेप",30),L2("Brisk side steps","तेज़ साइड स्टेप",40),L2("Brisk side steps","तेज़ साइड स्टेप",50)],
+  // Feet apart as a share of hip width (x100): ~100 together, 230+ on a wide step. Hips too narrow = turned sideways, read as rest.
+  low:false,rest:140,act:190,ideal:230,endCue:"wide",
+  metric:lm=>{const hw=Math.abs(lm[23].x-lm[24].x);return hw<.03?100:100*Math.abs(lm[27].x-lm[28].x)/hw},
+  live:()=>null},
+ {id:"jacks",view:"front",need:FULL,en:"Step jacks",hi:"स्टेप जैक",
+  tip:{en:"No jumping: step one foot out as both arms go up overhead, then back.",hi:"बिना कूदे: एक पैर बगल में, दोनों हाथ सिर के ऊपर, फिर वापस।"},
+  levels:[L2("Step jacks","स्टेप जैक",12),L2("Step jacks","स्टेप जैक",16),L2("Step jacks","स्टेप जैक",20),L2("Brisk step jacks","तेज़ स्टेप जैक",20),L2("Brisk step jacks","तेज़ स्टेप जैक",26),L2("Brisk step jacks","तेज़ स्टेप जैक",32)],
   low:false,rest:50,act:120,ideal:140,endCue:"higher",
   metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
   live:()=>null},
- {id:"lunge",view:"side",sideOn:true,need:[11,23,25,27],en:"Reverse lunge",hi:"रिवर्स लंज",
-  tip:{en:"Step one foot back, bend both knees, step in. Swap legs.",hi:"एक पैर पीछे, दोनों घुटने मोड़ें, वापस आएँ। पैर बदलें।"},
-  levels:[L2("Holding a chair","कुर्सी पकड़कर",10),L2("No chair","बिना कुर्सी",10),L2("No chair","बिना कुर्सी",14),L2("No chair","बिना कुर्सी",18),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",12),L2("No chair","बिना कुर्सी",24)],
-  low:true,rest:160,act:125,ideal:105,endCue:"lunge",
-  metric:lm=>Math.min(ang(lm[23],lm[25],lm[27]),ang(lm[24],lm[26],lm[28])),
-  live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>30?"tall":null}},
- {id:"plank",view:"floor",sideOn:true,need:[11,23,25],en:"Plank",hi:"प्लैंक",
-  tip:{en:"On your forearms, body in one straight line. Hold.",hi:"कोहनियों पर, शरीर एक सीधी रेखा में। रुकिए।"},
-  levels:[L2("Knee plank","घुटनों पर प्लैंक",20),L2("Knee plank","घुटनों पर प्लैंक",30),L2("Plank","प्लैंक",20),L2("Plank","प्लैंक",30),L2("Plank","प्लैंक",45),L2("Plank","प्लैंक",60)],
-  endCue:"straight",
-  // Straight (shoulder-hip-knee) and lying flat (shoulder-knee line under 40° from level). Knees used so knee planks count too.
-  hold:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)>150&&Math.abs(k.y-s.y)<Math.abs(k.x-s.x)*AR*.84}},
- {id:"kick",view:"side",sideOn:true,need:[23,25,27],en:"Butt kicks",hi:"बट किक",
-  tip:{en:"Jog on the spot, kick your heels up behind you.",hi:"एक जगह जॉग, एड़ियाँ पीछे ऊपर तक।"},
-  levels:[L2("Butt kicks","बट किक",30),L2("Butt kicks","बट किक",40),L2("Butt kicks","बट किक",50),L2("Fast butt kicks","तेज़ बट किक",50),L2("Fast butt kicks","तेज़ बट किक",60),L2("Fast butt kicks","तेज़ बट किक",80)],
-  low:true,rest:140,act:95,ideal:70,endCue:"kick",
-  metric:(lm,w)=>both(lm,w,23,25,27),
+ {id:"bend",view:"front",need:FULL,en:"Side bend",hi:"बगल में झुकना",
+  tip:{en:"Feet apart, one hand up. Lean slowly to the side and come back. Swap sides.",hi:"पैर खुले, एक हाथ ऊपर। धीरे बगल में झुकें और सीधे हों। फिर दूसरी ओर।"},
+  levels:[L2("Side bend","बगल में झुकना",8),L2("Side bend","बगल में झुकना",12),L2("Side bend","बगल में झुकना",16),L2("Both hands up","दोनों हाथ ऊपर",12),L2("Both hands up","दोनों हाथ ऊपर",16),L2("Both hands up","दोनों हाथ ऊपर",20)],
+  // Torso tilt from vertical, shoulders' middle over hips' middle, either side.
+  low:false,rest:7,act:16,ideal:22,endCue:"side",
+  metric:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24])),
   live:()=>null},
- {id:"dip",view:"side",sideOn:true,need:[11,13,15],en:"Chair dip",hi:"कुर्सी डिप",
-  tip:{en:"Hands on a sturdy chair behind you. Bend your elbows, push up.",hi:"पीछे मज़बूत कुर्सी पर हाथ। कोहनी मोड़ें, फिर ऊपर।"},
-  levels:[L2("Knees bent","घुटने मोड़कर",8),L2("Knees bent","घुटने मोड़कर",12),L2("Knees bent","घुटने मोड़कर",15),L2("Legs straight","पैर सीधे",10),L2("Legs straight","पैर सीधे",14),L2("Legs straight","पैर सीधे",18)],
-  low:true,rest:150,act:120,ideal:100,endCue:"bend",
-  metric:lm=>{const[s,e,w]=side(lm,[11,13,15]);return ang(s,e,w)},
-  live:()=>null},
- {id:"climb",view:"floor",sideOn:true,need:[11,23,25],en:"Mountain climber",hi:"माउंटेन क्लाइंबर",
-  tip:{en:"Push-up position, drive one knee to your chest, swap.",hi:"पुश-अप की स्थिति, एक घुटना सीने तक, फिर दूसरा।"},
-  levels:[L2("Slow","धीरे",16),L2("Slow","धीरे",20),L2("Mountain climber","माउंटेन क्लाइंबर",20),L2("Mountain climber","माउंटेन क्लाइंबर",30),L2("Fast","तेज़",40),L2("Fast","तेज़",50)],
-  low:true,rest:150,act:125,ideal:105,endCue:"climb",
-  metric:(lm,w)=>both(lm,w,11,23,25),
-  live:()=>null},
- {id:"wall",view:"side",sideOn:true,need:[11,23,25,27],en:"Wall sit",hi:"वॉल सिट",
-  tip:{en:"Back flat on a wall, slide down until knees are bent. Hold.",hi:"पीठ दीवार से लगाकर नीचे खिसकें, घुटने मुड़े रहें। रुकिए।"},
-  levels:[L2("Wall sit","वॉल सिट",20),L2("Wall sit","वॉल सिट",30),L2("Wall sit","वॉल सिट",40),L2("Wall sit","वॉल सिट",50),L2("Wall sit","वॉल सिट",60),L2("Wall sit","वॉल सिट",90)],
-  endCue:"wall",
-  hold:lm=>{const[s,h,k,a]=side(lm,[11,23,25,27]),kn=ang(h,k,a),hp=ang(s,h,k);return kn>60&&kn<125&&hp>60&&hp<135}},
- {id:"hinge",view:"side",sideOn:true,need:[11,23,25],en:"Hip hinge",hi:"हिप हिंज",
-  tip:{en:"Knees soft, back flat, push hips back and bend forward. Stand up.",hi:"घुटने हल्के मुड़े, पीठ सीधी, कमर पीछे करके आगे झुकें। फिर सीधे।"},
-  levels:[L2("Hands on hips","हाथ कमर पर",10),L2("Hands on hips","हाथ कमर पर",14),L2("Hands behind head","हाथ सिर के पीछे",12),L2("Hands behind head","हाथ सिर के पीछे",16),L2("Holding water bottles","पानी की बोतल लेकर",14),L2("Holding water bottles","पानी की बोतल लेकर",20)],
-  low:true,rest:160,act:135,ideal:115,endCue:"hinge",
-  metric:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)},
-  live:()=>null},
- {id:"situp",view:"floor",sideOn:true,need:[11,23,25],en:"Sit-up",hi:"सिट-अप",
-  tip:{en:"On your back, knees bent. Sit all the way up, lower slowly.",hi:"पीठ के बल, घुटने मोड़कर। पूरा ऊपर उठें, धीरे नीचे।"},
-  levels:[L2("Arms reaching forward","हाथ आगे करके",8),L2("Arms reaching forward","हाथ आगे करके",12),L2("Arms crossed","हाथ सीने पर",10),L2("Arms crossed","हाथ सीने पर",14),L2("Hands behind head","हाथ सिर के पीछे",12),L2("Hands behind head","हाथ सिर के पीछे",18)],
-  // ponytail: lying ~130°, sitting up ~60° by geometry; not yet checked on a real person. Tune rest/act if it miscounts.
-  low:true,rest:115,act:90,ideal:75,endCue:"situp",
+ {id:"hinge",view:"side",sideOn:true,need:[11,23,25],en:"Bow forward",hi:"आगे झुकना",
+  tip:{en:"Knees soft, back flat, push hips back and bow forward. Stand up tall.",hi:"घुटने हल्के मुड़े, पीठ सीधी, कमर पीछे करके आगे झुकें। फिर सीधे खड़े हों।"},
+  levels:[L2("Hands on hips","हाथ कमर पर",8),L2("Hands on hips","हाथ कमर पर",10),L2("Hands on hips","हाथ कमर पर",12),L2("Hands behind head","हाथ सिर के पीछे",10),L2("Hands behind head","हाथ सिर के पीछे",14),L2("Holding water bottles","पानी की बोतल लेकर",14)],
+  low:true,rest:160,act:140,ideal:120,endCue:"hinge",
   metric:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)},
   live:()=>null}
 ];
-const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
-const DEFAULT_ON=["march","squat","push","jacks","lunge","plank","climb"];
+// Retired in Dec 2026 (too hard for them): kept only so old history still shows names.
+const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["lunge","Reverse lunge","रिवर्स लंज"],["situp","Sit-up","सिट-अप"]];
+const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:h?()=>0:undefined,old:1}]),...EX.map(e=>[e.id,e])]);
+const DEFAULT_ON=["march","raise","squat","punch","step","jacks","bend"];
 
 // ---------- storage ----------
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
@@ -283,7 +269,8 @@ if(!S){
  try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}
 }
 if(!S||typeof S.data!="object"||!S.data||!T[S.lang])S={lang:S?.lang in T?S.lang:"en",data:{}};
-S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]);if(!S.on.length)S.on=[...DEFAULT_ON];
+if((S.v??0)<4)S.on=[...DEFAULT_ON]; // Dec 2026: new gentle exercise set replaces the old picks
+S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
 S.rounds=[1,2,3].includes(S.rounds)?S.rounds:2;
 S.sessions??=[];
 // Each session lists what was done in it. Older sessions didn't: attach the sets saved within 5 s of them,
@@ -295,14 +282,21 @@ if(S.v!=3){
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
  S.v=3;
 }
+S.v=4;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 navigator.storage?.persist?.().catch(()=>{});
 save(); // keep the merged/migrated store
 // Tell the nudge bot (nudge.py) today's workout is done so the reminders stop. Single-exercise practice
 // doesn't count, same as the daily goal. Retried on every open until it gets through.
 const DONE_TOPIC="hc-done-cI0WB6i7RtS5";
-function pingDone(){if(S.pinged==today()||!S.sessions.some(s=>s.d==today()&&s.w!==false))return;
- fetch("https://ntfy.sh/"+DONE_TOPIC,{method:"POST",body:"done "+today()}).then(r=>{if(r.ok){S.pinged=today();save()}}).catch(()=>{})}
+// A workout counts toward the goal and streak; practice (w:false) does not. Old sessions have no flag and count.
+const counted=s=>s.w!==false;
+function streakNow(){
+ // Counts back from today, or from yesterday so the streak isn't 0 before today's workout.
+ const days=new Set(S.sessions.filter(counted).map(s=>s.d)),DAY=864e5;let n=0,d=Date.now();
+ if(!days.has(ymd(d)))d-=DAY;while(days.has(ymd(d))){n++;d-=DAY}return n}
+function pingDone(){if(S.pinged==today()||!S.sessions.some(s=>s.d==today()&&counted(s)))return;
+ fetch("https://ntfy.sh/"+DONE_TOPIC,{method:"POST",body:`done ${today()} ${streakNow()}`}).then(r=>{if(r.ok){S.pinged=today();save()}}).catch(()=>{})}
 const L=()=>T[S.lang];
 const prog=id=>S.data[id]??={level:0,log:[]};
 const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1}};
@@ -326,14 +320,14 @@ function show(id){for(const s of["home","place","cam","result"])$(s).hidden=s!=i
 function home(){
  show("home");const t=L();document.documentElement.lang=S.lang;
  $("hello").textContent=t.hello;
- const days=new Set(S.sessions.map(s=>s.d)),p=plan();
- // A workout counts toward the daily goal; single-exercise practice (w:false) does not. Old sessions have no flag and count.
- const nOn=day=>S.sessions.filter(s=>s.d==day&&s.w!==false).length,n=nOn(today());
+ const p=plan(),nOn=day=>S.sessions.filter(s=>s.d==day&&counted(s)).length,n=nOn(today());
+ // Coach mood, same as the phone nudges: happy once done, crosser as the day runs out.
+ const h=new Date().getHours(),mood=n?1:h<13?1:h<17?2:h<19?3:4;
  // ponytail: ~70 s per set (work + getting into position); measure real sessions if this is far off.
- $("today").innerHTML=`<div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),p.length)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
+ $("today").innerHTML=`<img class="coach" src="mascot/${mood}.png" alt="" width="84" height="84"><div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),p.length)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
  $("go").onclick=()=>place(p);
  // Progress: streak counts back from today (or yesterday, so the streak isn't 0 before today's workout).
- const DAY=864e5;let streak=0,d=Date.now();if(!days.has(ymd(d)))d-=DAY;while(days.has(ymd(d))){streak++;d-=DAY}
+ const DAY=864e5,streak=streakNow();
  const wk=[...Array(7)].map((_,i)=>ymd(Date.now()-i*DAY));
  $("h-prog").textContent=t.prog;
  $("stats").innerHTML=[[`${n}/${GOAL}`,t.nToday],[streak,t.streak],[wk.reduce((a,x)=>a+nOn(x),0),t.nWeek]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
@@ -492,7 +486,7 @@ function step(lm,w){
  draw(lm,R.state=="move"&&R.bad?"#d9480f":"#0a8f5a");
  if(!R.live)return;
  const past=(a,b)=>ex.low?a<b:a>b;
- if(R.state=="rest"&&past(m,ex.low?ex.rest-8:ex.rest+8)){R.state="move";R.ext=m;R.bad=false;R.liveN=0;R.why=null}
+ if(R.state=="rest"&&past(m,ex.low?ex.rest-8:ex.rest+8)){R.state="move";R.ext=m;R.bad=false;R.liveN=0;R.why=null;R.ms=now}
  if(R.state!="move")return;
  R.ext=ex.low?Math.min(R.ext,m):Math.max(R.ext,m);
  // A form fault must hold 5 frames before it marks the rep.
@@ -500,6 +494,8 @@ function step(lm,w){
  if(R.liveN>=5&&!R.bad){R.bad=true;R.why=f;say(cue(f,"bad"))}
  if(!past(ex.rest,m))return; // not back at rest yet
  R.state="rest";
+ // Under 0.3 s is a twitch or a flailing arm, not a rep.
+ if(now-R.ms<300)return;
  if(!past(R.ext,ex.act)){say(cue(ex.endCue,"bad"));return} // too small to count
  if(!past(R.ext,ex.ideal)){R.bad=true;R.why??=ex.endCue}
  R.reps++;if(!R.bad)R.good++;
@@ -521,14 +517,19 @@ function finish(){
   const x=per[R.ex.id]??={ex:R.ex,reps:0,good:0,target:0,all:true};x.reps+=R.reps;x.good+=R.good;x.target+=R.target;
   if(R.reps<R.target||stars(R.good,R.reps)<3)x.all=false}
  // Log every real attempt: any reps counted, or a minute or more spent (camera may have missed the reps).
+ // It counts as today's workout (goal, streak, stops the nudges) only with half the planned reps or more,
+ // so standing still and tapping End, or skipping through with Next, is history only.
  const secs=w.t0?Math.round((Date.now()-w.t0)/1000):0;
- if(w.t0&&(w.done.some(R=>R.reps)||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs:Math.round((Date.now()-w.t0)/1000),w:w.ids.length>1,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good}))});
+ const planned=w.ids.reduce((a,id)=>a+lvl(EXM[id]).reps,0),got=w.done.reduce((a,R)=>a+R.reps,0);
+ const real=w.ids.length>1&&got>=planned/2;
+ if(w.t0&&(got||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good}))});
  // Level up when every set of that exercise hit its target with 3 stars.
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
  save();pingDone();
  const full=w.i>=w.ids.length;show("result");
- $("result").innerHTML=`<div class="badge ${ups.length?"star":""}">${ups.length?"★":"✓"}</div><h1>${full?t.finished:t.short}</h1>
+ $("result").innerHTML=`<img class="coach big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="160" height="160"><h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
+ ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
  ${w.t0?`<p class="soft">${clock(Math.round((Date.now()-w.t0)/1000))}</p>`:""}
  <div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps))}</span></span></div>`).join("")||`<p class="soft">—</p>`}</div>
  ${ups.length?`<div class="up">${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e)}`).join("<br>")}</div>`:`<p style="margin:16px 0">${t.keep}</p>`}
@@ -537,6 +538,7 @@ function finish(){
  $("back").onclick=home;
 }
 home();
+navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
