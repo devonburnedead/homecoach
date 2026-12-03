@@ -2,7 +2,7 @@
   "name": "homecoach",
   "private": true,
   "scripts": {
-    "web": "rm -rf www && mkdir www && cp -r index.html manifest.json sw.js icon-192.png icon-512.png mascot www/",
+    "web": "rm -rf www && mkdir www && cp -r index.html manifest.json sw.js icon-192.png icon-512.png mascot vendor www/",
     "apk": "npm run web && npx cap sync android && cd android && ./gradlew -q assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../homecoach.apk"
   },
   "dependencies": {

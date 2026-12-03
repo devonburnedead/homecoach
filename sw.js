@@ -1,6 +1,6 @@
 // Offline and fast starts. CDN files (pose model, wasm, fonts) never change at a given URL: cache first.
 // The app's own files: network first so updates land at once, cache when offline.
-const C = "hc-v1";
+const C = "hc-v2"; // bump when cached app files must be refreshed
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(clients.claim()));
 const put = (req, res) => { if (res.ok || res.type == "opaque") { const c = res.clone(); caches.open(C).then(x => x.put(req, c)) } return res };
