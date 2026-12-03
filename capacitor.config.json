@@ -1,0 +1,6 @@
+{
+  "appId": "com.devon.homecoach",
+  "appName": "Home Coach",
+  "webDir": "www",
+  "android": { "webContentsDebuggingEnabled": true }
+}

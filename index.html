@@ -159,9 +159,9 @@ const KEY="homecoach2",GOAL=2; // GOAL: workouts a day (Mom + Dad taking turns)
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you on this phone every 2 hours until the day's workout is done.",install:"Put Home Coach on the home screen",getNtfy:"Get the free ntfy app",remindOn:"Turn on reminders",remindL:"Reminders (needs the ntfy app)",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+ en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",install:"Put Home Coach on the home screen",getNtfy:"Get the free ntfy app",remindOn:"Turn on reminders",getApp:"Get the Android app",remindL:"Reminders (needs the ntfy app)",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
   cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में इस फ़ोन पर याद दिलाएगा।",install:"Home Coach को होम स्क्रीन पर रखें",getNtfy:"मुफ़्त ntfy ऐप लें",remindOn:"याद दिलाना चालू करें",remindL:"याद दिलाना (ntfy ऐप चाहिए)",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+ hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",install:"Home Coach को होम स्क्रीन पर रखें",getNtfy:"मुफ़्त ntfy ऐप लें",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remindL:"याद दिलाना (ntfy ऐप चाहिए)",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
   cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
@@ -322,15 +322,68 @@ let lastSay=0;
 function say(t,force){if(!force&&Date.now()-lastSay<3000)return;lastSay=Date.now();try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch{}}
 function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").className=cls||"";return t}
 
+// ---------- native reminders (Android app) ----------
+// In the Android app the phone schedules its own reminders: no server, no internet needed.
+// Every open and every workout cancels and reschedules the next 7 days. A reminder can only fire if the
+// app wasn't opened since it was set, so a reminder on a later day means no workout happened in between.
+const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null;
+const SLOTS=[9,11,13,15,17,19,21];
+// One per slot, angrier as the day goes: [channel, mascot mood, en title, en text, hi title, hi text]
+const NAG=[
+ ["gentle",1,"Good morning!","Today's workout is only about 15 minutes. Shall we start?","सुप्रभात!","आज का व्यायाम बस 15 मिनट का है। चलिए शुरू करें?"],
+ ["gentle",1,"The coach is waiting","No workout yet today. Find 15 minutes.","कोच इंतज़ार कर रहा है","आज अभी तक व्यायाम नहीं हुआ। 15 मिनट निकालिए।"],
+ ["firm",2,"Hmm… workout?","It's afternoon. Before lunch or after, but today.","हम्म… व्यायाम?","दोपहर हो गई। खाने से पहले या बाद में, पर आज ज़रूर।"],
+ ["firm",2,"Still nothing?","I'm counting. Workouts today: 0. Not good.","अभी भी नहीं?","मैं गिन रहा हूँ। आज 0 व्यायाम। ये ठीक नहीं है।"],
+ ["angry",3,"That's enough","Pick up the phone and start the workout. Now.","बस, बहुत हो गया","फ़ोन उठाइए, व्यायाम शुरू कीजिए। अभी।"],
+ ["angry",4,"The coach is angry","The whole day is gone. No excuses, just 15 minutes.","कोच नाराज़ है","पूरा दिन निकल गया। बहाने नहीं, सिर्फ़ 15 मिनट।"],
+ ["angry",4,"Last chance","The day is almost over. Work out now, or I'll be back tomorrow.","आख़िरी मौका","आज का दिन ख़त्म होने वाला है। अभी व्यायाम कीजिए, वरना कल फिर याद दिलाऊँगा।"]
+];
+const BROKE=["sad",5,"Your streak broke",n=>`No workout yesterday, and your ${n}-day streak is gone. That's OK, let's start again today.`,"लड़ी टूट गई",n=>`कल व्यायाम नहीं हुआ और ${n} दिन की लड़ी टूट गई। कोई बात नहीं, आज से फिर शुरू करते हैं।`];
+const QUIT=["sad",5,"These reminders aren't working","So I'll stop sending them for now. Open the app any time and I'll be back.","याद दिलाना काम नहीं कर रहा","इसलिए अभी के लिए बंद कर रहा हूँ। ऐप खोलिए, मैं फिर से याद दिलाऊँगा।"];
+const RISK={en:n=>` 🔥 Your ${n}-day streak is on the line!`,hi:n=>` 🔥 ${n} दिन की लड़ी दाँव पर है!`};
+const CHANNELS=[["gentle","Gentle reminders",3],["firm","Firm reminders",4],["angry","Angry reminders",4],["sad","Streak news",4]];
+// Plan from today's state. gap = days since the last workout (opening the app counts as a fresh start).
+function remindPlan(now=new Date()){
+ const out=[],done=S.sessions.some(s=>s.d==today()&&counted(s)),st=streakNow(),hi=S.lang=="hi",last=done?0:-1;
+ const add=(d,hr,[ch,mood,et,eb,ht,hb],n,extra="")=>{const at=new Date(now);at.setDate(at.getDate()+d);at.setHours(hr,0,0,0);
+  const b=hi?hb:eb;
+  if(at>now)out.push({id:d*10+SLOTS.indexOf(hr)+1,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,
+   schedule:{at,allowWhileIdle:true},channelId:"coach_"+ch,smallIcon:"ic_stat_coach",largeIcon:"coach"+mood,iconColor:"#0a8f5a"})};
+ for(let d=0;d<7;d++){
+  const gap=d-last;
+  if(gap<1)continue;              // today is already done
+  if(gap==4){add(d,11,QUIT);break} // three ignored days: say so once and go quiet, like Duolingo
+  SLOTS.forEach((hr,i)=>{
+   if(i==0&&gap==2&&st>=2)return add(d,hr,BROKE,st);
+   add(d,hr,NAG[i],0,gap==1&&st?RISK[S.lang](st):"")});
+ }
+ return out;
+}
+async function reschedule(){
+ if(!LN||!S.remind)return;
+ try{
+  for(const[id,name,importance]of CHANNELS)await LN.createChannel({id:"coach_"+id,name,importance,sound:`coach_${id}.ogg`,vibration:true,visibility:1});
+  const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
+  await LN.schedule({notifications:remindPlan()});
+ }catch(e){console.warn("reminders",e)}
+}
+async function enableReminders(){
+ try{const r=await LN.requestPermissions();if(r.display!="granted")return}catch{return}
+ S.remind=1;save();await reschedule();home();
+}
+
 // ---------- install + reminders ----------
 // Reminders come from nudge.py through the ntfy app (an installed app, so they arrive with this page closed).
 // The ntfy:// link opens that app already subscribed to our topic.
+const APK="https://github.com/devonburnedead/homecoach/releases/latest/download/homecoach.apk";
 const NUDGE_LINK="ntfy://ntfy.sh/hc-fqY63yH7AITQ?display=Home+Coach",NTFY_STORE="https://play.google.com/store/apps/details?id=io.heckel.ntfy";
 let installEv=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;if(!$("home").hidden)home()});
 addEventListener("appinstalled",()=>{installEv=null;if(!$("home").hidden)home()});
 function setup(){
  const t=L(),el=$("setup");el.hidden=!!S.remind;if(S.remind)return;
+ if(LN){el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p><button class="big" id="remind">${t.remindOn}</button>`;$("remind").onclick=enableReminders;return}
+ el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p><a class="big" href="${APK}">${t.getApp}</a>`;return;
  el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p>${installEv?`<button class="btn" id="inst">1. ${t.install}</button>`:""}<a class="btn" href="${NTFY_STORE}" target="_blank" rel="noopener">${installEv?2:1}. ${t.getNtfy}</a><a class="big" id="remind" href="${NUDGE_LINK}">${installEv?3:2}. ${t.remindOn}</a>`;
  if(installEv)$("inst").onclick=async()=>{installEv.prompt();await installEv.userChoice.catch(()=>{});installEv=null;home()};
  $("remind").onclick=()=>{S.remind=1;save();setTimeout(home,500)};
@@ -409,7 +462,7 @@ async function openCam(){
 }
 // Keep the screen on: Android dims after ~30 s without a touch and the camera stops.
 async function wake(){try{wl=await navigator.wakeLock?.request("screen")}catch{wl=null}}
-document.addEventListener("visibilitychange",()=>{if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!W)reschedule();if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
 // Phone back button mid-workout: save and show results instead of leaving the app.
 addEventListener("popstate",()=>{if(W)$("quit").click()});
 
@@ -549,7 +602,7 @@ function finish(){
  // Level up when every set of that exercise hit its target with 3 stars.
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
- save();pingDone();
+ save();pingDone();reschedule();
  const full=w.i>=w.ids.length;show("result");
  $("result").innerHTML=`<img class="coach big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="160" height="160"><h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
  ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
@@ -561,7 +614,8 @@ function finish(){
  $("back").onclick=home;
 }
 home();
-navigator.serviceWorker?.register("sw.js").catch(()=>{});
+if(LN)LN.checkPermissions().then(r=>{if(r.display=="granted"&&!S.remind){S.remind=1;save();home()}reschedule()}).catch(()=>{});
+if(!LN)navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Home Coach</string>
+    <string name="title_activity_main">Home Coach</string>
+    <string name="package_name">com.devon.homecoach</string>
+    <string name="custom_url_scheme">com.devon.homecoach</string>
+</resources>
