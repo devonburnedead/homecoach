@@ -444,6 +444,7 @@ async function getModel(){
 }
 // ?video=<url> plays a recorded clip instead of the camera: lets tests run the real counting on real bodies.
 const TESTVID=new URLSearchParams(location.search).get("video");
+const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;let lastDet=0;
 async function openCam(){
  if(TESTVID){const v=$("vid");v.src=TESTVID;v.muted=true;v.classList.remove("mirror");$("cv").classList.remove("mirror");await v.play();return}
  stream?.getTracks().forEach(t=>t.stop());
@@ -520,7 +521,8 @@ function draw(lm,color){
 // `g` retires the loop from an earlier workout: its pending frame callback would otherwise run a second loop.
 function tick(g){
  if(!W||g!=loop)return;const v=$("vid");
- if(v.readyState>=2&&landmarker){
+ // Test mode &fps=N: detect at most N times a second, to check counting on slow phones.
+ if(v.readyState>=2&&landmarker&&!(TESTFPS&&performance.now()-lastDet<1000/TESTFPS)){lastDet=performance.now();
   AR=v.videoWidth/v.videoHeight;
   try{const r=landmarker.detectForVideo(v,performance.now());step(r.landmarks?.[0],r.worldLandmarks?.[0])}
   catch(e){
@@ -531,7 +533,7 @@ function tick(g){
  const nx=()=>tick(g);v.requestVideoFrameCallback?v.requestVideoFrameCallback(nx):requestAnimationFrame(nx);
 }
 function step(lm,w){
- const R=run,ex=R.ex,now=performance.now(),dt=R.lt?Math.min((now-R.lt)/1000,.25):0;R.lt=now;
+ const R=run,ex=R.ex,now=performance.now(),gap=R.lt?(now-R.lt)/1000:0,dt=Math.min(gap,.25);R.lt=now;
  if(!lm||!vis(lm,ex)){
   draw(lm,"#888");
   // Only react after ~20 lost frames, so one bad frame doesn't reset or nag.
@@ -549,7 +551,9 @@ function step(lm,w){
   }else if(R.outN>=30)say(cue(ex.endCue,"bad"));
   return;
  }
- const raw=ex.metric(lm,w);R.smooth=R.smooth==null?raw:R.smooth*.6+raw*.4;const m=R.smooth;
+ // Smoothing by time, not by frame: 80 ms time constant. ~0.35 new per frame at 30 fps, nearly raw at 4 fps,
+ // so slow phones don't flatten each rep below the counting line (measured: 4 fps step jacks went 8 -> 2).
+ const raw=ex.metric(lm,w),k=1-Math.exp(-gap/.08);R.smooth=R.smooth==null||!gap?raw:R.smooth+(raw-R.smooth)*k;const m=R.smooth;
  if(TESTVID&&R.live)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),R.state[0]]);
  draw(lm,R.state=="move"&&R.bad?"#d9480f":"#0a8f5a");
  if(!R.live)return;
