@@ -298,6 +298,11 @@ if(S.v!=3){
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 navigator.storage?.persist?.().catch(()=>{});
 save(); // keep the merged/migrated store
+// Tell the nudge bot (nudge.py) today's workout is done so the reminders stop. Single-exercise practice
+// doesn't count, same as the daily goal. Retried on every open until it gets through.
+const DONE_TOPIC="hc-done-cI0WB6i7RtS5";
+function pingDone(){if(S.pinged==today()||!S.sessions.some(s=>s.d==today()&&s.w!==false))return;
+ fetch("https://ntfy.sh/"+DONE_TOPIC,{method:"POST",body:"done "+today()}).then(r=>{if(r.ok){S.pinged=today();save()}}).catch(()=>{})}
 const L=()=>T[S.lang];
 const prog=id=>S.data[id]??={level:0,log:[]};
 const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1}};
@@ -305,6 +310,7 @@ const unit=e=>e.hold?L().secs:L().reps;
 // Local date, not UTC: a 5 a.m. IST workout belongs to today.
 const ymd=ms=>{const t=new Date(ms);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());return t.toISOString().slice(0,10)};
 const today=()=>ymd(Date.now());
+pingDone();
 const stars=(g,r)=>!r?0:g/r>=.8?3:g/r>=.5?2:1;
 const plan=()=>[...Array(S.rounds)].flatMap(()=>EX.filter(e=>S.on.includes(e.id)).map(e=>e.id));
 
@@ -520,7 +526,7 @@ function finish(){
  // Level up when every set of that exercise hit its target with 3 stars.
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
- save();
+ save();pingDone();
  const full=w.i>=w.ids.length;show("result");
  $("result").innerHTML=`<div class="badge ${ups.length?"star":""}">${ups.length?"★":"✓"}</div><h1>${full?t.finished:t.short}</h1>
  ${w.t0?`<p class="soft">${clock(Math.round((Date.now()-w.t0)/1000))}</p>`:""}
