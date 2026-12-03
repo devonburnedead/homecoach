@@ -97,6 +97,10 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 #result .dcard div{text-align:left}
 .coach{float:right;width:84px;height:84px;margin:-6px -4px 0 8px;border-radius:18px;background:#fff}
 .big-coach{float:none;display:block;width:160px;height:160px;margin:24px auto 8px;border-radius:32px}
+.setup{background:var(--card);border:2px solid var(--go);border-radius:20px;padding:16px;margin:16px 0}
+.setup b{font-size:20px;display:block;margin-bottom:4px}
+.setup .big,.setup .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px;width:100%}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .warn{background:var(--tint);color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:18px}
 .badge{width:88px;height:88px;border-radius:50%;margin:24px auto 8px;display:grid;place-items:center;font-size:48px;color:#fff;background:var(--go)}
 .badge.star{background:var(--sun)}
@@ -107,6 +111,7 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 <div id="home" class="wrap">
   <h1 id="hello"></h1>
   <div id="today" class="today"></div>
+  <div id="setup" class="setup" hidden></div>
   <h2 id="h-prog"></h2>
   <div id="stats" class="stats"></div>
   <div id="chart" class="chart"></div>
@@ -123,6 +128,8 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
     <p class="soft" id="l-lang" style="margin-top:16px"></p>
     <div class="row"><button class="btn" id="lang-en">English</button><button class="btn" id="lang-hi">हिंदी</button></div>
     <p class="soft" id="novoice" hidden></p>
+    <p class="soft" id="l-remind" style="margin-top:16px"></p>
+    <div class="row"><a class="btn" id="remind-again"></a></div>
   </details>
   <p class="soft" id="safety" style="margin-top:24px"></p>
 </div>
@@ -152,9 +159,9 @@ const KEY="homecoach2",GOAL=2; // GOAL: workouts a day (Mom + Dad taking turns)
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+ en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you on this phone every 2 hours until the day's workout is done.",install:"Put Home Coach on the home screen",getNtfy:"Get the free ntfy app",remindOn:"Turn on reminders",remindL:"Reminders (needs the ntfy app)",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
   cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+ hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में इस फ़ोन पर याद दिलाएगा।",install:"Home Coach को होम स्क्रीन पर रखें",getNtfy:"मुफ़्त ntfy ऐप लें",remindOn:"याद दिलाना चालू करें",remindL:"याद दिलाना (ntfy ऐप चाहिए)",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
   cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
@@ -315,6 +322,20 @@ let lastSay=0;
 function say(t,force){if(!force&&Date.now()-lastSay<3000)return;lastSay=Date.now();try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch{}}
 function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").className=cls||"";return t}
 
+// ---------- install + reminders ----------
+// Reminders come from nudge.py through the ntfy app (an installed app, so they arrive with this page closed).
+// The ntfy:// link opens that app already subscribed to our topic.
+const NUDGE_LINK="ntfy://ntfy.sh/hc-fqY63yH7AITQ?display=Home+Coach",NTFY_STORE="https://play.google.com/store/apps/details?id=io.heckel.ntfy";
+let installEv=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEv=e;if(!$("home").hidden)home()});
+addEventListener("appinstalled",()=>{installEv=null;if(!$("home").hidden)home()});
+function setup(){
+ const t=L(),el=$("setup");el.hidden=!!S.remind;if(S.remind)return;
+ el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p>${installEv?`<button class="btn" id="inst">1. ${t.install}</button>`:""}<a class="btn" href="${NTFY_STORE}" target="_blank" rel="noopener">${installEv?2:1}. ${t.getNtfy}</a><a class="big" id="remind" href="${NUDGE_LINK}">${installEv?3:2}. ${t.remindOn}</a>`;
+ if(installEv)$("inst").onclick=async()=>{installEv.prompt();await installEv.userChoice.catch(()=>{});installEv=null;home()};
+ $("remind").onclick=()=>{S.remind=1;save();setTimeout(home,500)};
+}
+
 // ---------- home ----------
 function show(id){for(const s of["home","place","cam","result"])$(s).hidden=s!=id;scrollTo(0,0)}
 function home(){
@@ -326,6 +347,7 @@ function home(){
  // ponytail: ~70 s per set (work + getting into position); measure real sessions if this is far off.
  $("today").innerHTML=`<img class="coach" src="mascot/${mood}.png" alt="" width="84" height="84"><div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),p.length)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
  $("go").onclick=()=>place(p);
+ setup();
  // Progress: streak counts back from today (or yesterday, so the streak isn't 0 before today's workout).
  const DAY=864e5,streak=streakNow();
  const wk=[...Array(7)].map((_,i)=>ymd(Date.now()-i*DAY));
@@ -347,6 +369,7 @@ function home(){
  $("lang-en").className="btn"+(S.lang=="en"?" on":"");$("lang-hi").className="btn"+(S.lang=="hi"?" on":"");
  $("novoice").textContent=t.novoice;$("novoice").hidden=!(S.lang=="hi"&&!hv);
  $("l-lang").textContent=t.lang;
+ $("l-remind").textContent=t.remindL;$("remind-again").textContent=t.remindOn;$("remind-again").href=NUDGE_LINK;
  $("safety").textContent=t.safety;
 }
 $("lang-en").onclick=()=>{S.lang="en";save();home()};
