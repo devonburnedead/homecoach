@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body><script type=module>
+// Runs r.html jobs one after another in an iframe. ?jobs=<json list of query strings>
+const jobs=JSON.parse(new URLSearchParams(location.search).get("jobs")),log=[];
+for(const j of jobs){const f=document.createElement("iframe");f.width=600;f.height=600;f.src="r.html?"+j;document.body.appendChild(f);
+ for(let i=0;i<1200&&!f.contentDocument?.title?.startsWith("done");i++)await new Promise(r=>setTimeout(r,250));
+ log.push(j.split("&")[0]+" "+f.contentDocument?.title);f.remove()}
+document.title="all "+log.join(" | ");
+</script>

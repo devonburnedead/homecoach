@@ -1,0 +1,71 @@
+<!doctype html><meta charset=utf-8>
+<style>html,body{margin:0;background:#eef6f0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Renders one Mixamo clip on the character to PNG frames (POSTed to save.py). Params:
+// clip, out, view (front|side|q3: three-quarter), from/to (seconds), fps, size, pin (1 = keep hips over one spot)
+import * as THREE from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {FBXLoader} from "three/addons/loaders/FBXLoader.js";
+const q=new URLSearchParams(location.search),size=+q.get("size")||540,fps=+q.get("fps")||30;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(size,size);R.setPixelRatio(1);
+R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color("#eef6f0");
+S.add(new THREE.HemisphereLight("#ffffff","#9fb7a8",2.2));
+const sun=new THREE.DirectionalLight("#fff6ea",2.4);sun.position.set(2,4,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2});sun.shadow.radius=6;S.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(1.4,64),new THREE.ShadowMaterial({opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+const norm=n=>n.replace(/^mixamorig[:_]?/,"");
+// Character and clips are both Mixamo FBX (Y up, centimetres): same rig, no axis fixes.
+const M=await new FBXLoader().loadAsync("mixdata/"+(q.get("char")||"Sporty_Granny")+".fbx");M.scale.setScalar(.01);M.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});S.add(M);
+let hips;M.traverse(o=>{if(o.isBone&&norm(o.name)=="Hips"&&!hips)hips=o});
+M.updateMatrixWorld(true);const H=hips.getWorldPosition(new THREE.Vector3()).y/.53;
+const fbx=await new FBXLoader().loadAsync("mixdata/"+q.get("clip")+".fbx");
+const clip=fbx.animations[0];
+// Bone names: FBX "mixamorigHips" -> the GLB's own names. Hips position: scale from the FBX's units, keep it in place if pinned.
+const names={};M.traverse(o=>{if(o.isBone)names[norm(o.name)]=o.name});
+let fh=null;fbx.traverse(o=>{if(o.isBone&&norm(o.name)=="Hips"&&!fh)fh=o});
+const hp=hips.position.clone(),scale=hp.y/(fh.position.y||1);console.log("H",H,"scale",scale);
+clip.tracks=clip.tracks.filter(t=>{const[b,p]=t.name.split(".");const n=names[norm(b)];if(!n)return false;t.name=n+"."+p;
+ if(q.get("still")&&/^(Left|Right)(UpLeg|Leg|Foot|ToeBase)/.test(norm(b))&&q.get("still").includes(norm(b).match(/^(Left|Right)/)[1]))return false;
+ if(q.get("gain")&&/(Left|Right)Leg$/.test(norm(b))&&p=="quaternion"){const v=t.values,qq=new THREE.Quaternion(),ax=new THREE.Vector3(),g=+q.get("gain");
+  for(let i=0;i<v.length;i+=4){qq.fromArray(v,i);const a=2*Math.acos(Math.min(1,Math.abs(qq.w)))*(qq.w<0?-1:1);const sn=Math.sqrt(1-qq.w*qq.w)||1;ax.set(qq.x/sn,qq.y/sn,qq.z/sn);qq.setFromAxisAngle(ax,Math.min(a*g,2.4));qq.toArray(v,i)}}
+ if(q.get("march")&&/UpLeg$/.test(norm(b))&&p=="quaternion"){const v=t.values,e=new THREE.Euler(),qq=new THREE.Quaternion(),k=+q.get("march");
+  const lo=[9,9,9],hi=[-9,-9,-9];for(let i=0;i<v.length;i+=4){qq.fromArray(v,i);e.setFromQuaternion(qq,"XYZ");[e.x,e.y,e.z].forEach((x,j)=>{lo[j]=Math.min(lo[j],x);hi[j]=Math.max(hi[j],x)})}
+  window._log=(window._log||"")+norm(b)+" lo "+lo.map(x=>x.toFixed(2))+" hi "+hi.map(x=>x.toFixed(2))+"; ";
+  const lim=+(q.get("lim")||9);if(lim<9)for(let i=0;i<v.length;i+=4){qq.fromArray(v,i);e.setFromQuaternion(qq,"XYZ");e.x=(k>0?Math.max(e.x,lim):Math.min(e.x,lim))*(+q.get("gain")||1);qq.setFromEuler(e);qq.toArray(v,i)}}
+ if(p=="position"){if(norm(b)!="Hips")return false;const v=t.values;const x0=v[0],z0=v[2];
+  for(let i=0;i<v.length;i+=3){v[i]=(q.get("pin")=="1"?hp.x:hp.x+(v[i]-x0)*scale)+(+q.get("ox")||0)*100;v[i+1]=q.get("flaty")?hp.y:v[i+1]*scale;v[i+2]=(q.get("pin")=="1"?hp.z:hp.z+(v[i+2]-z0)*scale)+(+q.get("oz")||0)*100}}
+ return true});
+const mix=new THREE.AnimationMixer(M),act=mix.clipAction(clip);act.play();
+const view=q.get("view")||"q3",ang={front:0,side:Math.PI/2,q3:Math.PI/6,side3:Math.PI/2.6}[view];
+const C=new THREE.PerspectiveCamera(30,1,.1,50),dist=H*3.4,cy=H*.52;
+C.position.set(Math.sin(ang)*dist,cy+H*.08,Math.cos(ang)*dist);C.lookAt(0,cy,0);
+if(q.get("chair")){let az=null;if(q.get("chair")=="auto"){mix.setTime(+(q.get("sit")||q.get("from")||0));M.updateMatrixWorld(true);const w=hips.getWorldPosition(new THREE.Vector3());az=w.z-.05;window._cz=az.toFixed(3);console.log("hips",w.x,w.y,w.z)}const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:"#8a5a35",roughness:.7}),cz=+q.get("chair");
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.46,.05,.44),m);seat.position.y=.46;g.add(seat);
+ for(const[x,z]of[[-.2,-.19],[.2,-.19],[-.2,.19],[.2,.19]]){const l=new THREE.Mesh(new THREE.BoxGeometry(.04,.46,.04),m);l.position.set(x,.23,z);g.add(l)}
+ const back=new THREE.Mesh(new THREE.BoxGeometry(.46,.5,.04),m);back.position.set(0,.73,-.2);g.add(back);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});g.position.z=az??cz;g.scale.setScalar(H/1.65);S.add(g)}
+const sp=+(q.get("speed")||1),from=+q.get("from")||0,to=+q.get("to")||clip.duration,n=Math.round((to-from)*fps/sp),out=q.get("out");
+// proc=march: knees lifted on top of the base clip. ax/kx: axis signs found by eye.
+const bone=k=>{let r;M.traverse(o=>{if(o.isBone&&norm(o.name)==k&&!r)r=o});return r};
+const LEGS=q.get("proc")=="march"?[["Left",0],["Right",Math.PI]].map(([s,ph])=>[bone(s+"UpLeg"),bone(s+"Leg"),bone(s+"Foot"),ph]):[];
+const per=+(q.get("per")||1.1),A=+(q.get("amp")||1.15),hx=+(q.get("hx")||1),kx=+(q.get("kx")||1);
+const X=new THREE.Vector3(1,0,0),Z=new THREE.Vector3(0,0,1),tq=new THREE.Quaternion(),axs=+(q.get("axs")||1),ARMS=LEGS.length?[bone("LeftArm"),bone("RightArm")]:[];
+const SP=q.get("proc")=="bend"?["Spine","Spine1","Spine2"].map(bone):[],bz=+(q.get("bz")||1);
+const HG=q.get("proc")=="hinge"?[bone("Hips"),bone("LeftUpLeg"),bone("RightUpLeg"),bone("LeftLeg"),bone("RightLeg")]:[],gx=+(q.get("gx")||1);
+let base=null;const hz0=hips.position.z;
+for(let i=0;i<n;i++){mix.setTime(q.get("hold")?+q.get("hold"):from+i/fps*sp);
+ if(LEGS.length||SP.length||HG.length){const bs=[...LEGS.flat().filter(x=>x&&x.isBone),...ARMS,...SP,...HG];if(!base)base=bs.map(b=>b.quaternion.clone());else bs.forEach((b,j)=>b.quaternion.copy(base[j]))}
+ for(const[up,lo,ft,ph]of LEGS){const a=A*Math.max(0,Math.sin(2*Math.PI*(i/fps)/per+ph))**1.3;
+  up.quaternion.premultiply(tq.setFromAxisAngle(X,-hx*a));lo.quaternion.multiply(tq.setFromAxisAngle(X,kx*a*1.35));ft.quaternion.multiply(tq.setFromAxisAngle(X,-kx*a*.35))}
+ if(HG.length){const a=A*(.5-.5*Math.cos(2*Math.PI*(i/fps)/per));M.updateMatrixWorld(true);
+  const keep=[HG[1],HG[2]].map(b=>b.getWorldQuaternion(new THREE.Quaternion()));
+  HG[0].quaternion.premultiply(tq.setFromAxisAngle(X,gx*a));HG[0].position.z=hz0+(+q.get("hb")||-14)*a;M.updateMatrixWorld(true);
+  [HG[1],HG[2]].forEach((b,j)=>{const pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.invert().multiply(keep[j]))})}
+ SP.forEach(b=>b.quaternion.premultiply(tq.setFromAxisAngle(Z,bz*A*.33*Math.sin(2*Math.PI*(i/fps)/per))));
+ ARMS.forEach((b,j)=>{const w=.45*Math.sin(2*Math.PI*(i/fps)/per+(j?0:Math.PI));b.quaternion.premultiply(tq.setFromAxisAngle(X,axs*w))});
+R.render(S,C);
+ await fetch(`/save?out=${out}&i=${i}`,{method:"POST",body:R.domElement.toDataURL("image/png")})}
+M.updateMatrixWorld(true);document.title="done "+n+" "+clip.duration.toFixed(2)+" endx "+hips.getWorldPosition(new THREE.Vector3()).x.toFixed(3)+" chair "+(window._cz??"")+" "+(window._log||"");
+</script>
