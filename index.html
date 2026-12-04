@@ -32,9 +32,9 @@ button:disabled{opacity:.35}
 .today .what{font-size:30px;font-weight:800;line-height:1.15;margin:2px 0 10px}
 .today .what .sub{display:block;font-size:18px;font-weight:600;opacity:.9}
 .today .figs{display:flex;flex-wrap:wrap;gap:5px}
-.today .figs svg{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:50%}
+.today .figs svg{width:40px;height:40px;background:#fff;border-radius:50%}
 .today button{width:100%;min-height:64px;border:0;border-radius:14px;background:#fff;color:#0a6b44;font-size:22px;font-weight:800;margin-top:16px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .stat b{display:block;font-size:30px;line-height:1.1;color:var(--goink)}
 .stat span{font-size:15px;color:var(--soft)}
@@ -50,13 +50,13 @@ button:disabled{opacity:.35}
 .chart div.now span{color:var(--ink);font-weight:800}
 .ex{display:grid;grid-template-columns:60px 1fr auto auto;gap:4px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;margin:10px 0}
 .ex.off{opacity:.55}
-.ex svg{width:60px;height:60px}
+.ex svg{width:60px;height:60px;background:#eef6f0;border-radius:14px}
 .how{border:0;background:none;padding:0;position:relative}
-.how::after{content:"▶";position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--go);color:#fff;font-size:11px;display:grid;place-items:center}
+.how::after{content:"?";font-weight:800;position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--go);color:#fff;font-size:11px;display:grid;place-items:center}
 dialog{border:0;border-radius:20px;padding:16px;width:min(92vw,520px);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog .demo{width:100%;aspect-ratio:1;border-radius:14px;background:#fff;display:block;overflow:hidden}
-.demo video{width:100%;height:100%;object-fit:cover;display:block}
+dialog .demo{width:100%;aspect-ratio:1;border-radius:14px;background:#eef6f0;display:block;overflow:hidden}
+.demo svg{width:100%;height:100%;display:block}
 dialog b{display:block;font-size:24px;margin:10px 0 2px}
 dialog p{font-size:19px;margin:0 0 12px}
 .ex b{font-size:20px;display:block;line-height:1.2}
@@ -94,7 +94,7 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 #count{font-size:130px;font-weight:800;line-height:.9;flex:none}
 #count small{font-size:36px;opacity:.85}
 #cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;overflow:auto;padding-top:max(12px,env(safe-area-inset-top));text-align:center;padding:16px;background:rgba(0,0,0,.88);text-shadow:0 3px 12px #000}
-#cd .demo{width:min(100%,520px);height:30vh;border-radius:18px;background:#fff;overflow:hidden}
+#cd .demo{width:min(100%,520px);height:32vh;border-radius:18px;background:#eef6f0;overflow:hidden}
 #cd .t{font-size:20px;line-height:1.3;max-width:520px}
 #cd .n{font-size:72px;font-weight:800;line-height:1}
 #cd .x{font-size:30px;font-weight:800;line-height:1.2}
@@ -164,10 +164,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 
 <div id="result" class="wrap" hidden></div>
 
-<script src="vendor/lottie.min.js"></script>
 <script type="module">
 // Pose engine and model ship with the app (vendor/, MediaPipe tasks-vision 0.10.14): starts offline and fast.
 import {PoseLandmarker,FilesetResolver} from "./vendor/vision_bundle.mjs";
+import {still,play} from "./anim.js";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
@@ -176,26 +176,15 @@ const KEY="homecoach2",GOAL=2; // GOAL: workouts a day (Mom + Dad taking turns)
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min<span class="sub">${k} exercises</span>`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap a picture to see how it's done. In/Out chooses what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. Before each exercise a short video shows how to do it.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",test:"Send a test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",blockedH:"Notifications are blocked",blockedP:"Tap the button, then switch on notifications for Home Coach.",openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+ en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k,r)=>`About ${n} min<span class="sub">${k} exercises${r>1?`, ${r} rounds`:""}</span>`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap a picture to see how it's done. In/Out chooses what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. Before each exercise a short animation shows how to do it.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",test:"Send a test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",blockedH:"Notifications are blocked",blockedP:"Tap the button, then switch on notifications for Home Coach.",openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
   cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट<span class="sub">${k} व्यायाम</span>`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"तस्वीर दबाएँ, देखें कैसे करना है। अंदर/बाहर से चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। हर व्यायाम से पहले एक छोटा वीडियो दिखाएगा कि कैसे करना है।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"बटन दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+ hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k,r)=>`करीब ${n} मिनट<span class="sub">${k} व्यायाम${r>1?`, ${r} राउंड`:""}</span>`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"तस्वीर दबाएँ, देखें कैसे करना है। अंदर/बाहर से चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। हर व्यायाम से पहले एक छोटा एनिमेशन दिखाएगा कि कैसे करना है।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"बटन दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
   cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
 
-// ---------- stick figures (72x72) ----------
-const FLOOR=`<path class="prop" d="M4 64H68"/>`;
-const FIG={
- march:`<circle class="hd" cx="36" cy="12" r="6"/><path d="M36 19V62M36 40H51V57M36 25L27 37M36 25L45 35"/>`,
- raise:`<circle class="hd" cx="36" cy="16" r="6"/><path d="M36 23V44L29 62M36 44L43 62M36 28L29 6M36 28L43 6"/>`,
- squat:`<path class="prop" d="M8 44H30M10 20V64M28 44V64"/><circle class="hd" cx="40" cy="14" r="6"/><path d="M38 21L30 40L46 44L44 62M37 27L56 30"/>`,
- punch:`<circle class="hd" cx="28" cy="12" r="6"/><path d="M28 19V42L20 62M28 42L36 62M28 26H62M28 26L20 34L27 39"/>`,
- step:`<circle class="hd" cx="36" cy="12" r="6"/><path d="M36 19V40L16 62M36 40L56 62M36 25L27 42M36 25L45 42"/>`,
- jacks:`<circle class="hd" cx="36" cy="13" r="6"/><path d="M36 20V42L26 62M36 42L46 62M36 25L22 7M36 25L50 7"/>`,
- bend:`<circle class="hd" cx="25" cy="15" r="6"/><path d="M29 21L36 42L31 62M36 42L42 62M30 25L20 38M30 25L26 5"/>`,
- hinge:`<circle class="hd" cx="60" cy="21" r="6"/><path d="M34 38V62M34 38L54 26M54 26L48 20"/>`
-};
-const fig=id=>`<svg class="fig" viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">${FIG[id]}</svg>`;
+// Exercise pictures: stills of the animated figure (anim.js).
+const fig=id=>still(id);
 
 // ---------- geometry ----------
 let AR=1;
@@ -430,14 +419,14 @@ function home(){
  // Coach mood, same as the phone nudges: happy once done, crosser as the day runs out.
  const h=new Date().getHours(),mood=n?1:h<13?1:h<17?2:h<19?3:4;
  // ponytail: ~70 s per set (work + getting into position); measure real sessions if this is far off.
- $("today").innerHTML=`<img class="coach" src="mascot/${mood}.png" alt="" width="84" height="84"><div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),p.length)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
+ $("today").innerHTML=`<img class="coach" src="mascot/${mood}.png" alt="" width="84" height="84"><div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),S.on.length,S.rounds)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
  $("go").onclick=()=>place(p);
  setup();
  // Progress: streak counts back from today (or yesterday, so the streak isn't 0 before today's workout).
  const DAY=864e5,streak=streakNow();
  const wk=[...Array(7)].map((_,i)=>ymd(Date.now()-i*DAY));
  $("h-prog").textContent=t.prog;
- $("stats").innerHTML=[[`${n}/${GOAL}`,t.nToday],[streak,t.streak],[wk.reduce((a,x)=>a+nOn(x),0),t.nWeek]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+ $("stats").innerHTML=[[streak,t.streak],[wk.reduce((a,x)=>a+nOn(x),0),t.nWeek]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
  const last14=[...Array(14)].map((_,i)=>{const ms=Date.now()-(13-i)*DAY;return{m:nOn(ymd(ms)),dn:new Date(ms).getDay(),now:i==13}}),top=Math.max(GOAL,...last14.map(x=>x.m));
  // Days under the goal get a pale bar.
  $("chart").innerHTML=last14.map(x=>`<div class="${x.now?"now":""}">${x.m?`<small>${x.m}</small>`:""}<i class="${!x.m?"z":x.m<GOAL?"h":""}" style="height:${x.m/top*70}%"></i><span>${DAYS[S.lang][x.dn]}</span></div>`).join("");
@@ -469,26 +458,21 @@ $("list").onclick=e=>{
  save();const y=scrollY;home();scrollTo(0,y);
 };
 
-// How-to demo: a 2D animation (demo/<id>.json, Lottie) where a good one exists, else a short muted clip (demo/<id>.mp4).
-const ANIM=new Set(["jacks","march","raise","punch","bend","hinge"]);let anim;
-function demo(box,id){
- anim?.destroy();anim=null;box.innerHTML="";
- if(ANIM.has(id))anim=lottie.loadAnimation({container:box,renderer:"svg",loop:true,autoplay:true,path:`demo/${id}.json`});
- else box.innerHTML=`<video src="demo/${id}.mp4" autoplay muted loop playsinline></video>`;
-}
+// How-to demo: the animated figure from anim.js (no files to load, stops itself when removed).
+const demo=play;
 function howTo(id){
  const ex=EXM[id],d=$("howd");
  demo($("howv"),id);$("howt").textContent=ex[S.lang];$("howp").textContent=ex.tip[S.lang];$("howok").textContent=L().gotIt;
  d.showModal();say(ex.tip[S.lang],true);
 }
 $("howok").onclick=()=>$("howd").close();
-$("howd").onclose=()=>{anim?.destroy();anim=null;$("howv").innerHTML="";try{speechSynthesis.cancel()}catch{}};
+$("howd").onclose=()=>{$("howv").innerHTML="";try{speechSynthesis.cancel()}catch{}};
 
 // ---------- placement guide ----------
 function place(ids){
  const t=L(),ex=EXM[ids[0]];show("place");
  $("place").innerHTML=`<h1>${ids.length>1?t.today:esc(ex[S.lang])}</h1>
- <svg viewBox="0 0 320 170" class="fig" aria-hidden="true"><path class="prop" d="M14 8V156H312"/><rect x="18" y="118" width="16" height="34" rx="3" transform="rotate(-14 26 152)" style="stroke:var(--ink);stroke-width:3"/><path d="M50 146H196" style="stroke:var(--soft);stroke-dasharray:3 12;stroke-width:4"/><text x="123" y="134" text-anchor="middle" style="fill:var(--soft);stroke:none;font:600 17px Mukta,sans-serif">${t.steps}</text><g transform="translate(206 62) scale(1.32)">${FIG.squat}</g></svg>
+ <svg viewBox="0 0 320 170" class="fig" aria-hidden="true"><path class="prop" d="M14 8V156H312"/><rect x="18" y="118" width="16" height="34" rx="3" transform="rotate(-14 26 152)" style="stroke:var(--ink);stroke-width:3"/><path d="M50 146H196" style="stroke:var(--soft);stroke-dasharray:3 12;stroke-width:4"/><text x="123" y="134" text-anchor="middle" style="fill:var(--soft);stroke:none;font:600 17px Mukta,sans-serif">${t.steps}</text>${still("squat").replace("<svg ",'<svg x="196" y="36" width="116" height="132" ')}</svg>
  <p>${t.place}</p><button class="big" id="ready">${t.ready}</button><p style="margin-top:12px"><button class="btn" id="pback" style="width:100%">${t.back}</button></p>`;
  $("ready").onclick=e=>{e.target.disabled=true;start(ids)};$("pback").onclick=home;
 }
@@ -518,7 +502,6 @@ async function openCam(){
 // Keep the screen on: Android dims after ~30 s without a touch and the camera stops.
 async function wake(){try{wl=await navigator.wakeLock?.request("screen")}catch{wl=null}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!W)syncReminders();if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
-// Phone back button mid-workout: save and show results instead of leaving the app.
 // Phone Back (called by MainActivity): close the demo, end the workout with results, or go home.
 // Returns false on home so the app closes as usual.
 window.onBack=()=>{if($("howd").open){$("howd").close();return true}if(W){$("quit").click();return true}if($("home").hidden){home();return true}return false};
@@ -531,7 +514,7 @@ async function start(ids){
  // iOS only speaks after a tap: unlock speech now, before any await.
  try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
  const t=L();show("cam");
- const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0};
+ const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,seen:new Set};
  run=mkRun(ids[0]);
  $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
  $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";$("cd").hidden=true;$("cue").hidden=false;cue(t.loading);
@@ -546,7 +529,8 @@ async function start(ids){
 // Short "up next" screen, then counting starts by itself. Next skips the wait.
 function intro(first){
  const t=L(),w=W,ex=run.ex,l=lvl(ex);
- w.cd=first?15:12;run.live=false; // time to watch the demo
+ // Time to watch the demo; shorter once this exercise was already shown in an earlier round.
+ w.cd=first?15:w.seen.has(ex.id)?7:12;w.seen.add(ex.id);run.live=false;
  $("name").textContent=ex[S.lang];showCount(run);$("step").textContent=t.stepOf(w.i+1,w.ids.length);
  $("next").textContent=t.go;
  $("cd").hidden=false;
@@ -609,16 +593,6 @@ function step(lm,w){
   return;
  }
  if(R.lost>=20)cue(ex.tip[S.lang]);R.lost=0;
- if(ex.hold){
-  const inPos=ex.hold(lm);R.inN=inPos?R.inN+1:0;R.outN=inPos?0:R.outN+1;
-  draw(lm,R.inN>=5?"#0a8f5a":"#888");
-  if(!R.live)return;
-  if(R.inN>=5){
-   const was=Math.floor(R.secs);R.secs+=dt;const s=Math.floor(R.secs);
-   if(s!=was){R.reps=R.good=s;showCount(R);cue("hold","good");if(s==R.target)say(L().cue.fin,true);else if(s%10==0)say(String(s),true)}
-  }else if(R.outN>=30)say(cue(ex.endCue,"bad"));
-  return;
- }
  // Smoothing by time, not by frame: 80 ms time constant. ~0.35 new per frame at 30 fps, nearly raw at 4 fps,
  // so slow phones don't flatten each rep below the counting line (measured: 4 fps step jacks went 8 -> 2).
  const raw=ex.metric(lm,w),k=1-Math.exp(-gap/.08);R.smooth=R.smooth==null||!gap?raw:R.smooth+(raw-R.smooth)*k;const m=R.smooth;
@@ -674,7 +648,7 @@ function finish(){
  ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`).join("")}</div>`:""}
  ${ups.length?`<div class="up">${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e)}`).join("<br>")}</div>`:`<p style="margin:16px 0">${t.keep}</p>`}
  <button class="big" id="back">${t.finish}</button>`;
- say(ups.length?t.levelUp:t.finished,true);
+ say(ups.length?t.levelUp:full&&(real||w.ids.length<2)?t.finished:t.short,true);
  $("back").onclick=home;
 }
 home();
