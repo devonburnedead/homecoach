@@ -37,7 +37,12 @@ clip.tracks=clip.tracks.filter(t=>{const[b,p]=t.name.split(".");const n=names[no
  if(p=="position"){if(norm(b)!="Hips")return false;const v=t.values;const x0=v[0],z0=v[2];
   for(let i=0;i<v.length;i+=3){v[i]=(q.get("pin")=="1"?hp.x:hp.x+(v[i]-x0)*scale)+(+q.get("ox")||0)*100;v[i+1]=q.get("flaty")?hp.y:v[i+1]*scale;v[i+2]=(q.get("pin")=="1"?hp.z:hp.z+(v[i+2]-z0)*scale)+(+q.get("oz")||0)*100}}
  return true});
-const mix=new THREE.AnimationMixer(M),act=mix.clipAction(clip);act.play();
+const UP=/^(Spine|Neck|Head|Left(Shoulder|Arm|ForeArm|Hand)|Right(Shoulder|Arm|ForeArm|Hand))/;
+const mix=new THREE.AnimationMixer(M);
+if(q.get("upper")){const u=(await new FBXLoader().loadAsync("mixdata/"+q.get("upper")+".fbx")).animations[0];
+ u.tracks=u.tracks.filter(t=>{const[b,p]=t.name.split(".");if(!UP.test(norm(b))||p!="quaternion"||!names[norm(b)])return false;t.name=names[norm(b)]+"."+p;return true});
+ clip.tracks=clip.tracks.filter(t=>!UP.test(norm(t.name.split(".")[0])));mix.clipAction(u).play()}
+const act=mix.clipAction(clip);act.play();
 const view=q.get("view")||"q3",ang={front:0,side:Math.PI/2,q3:Math.PI/6,side3:Math.PI/2.6}[view];
 const C=new THREE.PerspectiveCamera(30,1,.1,50),dist=H*3.4,cy=H*.52;
 C.position.set(Math.sin(ang)*dist,cy+H*.08,Math.cos(ang)*dist);C.lookAt(0,cy,0);
@@ -64,7 +69,8 @@ for(let i=0;i<n;i++){mix.setTime(q.get("hold")?+q.get("hold"):from+i/fps*sp);
   HG[0].quaternion.premultiply(tq.setFromAxisAngle(X,gx*a));HG[0].position.z=hz0+(+q.get("hb")||-14)*a;M.updateMatrixWorld(true);
   [HG[1],HG[2]].forEach((b,j)=>{const pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.invert().multiply(keep[j]))})}
  SP.forEach(b=>b.quaternion.premultiply(tq.setFromAxisAngle(Z,bz*A*.33*Math.sin(2*Math.PI*(i/fps)/per))));
- ARMS.forEach((b,j)=>{const w=.45*Math.sin(2*Math.PI*(i/fps)/per+(j?0:Math.PI));b.quaternion.premultiply(tq.setFromAxisAngle(X,axs*w))});
+ M.updateMatrixWorld(true);ARMS.forEach((b,j)=>{const w=.5*Math.sin(2*Math.PI*(i/fps)/per+(j?0:Math.PI)),wq=b.getWorldQuaternion(new THREE.Quaternion()),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());
+  b.quaternion.copy(pq.invert().multiply(tq.setFromAxisAngle(X,axs*w).multiply(wq)))});
 R.render(S,C);
  await fetch(`/save?out=${out}&i=${i}`,{method:"POST",body:R.domElement.toDataURL("image/png")})}
 M.updateMatrixWorld(true);document.title="done "+n+" "+clip.duration.toFixed(2)+" endx "+hips.getWorldPosition(new THREE.Vector3()).x.toFixed(3)+" chair "+(window._cz??"")+" "+(window._log||"");

@@ -20,9 +20,9 @@ for mid, (dirs, key) in MOVES.items():
     with tempfile.TemporaryDirectory() as t:
         for i, f in enumerate(fs):
             os.symlink(f, f"{t}/{i:05d}.png")
-        crop = f"crop={side}:{side}:{x0}:{y0},scale=360:360:flags=lanczos"
+        crop = f"crop={side}:{side}:{x0}:{y0},scale=720:720:flags=lanczos"
         subprocess.run(["nice", "ffmpeg", "-y", "-v", "error", "-threads", "2", "-framerate", "24", "-i", f"{t}/%05d.png",
-                        "-vf", crop + ",format=yuv420p", "-c:v", "libx264", "-crf", "24", "-preset", "slow",
+                        "-vf", crop + ",format=yuv420p", "-c:v", "libx264", "-crf", "27", "-preset", "slow",
                         "-movflags", "+faststart", "-an", f"{OUT}/{mid}.mp4"], check=True)
-        Image.open(fs[key]).convert("RGB").crop((x0, y0, x0 + side, y0 + side)).resize((240, 240), Image.LANCZOS).save(f"{OUT}/{mid}.jpg", quality=86)
+        Image.open(fs[key]).convert("RGB").crop((x0, y0, x0 + side, y0 + side)).resize((320, 320), Image.LANCZOS).save(f"{OUT}/{mid}.jpg", quality=86)
     print(mid, len(fs), "frames", side, "px crop", os.path.getsize(f"{OUT}/{mid}.mp4") // 1024, "KB")
