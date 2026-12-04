@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.PowerManager;
 import android.provider.Settings;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -43,5 +44,16 @@ public class CoachPlugin extends Plugin {
             getContext().startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         }
         call.resolve();
+    }
+
+    // Replaces every scheduled reminder with this plan: {items:[{id, at (ms), title, body, mood 1-5, ch, lang}]}.
+    @PluginMethod
+    public void schedule(PluginCall call) {
+        try {
+            JSArray items = call.getArray("items", new JSArray());
+            Reminders.channels(getContext());
+            Reminders.replaceAll(getContext(), items);
+            call.resolve();
+        } catch (Exception e) { call.reject(e.getMessage()); }
     }
 }

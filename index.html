@@ -338,7 +338,7 @@ function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").classN
 // In the Android app the phone schedules its own reminders: no server, no internet needed.
 // Every open and every workout cancels and reschedules the next 7 days. A reminder can only fire if the
 // app wasn't opened since it was set, so a reminder on a later day means no workout happened in between.
-const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null;
+const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null,CO=window.Capacitor?.Plugins?.Coach;
 const SLOTS=[9,11,13,15,17,19,21];
 // One per slot, angrier as the day goes: [channel, mascot mood, en title, en text, hi title, hi text]
 const NAG=[
@@ -353,14 +353,12 @@ const NAG=[
 const BROKE=["sad",5,"Your streak broke",n=>`No workout yesterday, and your ${n}-day streak is gone. That's OK, let's start again today.`,"लड़ी टूट गई",n=>`कल व्यायाम नहीं हुआ और ${n} दिन की लड़ी टूट गई। कोई बात नहीं, आज से फिर शुरू करते हैं।`];
 const QUIT=["sad",5,"These reminders aren't working","So I'll stop sending them for now. Open the app any time and I'll be back.","याद दिलाना काम नहीं कर रहा","इसलिए अभी के लिए बंद कर रहा हूँ। ऐप खोलिए, मैं फिर से याद दिलाऊँगा।"];
 const RISK={en:n=>` 🔥 Your ${n}-day streak is on the line!`,hi:n=>` 🔥 ${n} दिन की लड़ी दाँव पर है!`};
-const CHANNELS=[["gentle","Gentle reminders",3],["firm","Firm reminders",4],["angry","Angry reminders",4],["sad","Streak news",4]];
 // Plan from today's state. gap = days since the last workout (opening the app counts as a fresh start).
 function remindPlan(now=new Date()){
  const out=[],done=S.sessions.some(s=>s.d==today()&&counted(s)),st=streakNow(),hi=S.lang=="hi",last=done?0:-1;
  const add=(d,hr,[ch,mood,et,eb,ht,hb],n,extra="")=>{const at=new Date(now);at.setDate(at.getDate()+d);at.setHours(hr,0,0,0);
   const b=hi?hb:eb;
-  if(at>now)out.push({id:d*10+SLOTS.indexOf(hr)+1,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,
-   schedule:{at,allowWhileIdle:true},channelId:"coach_"+ch,smallIcon:"ic_stat_coach",largeIcon:"coach"+mood,iconColor:"#0a8f5a"})};
+  if(at>now)out.push({id:d*10+SLOTS.indexOf(hr)+1,at:+at,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,ch,mood,lang:S.lang})};
  for(let d=0;d<7;d++){
   const gap=d-last;
   if(gap<1)continue;              // today is already done
@@ -371,15 +369,16 @@ function remindPlan(now=new Date()){
  }
  return out;
 }
-async function reschedule(){
- if(!LN||!S.remind)return;
+// The phone shows reminders itself (Reminders.java): pop-up, big mascot picture, the coach's voice.
+// extra: one more reminder on top of the plan (the test button).
+async function reschedule(extra){
+ if(!LN||!S.remind||!CO)return;
  try{
-  for(const[id,name,importance]of CHANNELS)await LN.createChannel({id:"coach_"+id,name,importance,sound:`coach_${id}.ogg`,vibration:true,visibility:1});
+  // Up to v1.3 reminders went through LocalNotifications: clear those so nothing fires twice.
   const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
-  await LN.schedule({notifications:remindPlan()});
+  await CO.schedule({items:[...remindPlan(),...(extra?[extra]:[])]});
  }catch(e){console.warn("reminders",e)}
 }
-const CO=window.Capacitor?.Plugins?.Coach;
 let blocked=false,battFree=true;
 async function enableReminders(){
  // After one "Don't allow" Android stops asking: show how to switch it on instead of doing nothing.
@@ -399,8 +398,9 @@ async function syncReminders(){
  }catch{}
 }
 async function testReminder(){
- const t=L();await reschedule();
- try{await LN.schedule({notifications:[{id:999,title:t.testT,body:t.testB,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:"coach_gentle",smallIcon:"ic_stat_coach",largeIcon:"coach1",iconColor:"#0a8f5a"}]});say(t.testSent,true);$("tested").textContent=t.testSent}catch(e){$("tested").textContent=String(e.message||e)}
+ const t=L();
+ await reschedule({id:999,at:Date.now()+5000,title:t.testT,body:t.testB,ch:"gentle",mood:1,lang:S.lang});
+ say(t.testSent,true);$("tested").textContent=t.testSent;
 }
 
 // ---------- reminders setup card ----------
@@ -455,8 +455,8 @@ function home(){
 
  $("safety").textContent=t.safety;
 }
-$("lang-en").onclick=()=>{S.lang="en";save();home()};
-$("lang-hi").onclick=()=>{S.lang="hi";save();home()};
+$("lang-en").onclick=()=>{S.lang="en";save();home();reschedule()};
+$("lang-hi").onclick=()=>{S.lang="hi";save();home();reschedule()};
 $("rounds").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.rounds=+b.dataset.r;save();home()}};
 $("list").onclick=e=>{
  const h=e.target.closest("[data-h]");if(h)return howTo(h.dataset.h);
