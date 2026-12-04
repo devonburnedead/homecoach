@@ -46,4 +46,6 @@
          USE_EXACT_ALARM is granted automatically on Android 13+; SCHEDULE_EXACT_ALARM covers 12 and below. -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- Lets the app ask to skip battery saving, so phone makers' battery savers don't kill the reminders. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 </manifest>

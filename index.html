@@ -23,9 +23,14 @@ h2{font-size:22px;margin:28px 0 10px;font-weight:800}
 p{margin:4px 0}
 .soft{color:var(--soft);font-size:16px}
 button{font:inherit;color:inherit;cursor:pointer}
+/* Instant press feedback: without it taps feel ignored on a slow phone. */
+button,a.big,a.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .08s}
+button:active,a.big:active{transform:scale(.97);filter:brightness(.9)}
+button:disabled{opacity:.35}
 .today{background:var(--go);color:#fff;border-radius:20px;padding:20px;margin:16px 0}
 .today .lab{font-size:17px;opacity:.9}
-.today .what{font-size:28px;font-weight:800;line-height:1.15;margin:2px 0 10px}
+.today .what{font-size:30px;font-weight:800;line-height:1.15;margin:2px 0 10px}
+.today .what .sub{display:block;font-size:18px;font-weight:600;opacity:.9}
 .today .figs{display:flex;flex-wrap:wrap;gap:5px}
 .today .figs svg{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:50%}
 .today button{width:100%;min-height:64px;border:0;border-radius:14px;background:#fff;color:#0a6b44;font-size:22px;font-weight:800;margin-top:16px}
@@ -46,6 +51,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ex{display:grid;grid-template-columns:60px 1fr auto auto;gap:4px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;margin:10px 0}
 .ex.off{opacity:.55}
 .ex svg{width:60px;height:60px}
+.how{border:0;background:none;padding:0;position:relative}
+.how::after{content:"▶";position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--go);color:#fff;font-size:11px;display:grid;place-items:center}
+dialog{border:0;border-radius:20px;padding:16px;width:min(92vw,520px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog video{width:100%;border-radius:14px;background:#111;display:block}
+dialog b{display:block;font-size:24px;margin:10px 0 2px}
+dialog p{font-size:19px;margin:0 0 12px}
 .ex b{font-size:20px;display:block;line-height:1.2}
 .ex .soft{font-size:15px;line-height:1.3;display:block}
 .tog{min-height:48px;min-width:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:800;padding:4px 8px}
@@ -72,7 +84,7 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 .place p{font-size:22px;line-height:1.4;margin:12px 0 20px}
 #cam{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;color:#fff}
 #stage{position:relative;flex:1;overflow:hidden}
-#stage video,#stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#stage>video,#stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mirror{transform:scaleX(-1)}
 #hud{position:absolute;left:0;right:0;top:0;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-shadow:0 2px 6px #000}
 #name{font-size:24px;font-weight:800;line-height:1.2}
@@ -80,10 +92,11 @@ code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px
 #step{font-size:17px;opacity:.85}
 #count{font-size:130px;font-weight:800;line-height:.9;flex:none}
 #count small{font-size:36px;opacity:.85}
-#cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;padding:20px;background:rgba(0,0,0,.6);text-shadow:0 3px 12px #000}
-#cd svg{width:120px;height:120px}
-#cd .n{font-size:130px;font-weight:800;line-height:1}
-#cd .x{font-size:32px;font-weight:800;line-height:1.2}
+#cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;overflow:auto;padding-top:max(12px,env(safe-area-inset-top));text-align:center;padding:16px;background:rgba(0,0,0,.88);text-shadow:0 3px 12px #000}
+#cd video{width:min(100%,520px);max-height:30vh;border-radius:18px;object-fit:cover;background:#111}
+#cd .t{font-size:20px;line-height:1.3;max-width:520px}
+#cd .n{font-size:72px;font-weight:800;line-height:1}
+#cd .x{font-size:30px;font-weight:800;line-height:1.2}
 #cd .h{font-size:24px;line-height:1.3}
 #cue{position:absolute;left:12px;right:12px;bottom:12px;min-height:96px;padding:20px;border-radius:18px;font:800 32px/1.2 Mukta,system-ui,sans-serif;text-align:center;background:#1f2622;display:grid;place-items:center}
 #cue.good{background:var(--go)}
@@ -128,9 +141,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <p class="soft" id="l-lang" style="margin-top:16px"></p>
     <div class="row"><button class="btn" id="lang-en">English</button><button class="btn" id="lang-hi">हिंदी</button></div>
     <p class="soft" id="novoice" hidden></p>
+    <div id="remset"></div>
   </details>
   <p class="soft" id="safety" style="margin-top:24px"></p>
 </div>
+
+<dialog id="howd"><video id="howv" muted loop playsinline></video><b id="howt"></b><p id="howp"></p><button class="big" id="howok"></button></dialog>
 
 <div id="place" class="wrap place" hidden></div>
 
@@ -158,9 +174,9 @@ const KEY="homecoach2",GOAL=2; // GOAL: workouts a day (Mom + Dad taking turns)
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min · ${k} sets`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap In/Out to choose what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. No timer: tap Next when you're done with each exercise.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",remindOn:"Turn on reminders",getApp:"Get the Android app",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+ en:{hello:"Namaste",today:"Today's workout",todayN:n=>`${n} of ${GOAL} workouts done today`,nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k)=>`About ${n} min<span class="sub">${k} exercises</span>`,start:"Start workout",doneToday:"Both workouts done today!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:`Workouts per day, last 14 days. Goal: ${GOAL} a day`,all:"Exercises",allcap:"Tap a picture to see how it's done. In/Out chooses what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. Before each exercise a short video shows how to do it.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",test:"Send a test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",blockedH:"Notifications are blocked",blockedP:"Tap the button, then switch on notifications for Home Coach.",openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
   cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट · ${k} सेट`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"अंदर/बाहर दबाकर चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। कोई टाइमर नहीं: हर व्यायाम के बाद अगला दबाएँ।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+ hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>`आज ${GOAL} में से ${n} व्यायाम पूरे`,nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k)=>`करीब ${n} मिनट<span class="sub">${k} व्यायाम</span>`,start:"व्यायाम शुरू करें",doneToday:"आज के दोनों व्यायाम पूरे!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:`हर दिन के व्यायाम, पिछले 14 दिन। लक्ष्य: रोज़ ${GOAL}`,all:"व्यायाम",allcap:"तस्वीर दबाएँ, देखें कैसे करना है। अंदर/बाहर से चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। हर व्यायाम से पहले एक छोटा वीडियो दिखाएगा कि कैसे करना है।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"बटन दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
   cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
@@ -363,16 +379,41 @@ async function reschedule(){
   await LN.schedule({notifications:remindPlan()});
  }catch(e){console.warn("reminders",e)}
 }
+const CO=window.Capacitor?.Plugins?.Coach;
+let blocked=false,battFree=true;
 async function enableReminders(){
- try{const r=await LN.requestPermissions();if(r.display!="granted")return}catch{return}
- S.remind=1;save();await reschedule();home();
+ // After one "Don't allow" Android stops asking: show how to switch it on instead of doing nothing.
+ try{const r=await LN.requestPermissions();if(r.display!="granted"){blocked=true;return home()}}catch{return}
+ blocked=false;S.remind=1;save();await reschedule();
+ try{if(!(await CO.batteryFree()).free)await CO.askBatteryFree()}catch{}
+ home();
+}
+// Permission can change outside the app (settings, phone cleaners): re-read it on every open.
+async function syncReminders(){
+ if(!LN)return;
+ try{const r=await LN.checkPermissions(),on=r.display=="granted";
+  blocked=r.display=="denied";
+  if(on!=!!S.remind){S.remind=on?1:0;save()}
+  try{battFree=(await CO.batteryFree()).free}catch{}
+  await reschedule();if(!$("home").hidden)home();
+ }catch{}
+}
+async function testReminder(){
+ const t=L();await reschedule();
+ try{await LN.schedule({notifications:[{id:999,title:t.testT,body:t.testB,schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true},channelId:"coach_gentle",smallIcon:"ic_stat_coach",largeIcon:"coach1",iconColor:"#0a8f5a"}]});say(t.testSent,true);$("tested").textContent=t.testSent}catch(e){$("tested").textContent=String(e.message||e)}
 }
 
 // ---------- reminders setup card ----------
 // Reminders need the Android app (the phone schedules them itself); the website only links to it.
 const APK="https://github.com/devonburnedead/homecoach/releases/latest/download/homecoach.apk";
 function setup(){
- const t=L(),el=$("setup");el.hidden=!!S.remind;if(S.remind)return;
+ const t=L(),el=$("setup");
+ // Settings: status, a test, and the battery switch, so anyone can check reminders really arrive.
+ $("remset").innerHTML=LN&&S.remind?`<p class="soft" style="margin-top:16px">🔔 ${t.remOn}</p><div class="row"><button class="btn" id="test">${t.test}</button>${battFree?"":`<button class="btn" id="batt">${t.batt}</button>`}</div><p class="soft" id="tested">${battFree?"":t.battP}</p>`:"";
+ if($("test"))$("test").onclick=testReminder;
+ if($("batt"))$("batt").onclick=()=>CO?.askBatteryFree().catch(()=>{});
+ el.hidden=!!S.remind;if(S.remind)return;
+ if(LN&&blocked){el.innerHTML=`<b>🔕 ${t.blockedH}</b><p class="soft">${t.blockedP}</p><button class="big" id="remind">${t.openSet}</button>`;$("remind").onclick=()=>CO?.openNotificationSettings().catch(()=>{});return}
  if(LN){el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p><button class="big" id="remind">${t.remindOn}</button>`;$("remind").onclick=enableReminders;return}
  el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p><a class="big" href="${APK}">${t.getApp}</a>`;
 }
@@ -398,9 +439,10 @@ function home(){
  // Days under the goal get a pale bar.
  $("chart").innerHTML=last14.map(x=>`<div class="${x.now?"now":""}">${x.m?`<small>${x.m}</small>`:""}<i class="${!x.m?"z":x.m<GOAL?"h":""}" style="height:${x.m/top*70}%"></i><span>${DAYS[S.lang][x.dn]}</span></div>`).join("");
  $("chartcap").textContent=t.chart;
+ $("chart").hidden=$("chartcap").hidden=!S.sessions.length;
  $("h-all").textContent=t.all;$("allcap").textContent=t.allcap;$("h-hist").textContent=t.hist;$("h-set").textContent=t.set;
  $("list").innerHTML=EX.map(e=>{const l=lvl(e),on=S.on.includes(e.id),best=Math.max(0,...prog(e.id).log.map(x=>x.reps));
-  return `<div class="ex ${on?"":"off"}">${fig(e.id)}<span><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><span class="soft"><span class="pill">${t.level} ${l.n}</span>${best?` ${t.best} ${best}`:""}</span></span><button class="tog ${on?"on":""}" data-t="${e.id}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${esc(e[S.lang])}">▶</button></div>`}).join("");
+  return `<div class="ex ${on?"":"off"}"><button class="how" data-h="${e.id}" aria-label="${esc(e[S.lang])}">${fig(e.id)}</button><span><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><span class="soft"><span class="pill">${t.level} ${l.n}</span>${best?` ${t.best} ${best}`:""}</span></span><button class="tog ${on?"on":""}" data-t="${e.id}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${esc(e[S.lang])}">▶</button></div>`}).join("");
  // History: every session, newest first. Sessions rebuilt from old sets have secs:0 and show no time.
  const loc=S.lang=="hi"?"hi-IN":"en-IN";
  $("hist").innerHTML=[...S.sessions].sort((a,b)=>b.t-a.t).slice(0,20).map(x=>{const when=new Date(x.secs?x.t:Date.parse(x.d+"T12:00")),m=Math.round(x.secs/60);
@@ -417,11 +459,21 @@ $("lang-en").onclick=()=>{S.lang="en";save();home()};
 $("lang-hi").onclick=()=>{S.lang="hi";save();home()};
 $("rounds").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.rounds=+b.dataset.r;save();home()}};
 $("list").onclick=e=>{
+ const h=e.target.closest("[data-h]");if(h)return howTo(h.dataset.h);
  const p=e.target.closest("[data-e]");if(p)return place([p.dataset.e]);
  const b=e.target.closest("[data-t]");if(!b)return;const id=b.dataset.t;
  if(S.on.includes(id)){if(S.on.length>1)S.on=S.on.filter(x=>x!=id)}else S.on.push(id);
  save();const y=scrollY;home();scrollTo(0,y);
 };
+
+// Demo clip of a real person doing the move (demo/<id>.mp4, short muted loops).
+function howTo(id){
+ const ex=EXM[id],d=$("howd"),v=$("howv");
+ v.src=`demo/${id}.mp4`;$("howt").textContent=ex[S.lang];$("howp").textContent=ex.tip[S.lang];$("howok").textContent=L().gotIt;
+ d.showModal();v.play().catch(()=>{});say(ex.tip[S.lang],true);
+}
+$("howok").onclick=()=>$("howd").close();
+$("howd").onclose=()=>{$("howv").pause();$("howv").removeAttribute("src");try{speechSynthesis.cancel()}catch{}};
 
 // ---------- placement guide ----------
 function place(ids){
@@ -433,14 +485,16 @@ function place(ids){
 }
 
 // ---------- camera + model ----------
-let landmarker=null,delegate="GPU",stream=null,facing="user",run=null,W=null,wl=null,loop=0;
+let landmarker=null,modelP=null,delegate="GPU",stream=null,facing="user",run=null,W=null,wl=null,loop=0;
 const MODEL="vendor/pose_landmarker_lite.task";
-async function getModel(){
- if(landmarker)return landmarker;
- const fs=await FilesetResolver.forVisionTasks(new URL("vendor/wasm",location.href).href);
- const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numPoses:1});
- try{landmarker=await mk(delegate)}catch{delegate="CPU";landmarker=await mk("CPU")}
- return landmarker;
+// One load shared by the early preload and the workout; a failed load can be retried.
+function getModel(){
+ return modelP??=(async()=>{
+  const fs=await FilesetResolver.forVisionTasks(new URL("vendor/wasm",location.href).href);
+  const mk=d=>PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"VIDEO",numPoses:1});
+  try{landmarker=await mk(delegate)}catch{delegate="CPU";landmarker=await mk("CPU")}
+  return landmarker;
+ })().catch(e=>{modelP=null;throw e});
 }
 // ?video=<url> plays a recorded clip instead of the camera: lets tests run the real counting on real bodies.
 const TESTVID=new URLSearchParams(location.search).get("video");
@@ -454,9 +508,11 @@ async function openCam(){
 }
 // Keep the screen on: Android dims after ~30 s without a touch and the camera stops.
 async function wake(){try{wl=await navigator.wakeLock?.request("screen")}catch{wl=null}}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!W)reschedule();if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!W)syncReminders();if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
 // Phone back button mid-workout: save and show results instead of leaving the app.
-addEventListener("popstate",()=>{if(W)$("quit").click()});
+// Phone Back (called by MainActivity): close the demo, end the workout with results, or go home.
+// Returns false on home so the app closes as usual.
+window.onBack=()=>{if($("howd").open){$("howd").close();return true}if(W){$("quit").click();return true}if($("home").hidden){home();return true}return false};
 
 const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,secs:0,inN:0,outN:0,lt:0,state:"rest",ext:0,bad:false,liveN:0,lost:0,smooth:null,live:false,why:null}};
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
@@ -469,26 +525,29 @@ async function start(ids){
  const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0};
  run=mkRun(ids[0]);
  $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
- $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";$("cd").hidden=true;cue(t.loading);
+ $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";$("cd").hidden=true;$("cue").hidden=false;cue(t.loading);
+ $("next").disabled=true;const t0=performance.now();
  try{await Promise.all([getModel(),openCam()])}catch(err){if(W===w)cue(t.fail+err.message,"bad");return}
+ console.info("ready-ms",Math.round(performance.now()-t0));$("next").disabled=false;
  // Ended while loading: don't leave the camera on.
  if(W!==w){stream?.getTracks().forEach(x=>x.stop());stream=null;return}
- w.t0=Date.now();history.pushState(1,"");wake();tick(++loop);intro(true);
+ w.t0=Date.now();wake();tick(++loop);intro(true);
  w.iv=setInterval(second,1000);
 }
 // Short "up next" screen, then counting starts by itself. Next skips the wait.
 function intro(first){
  const t=L(),w=W,ex=run.ex,l=lvl(ex);
- w.cd=first?10:8;run.live=false;
+ w.cd=first?15:12;run.live=false; // time to watch the demo
  $("name").textContent=ex[S.lang];showCount(run);$("step").textContent=t.stepOf(w.i+1,w.ids.length);
  $("next").textContent=t.go;
  $("cd").hidden=false;
- $("cd").innerHTML=`<div class="h">${t.upNext}</div>${fig(ex.id)}<div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":"<br>"+esc(l.name)}</div><div class="h">${run.target} ${unit(ex)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div>`;
- cue(ex.tip[S.lang]);
+ $("cd").innerHTML=`<div class="h">${t.upNext}</div><video src="demo/${ex.id}.mp4" autoplay muted loop playsinline></video><div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":" · "+esc(l.name)}</div><div class="t">${esc(ex.tip[S.lang])}</div><div class="h">${run.target} ${unit(ex)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div>`;
+ // The tip sits in the intro itself: the cue box under the dark overlay was unreadable.
+ $("cue").hidden=true;
  say(`${ex[S.lang]}. ${t.view[ex.view]}.`,true);
 }
 function go(){
- const w=W,t=L();w.cd=0;$("cd").hidden=true;run.live=true;
+ const w=W,t=L();w.cd=0;$("cd").hidden=true;$("cd").innerHTML="";$("cue").hidden=false;run.live=true;
  $("next").textContent=w.i==w.ids.length-1?t.last:t.next;
  say(cue("go"),true);
 }
@@ -527,7 +586,7 @@ function tick(g){
   try{const r=landmarker.detectForVideo(v,performance.now());step(r.landmarks?.[0],r.worldLandmarks?.[0])}
   catch(e){
    // GPU delegate can die mid-session on some phones: rebuild on CPU once.
-   if(delegate=="GPU"){delegate="CPU";const old=landmarker;landmarker=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
+   if(delegate=="GPU"){delegate="CPU";const old=landmarker;landmarker=null;modelP=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
   }
  }
  const nx=()=>tick(g);v.requestVideoFrameCallback?v.requestVideoFrameCallback(nx):requestAnimationFrame(nx);
@@ -603,14 +662,16 @@ function finish(){
  $("result").innerHTML=`<img class="coach big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="160" height="160"><h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
  ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
  ${w.t0?`<p class="soft">${clock(Math.round((Date.now()-w.t0)/1000))}</p>`:""}
- <div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps))}</span></span></div>`).join("")||`<p class="soft">—</p>`}</div>
+ ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps))}</span></span></div>`).join("")}</div>`:""}
  ${ups.length?`<div class="up">${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e)}`).join("<br>")}</div>`:`<p style="margin:16px 0">${t.keep}</p>`}
  <button class="big" id="back">${t.finish}</button>`;
  say(ups.length?t.levelUp:t.finished,true);
  $("back").onclick=home;
 }
 home();
-if(LN)LN.checkPermissions().then(r=>{if(r.display=="granted"&&!S.remind){S.remind=1;save();home()}reschedule()}).catch(()=>{});
+syncReminders();
+// Load the pose model while they read the home screen, so the workout starts at once.
+setTimeout(()=>getModel().catch(()=>{}),1200);
 if(!LN)navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>
 </body>
