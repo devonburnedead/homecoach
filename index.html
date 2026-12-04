@@ -303,7 +303,7 @@ S.sessions??=[];
 // Each session lists what was done in it. Older sessions didn't: attach the sets saved within 5 s of them,
 // and turn sets with no session into one entry per day.
 if(S.v!=3){
- const logs=Object.entries(S.data).flatMap(([id,p])=>p.log.map(l=>({...l,id}))),row=l=>(l.used=1,{id:l.id,reps:l.reps,good:l.good});
+ const logs=Object.entries(S.data).flatMap(([id,p])=>p.log.map(l=>({...l,id}))),row=l=>(l.used=1,{id:l.id,reps:l.reps,good:l.good,target:l.target});
  for(const x of S.sessions)x.ex??=logs.filter(l=>!l.used&&Math.abs(l.t-x.t)<5000).map(row);
  const byDay={};for(const l of logs)if(!l.used)(byDay[l.d]??=[]).push(l);
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
@@ -322,11 +322,12 @@ function streakNow(){
 const L=()=>T[S.lang];
 const prog=id=>S.data[id]??={level:0,log:[]};
 const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1}};
-const unit=e=>e.hold?L().secs:L().reps;
+const unit=(e,n)=>e.hold?L().secs:n==1&&S.lang=="en"?"rep":L().reps;
 // Local date, not UTC: a 5 a.m. IST workout belongs to today.
 const ymd=ms=>{const t=new Date(ms);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());return t.toISOString().slice(0,10)};
 const today=()=>ymd(Date.now());
-const stars=(g,r)=>!r?0:g/r>=.8?3:g/r>=.5?2:1;
+// Stars = share of good reps out of the target (or of the reps done, if more), so a set stopped early can't get 3 stars.
+const stars=(g,r,t=0)=>!r?0:(g/=Math.max(r,t))>=.8?3:g>=.5?2:1;
 const plan=()=>[...Array(S.rounds)].flatMap(()=>EX.filter(e=>S.on.includes(e.id)).map(e=>e.id));
 
 // ---------- voice ----------
@@ -448,7 +449,7 @@ function home(){
  // History: every session, newest first. Sessions rebuilt from old sets have secs:0 and show no time.
  const loc=S.lang=="hi"?"hi-IN":"en-IN";
  $("hist").innerHTML=[...S.sessions].sort((a,b)=>b.t-a.t).slice(0,20).map(x=>{const when=new Date(x.secs?x.t:Date.parse(x.d+"T12:00")),m=Math.round(x.secs/60);
-  return `<div class="dcard"><b>${when.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"})}${x.secs?" · "+when.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}):""}${m?` · ${m} min`:""}${x.w===false?` · ${t.practice}`:""}</b>${x.ex.filter(r=>EXM[r.id]).map(r=>`<div><span>${esc(EXM[r.id][S.lang])}</span><span>${r.reps} ${unit(EXM[r.id])} <span class="st">${"★".repeat(stars(r.good,r.reps))}</span></span></div>`).join("")}</div>`}).join("")||`<p class="soft">${t.noHist}</p>`;
+  return `<div class="dcard"><b>${when.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"})}${x.secs?" · "+when.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}):""}${m?` · ${m} min`:""}${x.w===false?` · ${t.practice}`:""}</b>${x.ex.filter(r=>EXM[r.id]).map(r=>`<div><span>${esc(EXM[r.id][S.lang])}</span><span>${r.reps} ${unit(EXM[r.id],r.reps)} <span class="st">${"★".repeat(stars(r.good,r.reps,r.target))}</span></span></div>`).join("")}</div>`}).join("")||`<p class="soft">${t.noHist}</p>`;
  $("l-rounds").textContent=t.rounds;
  $("rounds").innerHTML=[1,2,3].map(n=>`<button class="btn ${S.rounds==n?"on":""}" data-r="${n}">${n}</button>`).join("");
  $("lang-en").className="btn"+(S.lang=="en"?" on":"");$("lang-hi").className="btn"+(S.lang=="hi"?" on":"");
@@ -652,16 +653,16 @@ $("flip").onclick=async()=>{facing=facing=="user"?"environment":"user";try{await
 function finish(){
  const w=stopCam();if(!w)return;const t=L();
  const per={};
- for(const R of w.done){if(!R.reps)continue;prog(R.ex.id).log.push({d:today(),t:Date.now(),reps:R.reps,good:R.good,level:R.level});
+ for(const R of w.done){if(!R.reps)continue;prog(R.ex.id).log.push({d:today(),t:Date.now(),reps:R.reps,good:R.good,target:R.target,level:R.level});
   const x=per[R.ex.id]??={ex:R.ex,reps:0,good:0,target:0,all:true};x.reps+=R.reps;x.good+=R.good;x.target+=R.target;
-  if(R.reps<R.target||stars(R.good,R.reps)<3)x.all=false}
+  if(R.reps<R.target||stars(R.good,R.reps,R.target)<3)x.all=false}
  // Log every real attempt: any reps counted, or a minute or more spent (camera may have missed the reps).
  // It counts as today's workout (goal, streak, stops the nudges) only with half the planned reps or more,
  // so standing still and tapping End, or skipping through with Next, is history only.
  const secs=w.t0?Math.round((Date.now()-w.t0)/1000):0;
  const planned=w.ids.reduce((a,id)=>a+lvl(EXM[id]).reps,0),got=w.done.reduce((a,R)=>a+R.reps,0);
  const real=w.ids.length>1&&got>=planned/2;
- if(w.t0&&(got||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good}))});
+ if(w.t0&&(got||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good,target:x.target}))});
  // Level up when every set of that exercise hit its target with 3 stars.
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
@@ -670,7 +671,7 @@ function finish(){
  $("result").innerHTML=`<img class="coach big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="160" height="160"><h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
  ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
  ${w.t0?`<p class="soft">${clock(Math.round((Date.now()-w.t0)/1000))}</p>`:""}
- ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps))}</span></span></div>`).join("")}</div>`:""}
+ ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`).join("")}</div>`:""}
  ${ups.length?`<div class="up">${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e)}`).join("<br>")}</div>`:`<p style="margin:16px 0">${t.keep}</p>`}
  <button class="big" id="back">${t.finish}</button>`;
  say(ups.length?t.levelUp:t.finished,true);
