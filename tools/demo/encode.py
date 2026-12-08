@@ -6,8 +6,8 @@ BG = (0xee, 0xf6, 0xf0)
 MOVES = {"march": (["f_march"], 6), "raise": (["f_raise"], 0), "squat": (["f_sq1", "f_sq2"], 53),
          "punch": (["f_punch"], 10), "step": (["f_st1", "f_st2"], 10), "jacks": (["f_jk1", "f_jk2"], 0),
          "bend": (["f_bend"], 18), "hinge": (["f_bow"], 31), "stand": (["f_bow"], 0),
-         "curl": (["f_curl"], 26), "open": (["f_open"], 33), "hamcurl": (["f_hamcurl"], 13), "balance": (["f_balance"], 24),
-         "press": (["f_press"], 28), "cross": (["f_cross"], 14), "sumo": (["f_sumo"], 30), "abduct": (["f_abduct"], 14)}
+         "wallpush": (["f_wallpush"], 28), "open": (["f_open"], 33), "lunge": (["f_lunge"], 20), "balance": (["f_balance"], 24),
+         "uppercut": (["f_uppercut"], 12), "cross": (["f_cross"], 14), "sumo": (["f_sumo"], 30), "abduct": (["f_abduct"], 14)}
 only = set(sys.argv[3:])
 for mid, (dirs, key) in MOVES.items():
     if only and mid not in only:

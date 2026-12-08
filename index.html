@@ -331,10 +331,10 @@ const T={
   nav:{today:"Today",ex:"Exercises",hist:"History"},
   cat:{all:"All",cardio:"Cardio",strength:"Strength",mobility:"Mobility",balance:"Balance"},
   preset:[
-    {id:"daily",name:"Daily Mix",sub:"12 unique · ~16 min",ids:["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"],rounds:1},
-    {id:"full",name:"Full 16",sub:"All 16 · ~21 min",ids:["march","raise","open","squat","press","step","curl","sumo","punch","jacks","bend","hamcurl","cross","abduct","hinge","balance"],rounds:1},
-    {id:"quick",name:"Quick 8",sub:"8 unique · ~10 min",ids:["march","open","squat","press","curl","jacks","cross","balance"],rounds:1},
-    {id:"strong",name:"Strength & Legs",sub:"8 unique · ~11 min",ids:["squat","sumo","press","curl","hamcurl","abduct","hinge","balance"],rounds:1}
+    {id:"daily",name:"Daily Mix",sub:"12 unique · ~16 min",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"],rounds:1},
+    {id:"full",name:"Full 16",sub:"All 16 · ~21 min",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","jacks","bend","lunge","cross","abduct","hinge","balance"],rounds:1},
+    {id:"quick",name:"Quick 8",sub:"8 unique · ~10 min",ids:["march","open","squat","wallpush","uppercut","jacks","cross","balance"],rounds:1},
+    {id:"strong",name:"Strength & Legs",sub:"8 unique · ~11 min",ids:["squat","sumo","wallpush","lunge","abduct","hinge","cross","balance"],rounds:1}
   ],
   hist:"Workout history",noHist:"No workouts yet. Tap Start on the Today tab.",
   set:"⚙ Settings",rounds:"Rounds per workout",sound:"Voice & sounds",
@@ -362,8 +362,8 @@ const T={
     higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",
     reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",
     hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",
-    curl:"Curl hands closer to shoulders",open:"Open both arms wider",hamcurl:"Curl your heel higher behind you",
-    press:"Press both arms all the way overhead",cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
+    uppercut:"Drive your fist higher up",open:"Open both arms wider",
+    cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
     lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
     hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Keep going or tap Next"}
  },
@@ -380,10 +380,10 @@ const T={
   nav:{today:"आज",ex:"व्यायाम",hist:"इतिहास"},
   cat:{all:"सभी",cardio:"कार्डियो",strength:"ताक़त",mobility:"लचीलापन",balance:"संतुलन"},
   preset:[
-    {id:"daily",name:"रोज़ का मिश्रण",sub:"12 अलग · ~16 मिनट",ids:["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"],rounds:1},
-    {id:"full",name:"पूरे 16",sub:"सभी 16 · ~21 मिनट",ids:["march","raise","open","squat","press","step","curl","sumo","punch","jacks","bend","hamcurl","cross","abduct","hinge","balance"],rounds:1},
-    {id:"quick",name:"झटपट 8",sub:"8 अलग · ~10 मिनट",ids:["march","open","squat","press","curl","jacks","cross","balance"],rounds:1},
-    {id:"strong",name:"ताक़त और पैर",sub:"8 अलग · ~11 मिनट",ids:["squat","sumo","press","curl","hamcurl","abduct","hinge","balance"],rounds:1}
+    {id:"daily",name:"रोज़ का मिश्रण",sub:"12 अलग · ~16 मिनट",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"],rounds:1},
+    {id:"full",name:"पूरे 16",sub:"सभी 16 · ~21 मिनट",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","jacks","bend","lunge","cross","abduct","hinge","balance"],rounds:1},
+    {id:"quick",name:"झटपट 8",sub:"8 अलग · ~10 मिनट",ids:["march","open","squat","wallpush","uppercut","jacks","cross","balance"],rounds:1},
+    {id:"strong",name:"ताक़त और पैर",sub:"8 अलग · ~11 मिनट",ids:["squat","sumo","wallpush","lunge","abduct","hinge","cross","balance"],rounds:1}
   ],
   hist:"व्यायाम का इतिहास",noHist:"अभी कोई व्यायाम नहीं। 'आज' टैब से शुरू करें।",
   set:"⚙ सेटिंग",rounds:"कितने राउंड",sound:"आवाज़ और घंटी",
@@ -411,8 +411,8 @@ const T={
     higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",
     reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",
     hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",
-    curl:"हाथ कंधों तक और मोड़िए",open:"दोनों बाहें और चौड़ी फैलाएँ",hamcurl:"एड़ी पीछे और ऊपर मोड़िए",
-    press:"दोनों हाथ सिर के ऊपर पूरे सीधे कीजिए",cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
+    uppercut:"मुक्का और ऊपर मारिए",open:"दोनों बाहें और चौड़ी फैलाएँ",
+    cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
     lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
     hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! चलते रहिए या अगला दबाएँ"}
  }
@@ -447,7 +447,7 @@ const EX=[
   live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
  {id:"raise",cat:"mobility",view:"front",need:FULL,en:"Arm raise",hi:"हाथ ऊपर",
   tip:{en:"Raise both arms up overhead, then lower them slowly to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर धीरे नीचे लाएँ।"},
-  levels:[L2("Arm raise","हाथ ऊपर",16),L2("Arm raise","हाथ ऊपर",20),L2("Arm raise","हाथ ऊपर",24),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",28),L2("Arm raise","हाथ ऊपर",32),L2("Holding water bottles","पानी की बोतल लेकर",36)],
+  levels:[L2("Arm raise","हाथ ऊपर",16),L2("Arm raise","हाथ ऊपर",20),L2("Arm raise","हाथ ऊपर",24),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",28),L2("Arm raise","हाथ ऊपर",32),L2("Hold 2 s up","ऊपर 2 सेकंड रुकें",36)],
   low:false,rest:40,act:120,ideal:150,endCue:"higher",
   metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
   live:()=>null},
@@ -463,28 +463,26 @@ const EX=[
   low:true,rest:155,act:130,ideal:110,endCue:"low",
   metric:lm=>{const[h,k,a]=side(lm,[23,25,27]);return ang(h,k,a)},
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>65?"chest":null}},
- {id:"press",cat:"strength",isNew:true,view:"front",need:FULL,en:"Overhead press",hi:"ऊपर धकेलना",
-  tip:{en:"Start with hands at shoulder height. Push both arms straight up overhead, then back to shoulders.",hi:"हाथ कंधों के पास रखें। दोनों हाथ सिर के ऊपर सीधे धकेलें, फिर कंधों तक लाएँ।"},
-  levels:[L2("Empty hands","खाली हाथ",14),L2("Overhead press","ऊपर धकेलना",18),L2("Overhead press","ऊपर धकेलना",22),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",26),L2("Water bottles","पानी की बोतल लेकर",30),L2("Water bottles","पानी की बोतल लेकर",36)],
-  low:false,rest:112,act:128,ideal:138,endCue:"press",
-  metric:(lm,w)=>{
-    const torso=Math.max(.08,Math.abs(mid(lm[11],lm[12]).y-mid(lm[23],lm[24]).y));
-    const lift=Math.min((lm[11].y-lm[15].y)/torso,(lm[12].y-lm[16].y)/torso);
-    const el=Math.min(...pair(lm,w,11,13,15));
-    return lift<.15?40:Math.min(el,60+lift*160);
-  },
-  live:()=>null},
+ {id:"wallpush",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,13,15,23,27],en:"Wall push-up",hi:"दीवार पुश-अप",
+  tip:{en:"Stand an arm's length from a wall, hands at chest height. Bend elbows to bring chest near the wall, then push back.",hi:"दीवार से एक हाथ की दूरी पर खड़े हों, हाथ सीने की ऊँचाई पर। कोहनी मोड़कर सीना दीवार के पास लाएँ, फिर पीछे धकेलें।"},
+  levels:[L2("Close to wall","दीवार के पास",10),L2("Wall push-up","दीवार पुश-अप",14),L2("Wall push-up","दीवार पुश-अप",18),L2("Slow, 3 s in","धीरे, 3 सेकंड में अंदर",22),L2("Feet further back","पैर और पीछे",26),L2("Counter push-up","काउंटर पुश-अप",30)],
+  low:true,rest:150,act:122,ideal:102,endCue:"bend",
+  metric:lm=>{const[s,e,w]=side(lm,[11,13,15]);return ang(s,e,w)},
+  live:lm=>{const[s,h,a]=side(lm,[11,23,27]);return ang(s,h,a)<145?"straight":null}},
  {id:"step",cat:"cardio",view:"front",need:BODY,en:"Side steps",hi:"साइड स्टेप",
   tip:{en:"Step one foot out to the side and back, then the other. Swing your arms.",hi:"एक पैर बगल में रखें और वापस लाएँ, फिर दूसरा। हाथ भी चलाएँ।"},
   levels:[L2("Side steps","साइड स्टेप",24),L2("Side steps","साइड स्टेप",30),L2("Side steps","साइड स्टेप",36),L2("Brisk side steps","तेज़ साइड स्टेप",44),L2("Brisk side steps","तेज़ साइड स्टेप",52),L2("Brisk side steps","तेज़ साइड स्टेप",60)],
   low:false,rest:175,act:220,ideal:260,endCue:"wide",
   metric:lm=>{const hw=Math.abs(lm[23].x-lm[24].x);return hw<.03?100:100*Math.abs(lm[27].x-lm[28].x)/hw},
   live:()=>null},
- {id:"curl",cat:"strength",isNew:true,view:"front",need:FULL,en:"Arm curls",hi:"बाहें मोड़ना",
-  tip:{en:"Keep elbows by your sides. Curl both hands up toward your shoulders, then lower.",hi:"कोहनी बगल में रखें। दोनों हाथ कंधों तक मोड़ें, फिर धीरे नीचे लाएँ।"},
-  levels:[L2("Empty hands","खाली हाथ",16),L2("Arm curls","बाहें मोड़ना",20),L2("Arm curls","बाहें मोड़ना",24),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",28),L2("Water bottles","पानी की बोतल लेकर",32),L2("Water bottles","पानी की बोतल लेकर",36)],
-  low:true,rest:142,act:105,ideal:88,endCue:"curl",
-  metric:(lm,w)=>Math.max(...pair(lm,w,11,13,15)),
+ {id:"uppercut",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Uppercuts",hi:"अपरकट मुक्के",
+  tip:{en:"Knees soft, fists by your chin. Drive one fist upward in an arc toward eye height, then switch sides.",hi:"घुटने हल्के मुड़े, मुट्ठी ठोड़ी के पास। एक-एक हाथ से नीचे से ऊपर की ओर ज़ोरदार मुक्का मारें।"},
+  levels:[L2("Steady uppercuts","आराम से अपरकट",24),L2("Uppercuts","अपरकट मुक्के",32),L2("Uppercuts","अपरकट मुक्के",40),L2("Brisk uppercuts","तेज़ अपरकट",48),L2("Brisk uppercuts","तेज़ अपरकट",56),L2("Brisk uppercuts","तेज़ अपरकट",64)],
+  low:false,rest:-5,act:12,ideal:24,endCue:"uppercut",
+  metric2:lm=>{
+    const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));
+    return [100*(lm[11].y-lm[15].y)/torso,100*(lm[12].y-lm[16].y)/torso];
+  },
   live:()=>null},
  {id:"sumo",cat:"strength",isNew:true,view:"front",need:FULL,en:"Wide squat",hi:"चौड़ा बैठना",
   tip:{en:"Stand with feet wide apart, chest up. Bend both knees smoothly into a shallow squat and stand tall.",hi:"पैर चौड़े खोलकर खड़े हों, सीना ऊपर। दोनों घुटने आराम से मोड़कर नीचे जाएँ और सीधे खड़े हों।"},
@@ -514,12 +512,12 @@ const EX=[
   low:false,rest:7,act:16,ideal:22,endCue:"side",
   metric:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24])),
   live:()=>null},
- {id:"hamcurl",cat:"strength",isNew:true,view:"side",sideOn:true,alt:true,need:[11,23,25,27],en:"Standing leg curls",hi:"पीछे पैर मोड़ना",
-  tip:{en:"Stand tall (hold a chair if needed) and curl one heel back toward your hip, then switch.",hi:"सीधे खड़े रहें (चाहें तो कुर्सी पकड़ें) और एक एड़ी पीछे कमर की ओर मोड़ें, फिर दूसरा पैर।"},
-  levels:[L2("Leg curls","पैर मोड़ना",20),L2("Leg curls","पैर मोड़ना",26),L2("Leg curls","पैर मोड़ना",32),L2("Leg curls","पैर मोड़ना",38),L2("Pause 1 s up","1 सेकंड रोकें",44),L2("Leg curls","पैर मोड़ना",50)],
-  low:true,rest:155,act:125,ideal:102,endCue:"hamcurl",
-  metric2:(lm,w)=>pair(lm,w,23,25,27),
-  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"lunge",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,23,25,27],en:"Step-back lunge",hi:"पीछे लंज",
+  tip:{en:"Step one foot back and lower your back knee smoothly, chest tall, then push back up. Switch legs.",hi:"एक पैर पीछे रखें और पीछे वाला घुटना धीरे नीचे लाएँ, सीना सीधा, फिर ऊपर उठें। पैर बदलें।"},
+  levels:[L2("Shallow lunge","हल्का लंज",10),L2("Step-back lunge","पीछे लंज",14),L2("Step-back lunge","पीछे लंज",18),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",22),L2("Step-back lunge","पीछे लंज",26),L2("Deep lunge","गहरा लंज",30)],
+  low:true,rest:158,act:132,ideal:112,endCue:"lunge",
+  metric:(lm,w)=>both(lm,w,23,25,27),
+  live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>30?"tall":null}},
  {id:"cross",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Knee to elbow",hi:"घुटना-कोहनी",
   tip:{en:"Hands by your ears. Lift one knee high and twist the opposite elbow toward it. Alternate sides.",hi:"हाथ कानों के पास। एक घुटना ऊपर उठाएँ और दूसरी कोहनी उसके पास लाएँ। बारी-बारी करें।"},
   levels:[L2("Steady pace","आराम से करें",20),L2("Knee to elbow","घुटना-कोहनी",26),L2("Knee to elbow","घुटना-कोहनी",32),L2("Brisk pace","तेज़ गति",38),L2("Brisk pace","तेज़ गति",44),L2("Brisk pace","तेज़ गति",50)],
@@ -539,7 +537,7 @@ const EX=[
   live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>20?"tall":null},
  {id:"hinge",cat:"strength",view:"side",sideOn:true,need:[11,23,25],en:"Bow forward",hi:"आगे झुकना",
   tip:{en:"Knees soft, back flat, push hips back and bow forward. Stand up tall.",hi:"घुटने हल्के मुड़े, पीठ सीधी, कमर पीछे करके आगे झुकें। फिर सीधे खड़े हों।"},
-  levels:[L2("Hands on hips","हाथ कमर पर",12),L2("Hands on hips","हाथ कमर पर",16),L2("Hands on hips","हाथ कमर पर",20),L2("Hands behind head","हाथ सिर के पीछे",24),L2("Hands behind head","हाथ सिर के पीछे",28),L2("Holding water bottles","पानी की बोतल लेकर",32)],
+  levels:[L2("Hands on hips","हाथ कमर पर",12),L2("Hands on hips","हाथ कमर पर",16),L2("Hands on hips","हाथ कमर पर",20),L2("Hands behind head","हाथ सिर के पीछे",24),L2("Hands behind head","हाथ सिर के पीछे",28),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",32)],
   low:true,rest:160,act:140,ideal:120,endCue:"hinge",
   metric:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)},
   live:()=>null},
@@ -555,9 +553,9 @@ const EX=[
   },
   live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null}
 ];
-const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["lunge","Reverse lunge","रिवर्स लंज"],["situp","Sit-up","सिट-अप"]];
+const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["situp","Sit-up","सिट-अप"],["press","Overhead press","ऊपर धकेलना"],["curl","Arm curls","बाहें मोड़ना"],["hamcurl","Standing leg curls","पीछे पैर मोड़ना"]];
 const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:!!h,old:1}]),...EX.map(e=>[e.id,e])]);
-const DEFAULT_ON=["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"];
+const DEFAULT_ON=["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"];
 
 // ---------- storage ----------
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
@@ -568,7 +566,7 @@ if(!S){
 }
 if(!S){try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}}
 if(!S||typeof S.data!="object"||!S.data||!T[S.lang])S={lang:S?.lang in T?S.lang:"en",data:{}};
-if((S.v??0)<6){S.on=[...DEFAULT_ON];S.rounds=1} // v6: 12 unique exercises, 1 non-repeating round, higher reps
+if((S.v??0)<7){S.on=[...DEFAULT_ON];S.rounds=1} // v7: 100% bodyweight lineup (wall push-up, uppercuts, step-back lunge)
 S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
 S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
 S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
@@ -579,7 +577,7 @@ if((S.v??0)<3){
  const byDay={};for(const l of logs)if(!l.used)(byDay[l.d]??=[]).push(l);
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
 }
-S.v=6;
+S.v=7;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 navigator.storage?.persist?.().catch(()=>{});
 save();

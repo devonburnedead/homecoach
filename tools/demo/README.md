@@ -22,11 +22,11 @@ Jobs used for v1.9, each with `&size=960&fps=24`:
 | jacks | `clip=Jumping_Jacks&out=f_jk1&still=Right&flaty=1&pin=1&view=front&speed=0.6`, then the same with `out=f_jk2&still=Left` |
 | bend | `clip=Jumping_Jacks&out=f_bend&proc=bend&hold=0&per=3&amp=1&to=3&flaty=1&pin=1&view=front` |
 | hinge | `clip=Idle&out=f_bow&proc=hinge&hold=0.5&per=2.6&amp=0.9&to=2.6&pin=1&view=side&gx=1&hb=14` |
-| curl | `clip=Idle&out=f_curl&proc=curl&hold=0.5&per=2.2&to=2.2&pin=1&view=front` |
+| wallpush | `clip=Idle&out=f_wallpush&proc=wallpush&wall=0.82&hold=0.5&per=2.4&to=2.4&pin=1&view=side3` |
 | open | `clip=Idle&out=f_open&proc=open&hold=0.5&per=2.8&to=2.8&pin=1&view=front` |
-| hamcurl | `clip=Idle&out=f_hamcurl&proc=hamcurl&hold=0.5&per=2.2&to=2.2&pin=1&view=side3` |
+| lunge | `clip=Idle&out=f_lunge&proc=lunge&hold=0.5&per=3.4&to=3.4&pin=1&view=side3` |
 | balance | `clip=Idle&out=f_balance&proc=balance&hold=0.5&per=4.0&to=4.0&pin=1&view=front` |
-| press | `clip=Idle&out=f_press&proc=press&hold=0.5&per=2.4&to=2.4&pin=1&view=front` |
+| uppercut | `clip=Idle&out=f_uppercut&proc=uppercut&hold=0.5&per=1.8&to=1.8&pin=1&view=q3` |
 | cross | `clip=Idle&out=f_cross&proc=cross&hold=0.5&per=2.4&to=2.4&pin=1&view=front` |
 | sumo | `clip=Idle&out=f_sumo&proc=sumo&hold=0.5&per=2.6&to=2.6&pin=1&view=front` |
 | abduct | `clip=Idle&out=f_abduct&proc=abduct&hold=0.5&per=2.4&to=2.4&pin=1&view=front` |

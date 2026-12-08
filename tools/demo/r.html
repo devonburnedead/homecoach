@@ -51,6 +51,8 @@ if(q.get("chair")){let az=null;if(q.get("chair")=="auto"){mix.setTime(+(q.get("s
  for(const[x,z]of[[-.2,-.19],[.2,-.19],[-.2,.19],[.2,.19]]){const l=new THREE.Mesh(new THREE.BoxGeometry(.04,.46,.04),m);l.position.set(x,.23,z);g.add(l)}
  const back=new THREE.Mesh(new THREE.BoxGeometry(.46,.5,.04),m);back.position.set(0,.73,-.2);g.add(back);
  g.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});g.position.z=az??cz;g.scale.setScalar(H/1.65);S.add(g)}
+if(q.get("wall")){const wm=new THREE.MeshStandardMaterial({color:"#c8d6cc",roughness:.85});
+ const w=new THREE.Mesh(new THREE.BoxGeometry(.9,1.85,.06),wm);w.position.set(0,.925,+q.get("wall"));w.castShadow=w.receiveShadow=true;w.scale.setScalar(H/1.65);S.add(w)}
 const sp=+(q.get("speed")||1),from=+q.get("from")||0,to=+q.get("to")||clip.duration,n=Math.round((to-from)*fps/sp),out=q.get("out");
 // proc=march: knees lifted on top of the base clip. ax/kx: axis signs found by eye.
 const bone=k=>{let r;M.traverse(o=>{if(o.isBone&&norm(o.name)==k&&!r)r=o});return r};
@@ -60,7 +62,7 @@ const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(
 const SP=q.get("proc")=="bend"?["Spine","Spine1","Spine2"].map(bone):[],bz=+(q.get("bz")||1);
 const HG=q.get("proc")=="hinge"?[bone("Hips"),bone("LeftUpLeg"),bone("RightUpLeg"),bone("LeftLeg"),bone("RightLeg")]:[],gx=+(q.get("gx")||1);
 const PROC=q.get("proc");
-const EXTRA=["curl","open","hamcurl","balance","press","cross","sumo","abduct"].includes(PROC)?["Hips","Spine","Spine1","LeftArm","RightArm","LeftForeArm","RightForeArm","LeftUpLeg","RightUpLeg","LeftLeg","RightLeg","LeftFoot","RightFoot"].map(bone).filter(Boolean):[];
+const EXTRA=["curl","open","hamcurl","balance","press","cross","sumo","abduct","wallpush","uppercut","lunge"].includes(PROC)?["Hips","Spine","Spine1","LeftArm","RightArm","LeftForeArm","RightForeArm","LeftUpLeg","RightUpLeg","LeftLeg","RightLeg","LeftFoot","RightFoot"].map(bone).filter(Boolean):[];
 const rotW=(b,axis,ang)=>{if(!b||!ang)return;M.updateMatrixWorld(true);const wq=b.getWorldQuaternion(new THREE.Quaternion()),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.invert().multiply(tq.setFromAxisAngle(axis,ang).multiply(wq)))};
 const B=Object.fromEntries(["Hips","Spine","Spine1","LeftArm","RightArm","LeftForeArm","RightForeArm","LeftUpLeg","RightUpLeg","LeftLeg","RightLeg","LeftFoot","RightFoot"].map(k=>[k,bone(k)]));
 let base=null;const hz0=hips.position.z,hy0=hips.position.y;
@@ -116,6 +118,33 @@ for(let i=0;i<n;i++){mix.setTime(q.get("hold")?+q.get("hold"):from+i/fps*sp);
   const aL=Math.max(0,Math.sin(ph))**1.2,aR=Math.max(0,Math.sin(ph+Math.PI))**1.2;
   rotW(B.LeftArm,Z,.45);rotW(B.RightArm,Z,-.45);
   rotW(B.LeftUpLeg,Z,.65*aL);rotW(B.RightUpLeg,Z,-.65*aR)}
+ if(PROC=="wallpush"){const s=.5-.5*Math.cos(2*Math.PI*(i/fps)/per),leanA=.16+.18*s;
+  B.LeftForeArm.quaternion.identity();B.RightForeArm.quaternion.identity();
+  B.Hips.quaternion.premultiply(tq.setFromAxisAngle(X,leanA));
+  hips.position.z=hz0-10+16*s;hips.position.y=hy0-5*s;
+  rotW(B.LeftArm,X,-1.48+.72*s);rotW(B.RightArm,X,-1.48+.72*s);
+  rotW(B.LeftArm,Z,.14+.38*s);rotW(B.RightArm,Z,-.14-.38*s);
+  rotW(B.LeftForeArm,Y,-.85*s);rotW(B.RightForeArm,Y,.85*s);
+  rotW(B.LeftForeArm,X,-.55*s);rotW(B.RightForeArm,X,-.55*s)}
+ if(PROC=="uppercut"){const ph=2*Math.PI*(i/fps)/per;
+  const aL=Math.max(0,Math.sin(ph))**1.15,aR=Math.max(0,Math.sin(ph+Math.PI))**1.15,a=aL-aR;
+  B.LeftUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-.14));B.RightUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-.14));
+  B.LeftLeg.quaternion.multiply(tq.setFromAxisAngle(X,-.22));B.RightLeg.quaternion.multiply(tq.setFromAxisAngle(X,-.22));
+  hips.position.y=hy0-3;
+  rotW(B.Spine,Y,-.42*a);
+  rotW(B.LeftArm,X,-.42-.98*aL);rotW(B.RightArm,X,-.42-.98*aR);
+  rotW(B.LeftArm,Z,.22);rotW(B.RightArm,Z,-.22);
+  rotW(B.LeftForeArm,X,-1.45+.2*aL);rotW(B.RightForeArm,X,-1.45+.2*aR)}
+ if(PROC=="lunge"){const u=((i/fps)%per)/per,p=u<.5?u*2:(u-.5)*2;
+  const a=.5-.5*Math.cos(2*Math.PI*p),back=u<.5?"Left":"Right",front=u<.5?"Right":"Left";
+  B[front+"UpLeg"].quaternion.premultiply(tq.setFromAxisAngle(X,-1.05*a));
+  B[front+"Leg"].quaternion.multiply(tq.setFromAxisAngle(X,-1.05*a));
+  B[front+"Foot"].quaternion.multiply(tq.setFromAxisAngle(X,.2*a));
+  B[back+"UpLeg"].quaternion.premultiply(tq.setFromAxisAngle(X,.65*a));
+  B[back+"Leg"].quaternion.multiply(tq.setFromAxisAngle(X,-1.15*a));
+  hips.position.y=hy0-22*a;
+  rotW(B.LeftArm,X,-.3*a);rotW(B.RightArm,X,-.3*a);
+  rotW(B.LeftArm,Z,.16+.16*a);rotW(B.RightArm,Z,-.16-.16*a)}
  M.updateMatrixWorld(true);ARMS.forEach((b,j)=>{const w=.5*Math.sin(2*Math.PI*(i/fps)/per+(j?0:Math.PI)),wq=b.getWorldQuaternion(new THREE.Quaternion()),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());
   b.quaternion.copy(pq.invert().multiply(tq.setFromAxisAngle(X,axs*w).multiply(wq)))});
 R.render(S,C);
