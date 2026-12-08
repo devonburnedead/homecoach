@@ -56,12 +56,16 @@ const sp=+(q.get("speed")||1),from=+q.get("from")||0,to=+q.get("to")||clip.durat
 const bone=k=>{let r;M.traverse(o=>{if(o.isBone&&norm(o.name)==k&&!r)r=o});return r};
 const LEGS=q.get("proc")=="march"?[["Left",0],["Right",Math.PI]].map(([s,ph])=>[bone(s+"UpLeg"),bone(s+"Leg"),bone(s+"Foot"),ph]):[];
 const per=+(q.get("per")||1.1),A=+(q.get("amp")||1.15),hx=+(q.get("hx")||1),kx=+(q.get("kx")||1);
-const X=new THREE.Vector3(1,0,0),Z=new THREE.Vector3(0,0,1),tq=new THREE.Quaternion(),axs=+(q.get("axs")||1),ARMS=LEGS.length?[bone("LeftArm"),bone("RightArm")]:[];
+const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1),tq=new THREE.Quaternion(),axs=+(q.get("axs")||1),ARMS=LEGS.length?[bone("LeftArm"),bone("RightArm")]:[];
 const SP=q.get("proc")=="bend"?["Spine","Spine1","Spine2"].map(bone):[],bz=+(q.get("bz")||1);
 const HG=q.get("proc")=="hinge"?[bone("Hips"),bone("LeftUpLeg"),bone("RightUpLeg"),bone("LeftLeg"),bone("RightLeg")]:[],gx=+(q.get("gx")||1);
-let base=null;const hz0=hips.position.z;
+const PROC=q.get("proc");
+const EXTRA=["curl","open","hamcurl","balance","press","cross","sumo","abduct"].includes(PROC)?["Hips","Spine","Spine1","LeftArm","RightArm","LeftForeArm","RightForeArm","LeftUpLeg","RightUpLeg","LeftLeg","RightLeg","LeftFoot","RightFoot"].map(bone).filter(Boolean):[];
+const rotW=(b,axis,ang)=>{if(!b||!ang)return;M.updateMatrixWorld(true);const wq=b.getWorldQuaternion(new THREE.Quaternion()),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.invert().multiply(tq.setFromAxisAngle(axis,ang).multiply(wq)))};
+const B=Object.fromEntries(["Hips","Spine","Spine1","LeftArm","RightArm","LeftForeArm","RightForeArm","LeftUpLeg","RightUpLeg","LeftLeg","RightLeg","LeftFoot","RightFoot"].map(k=>[k,bone(k)]));
+let base=null;const hz0=hips.position.z,hy0=hips.position.y;
 for(let i=0;i<n;i++){mix.setTime(q.get("hold")?+q.get("hold"):from+i/fps*sp);
- if(LEGS.length||SP.length||HG.length){const bs=[...LEGS.flat().filter(x=>x&&x.isBone),...ARMS,...SP,...HG];if(!base)base=bs.map(b=>b.quaternion.clone());else bs.forEach((b,j)=>b.quaternion.copy(base[j]))}
+ if(LEGS.length||SP.length||HG.length||EXTRA.length){const bs=[...LEGS.flat().filter(x=>x&&x.isBone),...ARMS,...SP,...HG,...EXTRA];if(!base)base=bs.map(b=>b.quaternion.clone());else bs.forEach((b,j)=>b.quaternion.copy(base[j]));hips.position.y=hy0}
  for(const[up,lo,ft,ph]of LEGS){const a=A*Math.max(0,Math.sin(2*Math.PI*(i/fps)/per+ph))**1.3;
   up.quaternion.premultiply(tq.setFromAxisAngle(X,-hx*a));lo.quaternion.multiply(tq.setFromAxisAngle(X,kx*a*1.35));ft.quaternion.multiply(tq.setFromAxisAngle(X,-kx*a*.35))}
  if(HG.length){const a=A*(.5-.5*Math.cos(2*Math.PI*(i/fps)/per));M.updateMatrixWorld(true);
@@ -69,6 +73,49 @@ for(let i=0;i<n;i++){mix.setTime(q.get("hold")?+q.get("hold"):from+i/fps*sp);
   HG[0].quaternion.premultiply(tq.setFromAxisAngle(X,gx*a));HG[0].position.z=hz0+(+q.get("hb")||-14)*a;M.updateMatrixWorld(true);
   [HG[1],HG[2]].forEach((b,j)=>{const pq=b.parent.getWorldQuaternion(new THREE.Quaternion());b.quaternion.copy(pq.invert().multiply(keep[j]))})}
  SP.forEach(b=>b.quaternion.premultiply(tq.setFromAxisAngle(Z,bz*A*.33*Math.sin(2*Math.PI*(i/fps)/per))));
+ if(PROC=="curl"){const s=.5-.5*Math.cos(2*Math.PI*(i/fps)/per);
+  rotW(B.LeftArm,Z,.12);rotW(B.RightArm,Z,-.12);rotW(B.LeftArm,X,-.15);rotW(B.RightArm,X,-.15);
+  rotW(B.LeftForeArm,X,-2.05*s);rotW(B.RightForeArm,X,-2.05*s)}
+ if(PROC=="open"){const s=.5-.5*Math.cos(2*Math.PI*(i/fps)/per),yaw=-.2+1.55*s;
+  B.LeftForeArm.quaternion.identity();B.RightForeArm.quaternion.identity();
+  rotW(B.LeftArm,X,-1.45);rotW(B.RightArm,X,-1.45);
+  rotW(B.LeftArm,Z,-.12);rotW(B.RightArm,Z,-.18);
+  rotW(B.LeftArm,Y,yaw);rotW(B.RightArm,Y,-yaw);
+  rotW(B.LeftForeArm,Y,-.22*(1-s));rotW(B.RightForeArm,Y,.22*(1-s))}
+ if(PROC=="hamcurl"){for(const[s,ph]of[["Left",0],["Right",Math.PI]]){
+  const a=Math.max(0,Math.sin(2*Math.PI*(i/fps)/per+ph))**1.25;
+  B[s+"UpLeg"].quaternion.premultiply(tq.setFromAxisAngle(X,.12*a));
+  B[s+"Leg"].quaternion.multiply(tq.setFromAxisAngle(X,-1.65*a))}}
+ if(PROC=="balance"){const u=((i/fps)%per)/per,p=u<.5?u*2:(u-.5)*2;
+  const e=p<.18?p/.18:p>.82?(1-p)/.18:1,a=e*e*(3-2*e),s=u<.5?"Left":"Right";
+  rotW(B.LeftArm,Z,.68*a+.18);rotW(B.RightArm,Z,-.68*a-.18);
+  B[s+"UpLeg"].quaternion.premultiply(tq.setFromAxisAngle(X,-.88*a));
+  B[s+"Leg"].quaternion.multiply(tq.setFromAxisAngle(X,-1.25*a));
+  B[s+"Foot"].quaternion.multiply(tq.setFromAxisAngle(X,.3*a))}
+ if(PROC=="press"){const s=.5-.5*Math.cos(2*Math.PI*(i/fps)/per);
+  B.LeftForeArm.quaternion.identity();B.RightForeArm.quaternion.identity();
+  rotW(B.LeftArm,Z,1.42+1.25*s);rotW(B.RightArm,Z,-1.42-1.25*s);
+  rotW(B.LeftForeArm,Z,1.45*(1-s));rotW(B.RightForeArm,Z,-1.45*(1-s))}
+ if(PROC=="cross"){const ph=2*Math.PI*(i/fps)/per;
+  B.LeftForeArm.quaternion.identity();B.RightForeArm.quaternion.identity();
+  rotW(B.LeftArm,Z,1.35);rotW(B.RightArm,Z,-1.35);
+  rotW(B.LeftForeArm,Z,1.75);rotW(B.RightForeArm,Z,-1.75);
+  const aL=Math.max(0,Math.sin(ph))**1.2,aR=Math.max(0,Math.sin(ph+Math.PI))**1.2,a=aL-aR;
+  B.LeftUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-1.15*aL));B.LeftLeg.quaternion.multiply(tq.setFromAxisAngle(X,-1.35*aL));
+  B.RightUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-1.15*aR));B.RightLeg.quaternion.multiply(tq.setFromAxisAngle(X,-1.35*aR));
+  rotW(B.Spine,Y,-.45*a);rotW(B.Spine1,X,.32*(aL+aR));
+  rotW(B.RightArm,X,-1.05*aL);rotW(B.LeftArm,X,-1.05*aR)}
+ if(PROC=="sumo"){const s=.5-.5*Math.cos(2*Math.PI*(i/fps)/per);
+  rotW(B.LeftUpLeg,Z,.28+.18*s);rotW(B.RightUpLeg,Z,-.28-.18*s);
+  B.LeftUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-.95*s));B.RightUpLeg.quaternion.premultiply(tq.setFromAxisAngle(X,-.95*s));
+  B.LeftLeg.quaternion.multiply(tq.setFromAxisAngle(X,-1.45*s));B.RightLeg.quaternion.multiply(tq.setFromAxisAngle(X,-1.45*s));
+  B.LeftFoot.quaternion.multiply(tq.setFromAxisAngle(X,.45*s));B.RightFoot.quaternion.multiply(tq.setFromAxisAngle(X,.45*s));
+  hips.position.y=hy0-26*s;
+  rotW(B.LeftArm,X,-1.1*s);rotW(B.RightArm,X,-1.1*s);rotW(B.LeftArm,Z,.12);rotW(B.RightArm,Z,-.12)}
+ if(PROC=="abduct"){const ph=2*Math.PI*(i/fps)/per;
+  const aL=Math.max(0,Math.sin(ph))**1.2,aR=Math.max(0,Math.sin(ph+Math.PI))**1.2;
+  rotW(B.LeftArm,Z,.45);rotW(B.RightArm,Z,-.45);
+  rotW(B.LeftUpLeg,Z,.65*aL);rotW(B.RightUpLeg,Z,-.65*aR)}
  M.updateMatrixWorld(true);ARMS.forEach((b,j)=>{const w=.5*Math.sin(2*Math.PI*(i/fps)/per+(j?0:Math.PI)),wq=b.getWorldQuaternion(new THREE.Quaternion()),pq=b.parent.getWorldQuaternion(new THREE.Quaternion());
   b.quaternion.copy(pq.invert().multiply(tq.setFromAxisAngle(X,axs*w).multiply(wq)))});
 R.render(S,C);

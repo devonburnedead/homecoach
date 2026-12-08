@@ -8,330 +8,639 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fffaf2;--ink:#17201b;--soft:#4a544e;--line:#e7e1d6;--card:#fff;--go:#0a8f5a;--goink:#0a6b44;--tint:#e8f5ee;--empty:#f1efe9;--sun:#f4b400;--bad:#d9480f}
-@media(prefers-color-scheme:dark){:root{--bg:#121614;--ink:#eef2ee;--soft:#a9b3ac;--line:#2a332d;--card:#1a211d;--goink:#6fd3a5;--tint:#1d3327;--empty:#202823}}
+:root{
+  --bg:#faf5ec;--ink:#14201a;--soft:#506057;--line:#e7dfd2;--card:#ffffff;
+  --go:#0a8f5a;--go2:#066b43;--goink:#086841;--tint:#e6f6ee;--empty:#eee9df;
+  --sun:#f4b400;--sun-bg:#fff5d6;--bad:#d9480f;--bad-bg:#fdece4;
+  --sh:0 2px 10px rgba(20,32,26,.05);--sh2:0 8px 24px rgba(10,143,90,.22);
+  --nav-h:68px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1411;--ink:#eef3ef;--soft:#a2b0a7;--line:#26312a;--card:#171f1a;
+    --go:#10a367;--go2:#0a7348;--goink:#76dfb0;--tint:#183326;--empty:#222b25;
+    --sun:#f7c325;--sun-bg:#332a10;--bad:#ef6330;--bad-bg:#381c14;
+    --sh:0 2px 12px rgba(0,0,0,.28);--sh2:0 8px 24px rgba(0,0,0,.45);
+  }
+}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
-h1{font-size:30px;line-height:1.1;margin:8px 0 12px;font-weight:800}
-h2{font-size:22px;margin:28px 0 10px;font-weight:800}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(var(--nav-h) + max(24px,env(safe-area-inset-bottom)))}
+.wrap.nonav{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;margin:22px 0 10px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
 p{margin:4px 0}
-.soft{color:var(--soft);font-size:16px}
+.soft{color:var(--soft);font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer}
-/* Instant press feedback: without it taps feel ignored on a slow phone. */
-button,a.big,a.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .08s}
-button:active,a.big:active{transform:scale(.97);filter:brightness(.9)}
-button:disabled{opacity:.35}
-.today{background:var(--go);color:#fff;border-radius:20px;padding:20px;margin:16px 0}
-.today .lab{font-size:17px;opacity:.9}
-.today .what{font-size:30px;font-weight:800;line-height:1.15;margin:2px 0 10px}
-.today .what .sub{display:block;font-size:18px;font-weight:600;opacity:.9}
-.today .figs{display:flex;flex-wrap:wrap;gap:5px}
-.today .figs img{width:40px;height:40px;border-radius:50%;display:block}
-.today button{width:100%;min-height:64px;border:0;border-radius:14px;background:#fff;color:#0a6b44;font-size:22px;font-weight:800;margin-top:16px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
-.stat b{display:block;font-size:30px;line-height:1.1;color:var(--goink)}
-.stat span{font-size:15px;color:var(--soft)}
-.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:110px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 0}
-.chart div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--soft)}
-.chart i{display:block;width:100%;background:var(--go);border-radius:4px 4px 0 0;min-height:2px}
-.chart i.h{opacity:.45}
-.goal{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:17px}
-.goal i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
-.goal i.on{background:#fff}
-.goal span{margin-left:4px}
+button,a.big,a.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .09s ease,filter .09s ease,background-color .15s,border-color .15s}
+button:active,a.big:active{transform:scale(.97);filter:brightness(.93)}
+button:disabled{opacity:.38;pointer-events:none}
+
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px}
+.topbar .date{font-size:14px;color:var(--soft);font-weight:600;margin-top:2px}
+.langpill{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--sh);flex:none}
+.langpill button{border:0;background:transparent;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:800;color:var(--soft);min-height:36px}
+.langpill button.on{background:var(--go);color:#fff}
+
+/* Hero Today Card */
+.today{background:linear-gradient(145deg,var(--go),var(--go2));color:#fff;border-radius:24px;padding:20px;margin:10px 0 16px;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.today::before{content:"";position:absolute;right:-36px;top:-36px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.today-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
+.today .status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);padding:3px 11px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:6px}
+.today .what{font-size:28px;font-weight:800;line-height:1.12;margin:2px 0 6px}
+.today .what .sub{display:block;font-size:16px;font-weight:600;opacity:.92;margin-top:2px}
+.coach{width:80px;height:80px;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none;object-fit:cover}
+.big-coach{display:block;width:148px;height:148px;margin:16px auto 10px;border-radius:30px;background:#fff;box-shadow:var(--sh)}
+.today .figs{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.today .figs img{width:35px;height:35px;border-radius:50%;display:block;background:#eef6f0;border:2px solid rgba(255,255,255,.7);object-fit:cover}
+.today .figs .more{width:35px;height:35px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.goal{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:15px;font-weight:600}
+.goal i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.9);display:inline-grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.goal i.on{background:#fff;color:var(--go2)}
+.today .cta{width:100%;min-height:60px;border:0;border-radius:16px;background:#fff;color:#086841;font-size:21px;font-weight:800;margin-top:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+
+/* Weekly Checkmark Strip */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px;box-shadow:var(--sh);margin-bottom:12px}
+.wday{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--soft)}
+.wday.now{color:var(--ink)}
+.wdot{width:32px;height:32px;border-radius:50%;background:var(--empty);display:grid;place-items:center;font-size:15px;font-weight:800;color:transparent;border:2px solid transparent}
+.wday.now .wdot{border-color:var(--go)}
+.wdot.done{background:var(--go);color:#fff;border-color:var(--go)}
+
+/* Stats & Interactive 14-day Chart */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:28px;line-height:1.1;color:var(--goink);font-weight:800}
+.stat span{font-size:14px;color:var(--soft);font-weight:600}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 10px 8px;margin-top:12px;box-shadow:var(--sh)}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:104px}
+.chart button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--soft);border-radius:6px}
+.chart button.sel{background:var(--tint)}
+.chart i{display:block;width:100%;background:var(--go);border-radius:4px 4px 0 0;min-height:3px;transition:height .2s}
+.chart i.h{opacity:.48}
 .chart i.z{background:var(--empty)}
-.chart div.now span{color:var(--ink);font-weight:800}
-.ex{display:grid;grid-template-columns:60px 1fr auto auto;gap:4px 10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;margin:10px 0}
-.ex.off{opacity:.55}
-.ex img{width:60px;height:60px;border-radius:14px;display:block}
-.how{border:0;background:none;padding:0;position:relative}
-.how::after{content:"?";font-weight:800;position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--go);color:#fff;font-size:11px;display:grid;place-items:center}
-dialog{border:0;border-radius:20px;padding:16px;width:min(92vw,520px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog .demo{width:100%;aspect-ratio:1;border-radius:14px;background:#eef6f0;display:block;overflow:hidden}
-.demo video{width:100%;height:100%;object-fit:contain;display:block}
-dialog b{display:block;font-size:24px;margin:10px 0 2px}
-dialog p{font-size:19px;margin:0 0 12px}
-.ex b{font-size:20px;display:block;line-height:1.2}
-.ex .soft{font-size:15px;line-height:1.3;display:block}
-.tog{min-height:48px;min-width:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:15px;font-weight:800;padding:4px 8px}
+.chart button.now span{color:var(--ink);font-weight:800}
+.chart small{font-size:10px;font-weight:800;color:var(--goink);line-height:1.1;margin-bottom:2px}
+.chartinfo{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chartinfo b{color:var(--ink)}
+
+/* Presets & Category Filters */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:15px;font-weight:700;min-height:42px;display:inline-flex;align-items:center;gap:6px;box-shadow:var(--sh)}
+.chip.on{border-color:var(--go);background:var(--tint);color:var(--goink)}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 14px}
+.preset{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;text-align:left;box-shadow:var(--sh)}
+.preset.on{border-color:var(--go);background:var(--tint)}
+.preset b{display:block;font-size:16px;line-height:1.2}
+.preset span{display:block;font-size:13px;color:var(--soft)}
+
+/* Exercise Cards */
+.ex{display:grid;grid-template-columns:64px 1fr auto auto;gap:4px 10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px 10px 10px 12px;margin:10px 0;box-shadow:var(--sh);transition:opacity .15s,border-color .15s}
+.ex.off{opacity:.58}
+.ex img{width:64px;height:64px;border-radius:15px;display:block;background:#eef6f0;object-fit:cover}
+.how{border:0;background:none;padding:0;position:relative;border-radius:15px}
+.how::after{content:"?";font-weight:800;position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:var(--go);color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ex b{font-size:19px;display:block;line-height:1.18}
+.ex .soft{font-size:14px;line-height:1.28;display:block;margin-top:2px}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pill{background:var(--tint);color:var(--goink);border-radius:999px;padding:1px 9px;font-weight:800;font-size:12px;white-space:nowrap}
+.pill.cat{background:var(--empty);color:var(--soft);font-weight:700}
+.pill.new{background:var(--sun-bg);color:#8a5d00}
+@media(prefers-color-scheme:dark){.pill.new{color:var(--sun)}}
+.lvbar{display:inline-flex;gap:3px;vertical-align:middle}
+.lvbar i{width:7px;height:5px;border-radius:3px;background:var(--empty);display:block}
+.lvbar i.on{background:var(--go)}
+.tog{min-height:46px;min-width:58px;border-radius:13px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:800;padding:4px 9px}
 .tog.on{border-color:var(--go);background:var(--tint);color:var(--goink)}
-.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--go);color:#fff;font-size:18px;display:grid;place-items:center}
-.pill{background:var(--tint);color:var(--goink);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;white-space:nowrap}
-.fig{fill:none;stroke:var(--go);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.fig .hd{fill:var(--go);stroke:none}
-.fig .prop{stroke:var(--soft);stroke-width:3;opacity:.6}
-.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:8px 0}
-.dcard b{font-size:18px}
-.dcard div{display:flex;justify-content:space-between;gap:10px;font-size:17px}
-.st{color:var(--sun)}
-details{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
-summary{font-size:20px;font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
-.btn{min-height:52px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:18px}
-.btn.on{border-color:var(--go);background:var(--tint);font-weight:800}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--go);color:#fff;font-size:17px;display:grid;place-items:center;box-shadow:0 3px 8px rgba(10,143,90,.28)}
+
+/* Dialog */
+dialog{border:0;border-radius:24px;padding:18px;width:min(92vw,500px);background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.64);backdrop-filter:blur(2px)}
+dialog .demo{width:100%;aspect-ratio:1;border-radius:16px;background:#eef6f0;display:block;overflow:hidden}
+.demo video{width:100%;height:100%;object-fit:contain;display:block}
+dialog b{display:block;font-size:23px;margin:12px 0 3px;line-height:1.15}
+dialog p{font-size:18px;margin:0 0 14px;color:var(--soft)}
+
+/* History & Settings */
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:10px 0;box-shadow:var(--sh)}
+.dcard-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.dcard-h b{font-size:16px}
+.dcard .erow{display:flex;justify-content:space-between;gap:10px;font-size:16px;padding:3px 0;border-top:1px dashed var(--line)}
+.dcard .erow:first-of-type{border-top:0}
+.st{color:var(--sun);letter-spacing:1px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;box-shadow:var(--sh)}
+.scard h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.btn{min-height:48px;padding:8px 15px;border-radius:13px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
+.btn.on{border-color:var(--go);background:var(--tint);color:var(--goink);font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-code{font-size:16px;word-break:break-all;background:var(--empty);padding:2px 6px;border-radius:6px}
-.big{width:100%;min-height:64px;border:0;border-radius:16px;background:var(--go);color:#fff;font-size:22px;font-weight:800}
-.place{text-align:center}
-.place svg{width:100%;max-width:420px;height:auto;margin:8px auto;display:block}
-.place p{font-size:22px;line-height:1.4;margin:12px 0 20px}
-#cam{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;color:#fff}
-#stage{position:relative;flex:1;overflow:hidden}
-#stage>video,#stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.mirror{transform:scaleX(-1)}
-#hud{position:absolute;left:0;right:0;top:0;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;text-shadow:0 2px 6px #000}
-#name{font-size:24px;font-weight:800;line-height:1.2}
-#time{font-size:40px;font-weight:800;line-height:1.1}
-#step{font-size:17px;opacity:.85}
-#count{font-size:130px;font-weight:800;line-height:.9;flex:none}
-#count small{font-size:36px;opacity:.85}
-#cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;overflow:auto;padding-top:max(12px,env(safe-area-inset-top));text-align:center;padding:16px;background:rgba(0,0,0,.88);text-shadow:0 3px 12px #000}
-#cd .demo{width:min(100%,520px);height:32vh;border-radius:18px;background:#eef6f0;overflow:hidden}
-#cd .t{font-size:20px;line-height:1.3;max-width:520px}
-#cd .n{font-size:72px;font-weight:800;line-height:1}
-#cd .x{font-size:30px;font-weight:800;line-height:1.2}
-#cd .h{font-size:24px;line-height:1.3}
-#cue{position:absolute;left:12px;right:12px;bottom:12px;min-height:96px;padding:20px;border-radius:18px;font:800 32px/1.2 Mukta,system-ui,sans-serif;text-align:center;background:#1f2622;display:grid;place-items:center}
-#cue.good{background:var(--go)}
-#cue.bad{background:var(--bad)}
-#bar{display:flex;gap:10px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#000}
-#bar button{min-height:72px;border-radius:14px;border:0;font-size:22px;font-weight:800}
-#flip{width:64px;flex:none;background:#2a2a2a;color:#fff;display:grid;place-items:center}
-#quit{flex:1;background:#2a2a2a;color:#bbb}
-#next{flex:2;background:var(--go);color:#fff}
-#result{text-align:center}
-#result .dcard div{text-align:left}
-.coach{float:right;width:84px;height:84px;margin:-6px -4px 0 8px;border-radius:18px;background:#fff}
-.big-coach{float:none;display:block;width:160px;height:160px;margin:24px auto 8px;border-radius:32px}
-.setup{background:var(--card);border:2px solid var(--go);border-radius:20px;padding:16px;margin:16px 0}
-.setup b{font-size:20px;display:block;margin-bottom:4px}
+.big{width:100%;min-height:60px;border:0;border-radius:16px;background:var(--go);color:#fff;font-size:21px;font-weight:800;box-shadow:0 4px 12px rgba(10,143,90,.25)}
+.setup{background:var(--card);border:2px solid var(--go);border-radius:20px;padding:16px;margin:12px 0 16px;box-shadow:var(--sh)}
+.setup b{font-size:19px;display:block;margin-bottom:4px}
 .setup .big,.setup .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px;width:100%}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
-.warn{background:var(--tint);color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:18px}
-.badge{width:88px;height:88px;border-radius:50%;margin:24px auto 8px;display:grid;place-items:center;font-size:48px;color:#fff;background:var(--go)}
-.badge.star{background:var(--sun)}
-.up{background:var(--sun);color:#17201b;border-radius:16px;padding:16px;margin:16px 0;font-size:20px;font-weight:800;text-align:left}
+.warn{background:var(--bad-bg);color:var(--ink);border-left:4px solid var(--bad);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:17px;text-align:left}
+
+/* Bottom Navigation */
+.bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,calc(50% - 280px)) max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:20;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
+.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;color:var(--soft);font-size:13px;font-weight:700;padding:4px}
+.bnav button.on{color:var(--goink);background:var(--tint);font-weight:800}
+.bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+
+/* Placement Guide */
+.place{text-align:center}
+.place svg{width:100%;max-width:400px;height:auto;margin:12px auto;display:block}
+.place p{font-size:20px;line-height:1.45;margin:12px 0 20px;color:var(--soft)}
+.fig{fill:none;stroke:var(--go);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.fig .prop{stroke:var(--soft);stroke-width:3;opacity:.6}
+
+/* Camera Workout Stage */
+#cam{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;color:#fff;z-index:30}
+#stage{position:relative;flex:1;overflow:hidden}
+#stage.lost::after{content:"";position:absolute;inset:8px;border:3px dashed rgba(244,180,0,.85);border-radius:18px;pointer-events:none}
+#stage>video,#stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mirror{transform:scaleX(-1)}
+#progbar{position:absolute;left:0;right:0;top:0;height:6px;background:rgba(255,255,255,.18);z-index:5}
+#progfill{height:100%;width:0%;background:var(--go);transition:width .25s ease,background-color .25s}
+#progfill.done{background:var(--sun)}
+#hud{position:absolute;left:10px;right:10px;top:max(12px,env(safe-area-inset-top));padding:10px 14px;border-radius:18px;background:rgba(12,18,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:4}
+#name{font-size:21px;font-weight:800;line-height:1.15}
+#time{font-size:28px;font-weight:800;line-height:1.1;color:#a8f0cd}
+#step{font-size:14px;opacity:.85;font-weight:600}
+#count{font-size:78px;font-weight:800;line-height:.9;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+#count small{font-size:26px;opacity:.82;font-weight:700}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18);color:#7ff5be}100%{transform:scale(1)}}
+.pop{animation:pop .26s ease}
+#cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 16px 16px;text-align:center;background:rgba(8,12,10,.92);text-shadow:0 2px 10px #000;z-index:6}
+#cd .demo{width:min(100%,460px);height:32vh;border-radius:20px;background:#eef6f0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#cd .t{font-size:19px;line-height:1.32;max-width:480px;opacity:.92}
+#cd .n{font-size:66px;font-weight:800;line-height:1;color:#7ff5be}
+#cd .x{font-size:28px;font-weight:800;line-height:1.18}
+#cd .h{font-size:18px;line-height:1.3;background:rgba(255,255,255,.14);padding:4px 14px;border-radius:999px;font-weight:700}
+#pauseov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:7;padding:24px}
+#pauseov b{font-size:34px;display:block;margin-bottom:8px}
+#cue{position:absolute;left:12px;right:12px;bottom:12px;min-height:82px;padding:16px 18px;border-radius:18px;font:800 26px/1.2 Mukta,system-ui,sans-serif;text-align:center;background:rgba(20,28,24,.88);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:4;transition:background-color .2s}
+#cue.good{background:var(--go)}
+#cue.bad{background:var(--bad)}
+#bar{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#0a0d0b}
+#bar button{min-height:62px;border-radius:14px;border:0;font-size:19px;font-weight:800}
+#flip,#pause{width:58px;flex:none;background:#232a26;color:#fff;display:grid;place-items:center}
+#quit{flex:1;background:#232a26;color:#cbd3ce}
+#next{flex:2;background:var(--go);color:#fff}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(244,180,0,.6)}50%{box-shadow:0 0 0 8px rgba(244,180,0,0)}}
+#next.ready{background:var(--sun);color:#14201a;animation:glow 1.4s infinite}
+
+/* Results */
+#result{text-align:center}
+#result .dcard .erow{text-align:left}
+.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sumitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 8px;box-shadow:var(--sh)}
+.sumitem b{display:block;font-size:24px;color:var(--goink);line-height:1.1}
+.sumitem span{font-size:13px;color:var(--soft);font-weight:600}
+.up{background:var(--sun);color:#14201a;border-radius:18px;padding:16px;margin:14px 0;font-size:19px;font-weight:800;text-align:left;box-shadow:var(--sh)}
+.pb{display:inline-block;background:var(--sun-bg);color:#8a5d00;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
+@media(prefers-color-scheme:dark){.pb{color:var(--sun)}}
 </style>
 </head>
 <body>
+
 <div id="home" class="wrap">
-  <h1 id="hello"></h1>
-  <div id="today" class="today"></div>
-  <div id="setup" class="setup" hidden></div>
-  <h2 id="h-prog"></h2>
-  <div id="stats" class="stats"></div>
-  <div id="chart" class="chart"></div>
-  <p id="chartcap" class="soft" style="margin-top:6px"></p>
-  <h2 id="h-all"></h2>
-  <p id="allcap" class="soft"></p>
-  <div id="list"></div>
-  <h2 id="h-hist"></h2>
-  <div id="hist"></div>
-  <details>
-    <summary id="h-set"></summary>
-    <p class="soft" id="l-rounds"></p>
-    <div class="row" id="rounds"></div>
-    <p class="soft" id="l-lang" style="margin-top:16px"></p>
-    <div class="row"><button class="btn" id="lang-en">English</button><button class="btn" id="lang-hi">हिंदी</button></div>
-    <p class="soft" id="novoice" hidden></p>
-    <div id="remset"></div>
-  </details>
-  <p class="soft" id="safety" style="margin-top:24px"></p>
+  <div class="topbar">
+    <div><h1 id="hello"></h1><div id="todaydate" class="date"></div></div>
+    <div class="langpill" role="group" aria-label="Language">
+      <button id="q-en">EN</button><button id="q-hi">हिंदी</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: TODAY -->
+  <section id="tab-today">
+    <div id="today" class="today"></div>
+    <div id="setup" class="setup" hidden></div>
+    <h2 id="h-prog"></h2>
+    <div id="week" class="week"></div>
+    <div id="stats" class="stats"></div>
+    <div id="chartbox" class="chartbox" hidden>
+      <div id="chart" class="chart"></div>
+      <div id="chartinfo" class="chartinfo"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EXERCISES -->
+  <section id="tab-ex" hidden>
+    <h2 id="h-presets" style="margin-top:6px"></h2>
+    <div id="presets" class="presets"></div>
+    <h2 id="h-all" style="margin-top:14px"></h2>
+    <p id="allcap" class="soft" style="margin-bottom:8px"></p>
+    <div id="cats" class="chips"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- TAB 3: HISTORY & SETTINGS -->
+  <section id="tab-hist" hidden>
+    <h2 id="h-hist" style="margin-top:6px"></h2>
+    <div id="hist"></div>
+    <div class="scard">
+      <h3 id="h-set"></h3>
+      <p class="soft" id="l-rounds"></p>
+      <div class="row" id="rounds"></div>
+      <p class="soft" id="l-sound" style="margin-top:14px"></p>
+      <div class="row" id="sound"></div>
+      <p class="soft" id="l-lang" style="margin-top:14px"></p>
+      <div class="row"><button class="btn" id="lang-en">English</button><button class="btn" id="lang-hi">हिंदी</button></div>
+      <p class="soft" id="novoice" hidden></p>
+      <div id="remset"></div>
+      <p class="soft" id="l-backup" style="margin-top:16px"></p>
+      <div class="row">
+        <button class="btn" id="b-export"></button>
+        <button class="btn" id="b-import"></button>
+        <input type="file" id="f-import" accept="application/json,.json" hidden>
+      </div>
+      <p class="soft" id="backup-msg"></p>
+    </div>
+    <p class="soft" id="safety" style="margin-top:16px;text-align:center"></p>
+  </section>
 </div>
+
+<nav id="bnav" class="bnav" aria-label="Navigation">
+  <button data-tab="today" class="on">
+    <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+    <span id="nav-today"></span>
+  </button>
+  <button data-tab="ex">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M6 10h12M12 7.5V15l-4 6M12 15l4 6"/></svg>
+    <span id="nav-ex"></span>
+  </button>
+  <button data-tab="hist">
+    <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+    <span id="nav-hist"></span>
+  </button>
+</nav>
 
 <dialog id="howd"><div id="howv" class="demo"></div><b id="howt"></b><p id="howp"></p><button class="big" id="howok"></button></dialog>
 
-<div id="place" class="wrap place" hidden></div>
+<div id="place" class="wrap nonav place" hidden></div>
 
 <div id="cam" hidden>
   <div id="stage">
+    <div id="progbar"><div id="progfill"></div></div>
     <video id="vid" playsinline muted class="mirror"></video>
     <canvas id="cv" class="mirror"></canvas>
     <div id="hud"><div><div id="name"></div><div id="time"></div><div id="step"></div></div><div id="count"></div></div>
     <div id="cue"></div>
     <div id="cd" hidden></div>
+    <div id="pauseov" hidden><div><b id="pauset"></b><p id="pausep" class="soft" style="color:#dbe5df"></p></div></div>
   </div>
-  <div id="bar"><button id="flip" aria-label="Flip camera"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button><button id="quit"></button><button id="next"></button></div>
+  <div id="bar">
+    <button id="flip" aria-label="Flip camera"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></button>
+    <button id="pause" aria-label="Pause"><svg id="pauseico" viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></button>
+    <button id="quit"></button>
+    <button id="next"></button>
+  </div>
 </div>
 
-<div id="result" class="wrap" hidden></div>
+<div id="result" class="wrap nonav" hidden></div>
 
 <script type="module">
 // Pose engine and model ship with the app (vendor/, MediaPipe tasks-vision 0.10.14): starts offline and fast.
 import {PoseLandmarker,FilesetResolver} from "./vendor/vision_bundle.mjs";
-import {still,play} from "./anim.js";
+import {still,play,stop} from "./anim.js";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
-// One shared link; old ?u= links still open this page and the param is ignored.
 const KEY="homecoach2",GOAL=1; // GOAL: workouts a day. Each parent has the app on their own phone.
 
 // ---------- words (UI + voice) ----------
 const T={
- en:{hello:"Namaste",today:"Today's workout",todayN:n=>n?"Done today ✓":"Not done yet today",nToday:"workouts today",nWeek:"workouts this week",practice:"Practice",min:(n,k,r)=>`About ${n} min<span class="sub">${k} exercises${r>1?`, ${r} rounds`:""}</span>`,start:"Start workout",doneToday:"Today's workout is done!",again:"Start another workout",prog:"Progress",streak:"day streak",chart:"Your workouts, last 14 days",all:"Exercises",allcap:"Tap a picture to see how it's done. In/Out chooses what goes in your workout. ▶ practises one on its own.",inW:"In",outW:"Out",level:"Level",reps:"reps",secs:"s",best:"best",hist:"History",noHist:"No workouts yet. Tap Start above.",set:"⚙ Settings",rounds:"Rounds of your exercises",lang:"Language and voice",novoice:"No Hindi voice on this phone. Install it in phone Settings → Text-to-speech.",safety:"Stop if anything hurts or you feel dizzy. The video stays on this phone.",ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",loading:"Getting ready…",fail:"Camera did not start: ",place:"Put the phone on the floor against a wall and stand 3 big steps back, so your feet show too. Keep a chair nearby. Before each exercise a short animation shows how to do it.",steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"Get on the floor, side-on to the phone"},finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until the day's workout is done, a bit crosser each time.",remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",test:"Send a test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",blockedH:"Notifications are blocked",blockedP:"Tap the button, then switch on notifications for Home Coach.",openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
-  cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",hold:"Hold it",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done. Keep going, or tap Next"}},
- hi:{hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>n?"आज हो गया ✓":"आज अभी बाकी है",nToday:"आज के व्यायाम",nWeek:"इस हफ़्ते के व्यायाम",practice:"अभ्यास",min:(n,k,r)=>`करीब ${n} मिनट<span class="sub">${k} व्यायाम${r>1?`, ${r} राउंड`:""}</span>`,start:"व्यायाम शुरू करें",doneToday:"आज का व्यायाम पूरा!",again:"एक और व्यायाम शुरू करें",prog:"प्रगति",streak:"दिन लगातार",chart:"आपके व्यायाम, पिछले 14 दिन",all:"व्यायाम",allcap:"तस्वीर दबाएँ, देखें कैसे करना है। अंदर/बाहर से चुनें कि व्यायाम में क्या हो। ▶ से अकेले अभ्यास करें।",inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"सबसे अच्छा",hist:"इतिहास",noHist:"अभी कोई व्यायाम नहीं। ऊपर शुरू करें दबाएँ।",set:"⚙ सेटिंग",rounds:"कितने राउंड",lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। फ़ोन सेटिंग → Text-to-speech में डालें।",safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों, ताकि पैर भी दिखें। पास में एक कुर्सी रखें। हर व्यायाम से पहले एक छोटा एनिमेशन दिखाएगा कि कैसे करना है।",steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, फ़ोन की ओर बगल से"},finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"बटन दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
-  cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",hold:"ऐसे ही रुकिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा। चलते रहिए या अगला दबाएँ"}}
+ en:{
+  hello:"Namaste",today:"Today's workout",todayN:n=>n?"Done today ✓":"Not done yet today",
+  nWeek:"this week",streak:"day streak",bestStreak:"best streak",totReps:"total reps",
+  practice:"Practice",min:(n,k,r)=>`About ${n} min<span class="sub">${k} different exercises${r>1?` · ${r} rounds`:" · no repeats"}</span>`,
+  start:"Start workout",doneToday:"Today's workout is done!",again:"Start another workout",
+  prog:"Your progress",chart:"Last 14 days · tap any day",
+  dayStat:(d,w,r,m)=>`<b>${d}</b> · ${w?`${w} workout${w>1?"s":""}${r?`, ${r} reps`:""}${m?`, ${m} min`:""}`:"Rest day"}`,
+  presets:"Quick routines",
+  all:"All exercises",allcap:"Tap a picture for the video. In/Out picks your routine. ▶ practises one.",
+  inW:"In",outW:"Out",level:"Lv",reps:"reps",secs:"s",best:"best",newTag:"New",
+  nav:{today:"Today",ex:"Exercises",hist:"History"},
+  cat:{all:"All",cardio:"Cardio",strength:"Strength",mobility:"Mobility",balance:"Balance"},
+  preset:[
+    {id:"daily",name:"Daily Mix",sub:"12 unique · ~16 min",ids:["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"],rounds:1},
+    {id:"full",name:"Full 16",sub:"All 16 · ~21 min",ids:["march","raise","open","squat","press","step","curl","sumo","punch","jacks","bend","hamcurl","cross","abduct","hinge","balance"],rounds:1},
+    {id:"quick",name:"Quick 8",sub:"8 unique · ~10 min",ids:["march","open","squat","press","curl","jacks","cross","balance"],rounds:1},
+    {id:"strong",name:"Strength & Legs",sub:"8 unique · ~11 min",ids:["squat","sumo","press","curl","hamcurl","abduct","hinge","balance"],rounds:1}
+  ],
+  hist:"Workout history",noHist:"No workouts yet. Tap Start on the Today tab.",
+  set:"⚙ Settings",rounds:"Rounds per workout",sound:"Voice & sounds",
+  sounds:{all:"Voice + Chimes",chime:"Chimes only",off:"Quiet"},
+  lang:"Language & voice",novoice:"No Hindi voice on this phone. Install it in Settings → Text-to-speech.",
+  backup:"Backup your progress",exp:"Save backup",imp:"Restore backup",
+  expOk:"Backup file saved.",impOk:"Progress restored!",impBad:"Could not read that backup file.",
+  safety:"Stop if anything hurts or you feel dizzy. Video never leaves this phone.",
+  ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",
+  paused:"Paused",pauseHint:"Take a breather. Tap ▶ below to continue.",
+  loading:"Getting ready…",fail:"Camera did not start: ",
+  place:"Prop the phone on the floor against a wall and stand 3 big steps back so your whole body shows. Keep a chair nearby.",
+  steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,
+  view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"On the floor, side-on"},
+  finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",
+  keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",
+  sumTime:"time",sumReps:"reps / s",sumForm:"good form",newBest:"New best!",
+  setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until today's workout is done, a bit crosser each time.",
+  remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",
+  test:"Send test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",
+  blockedH:"Notifications are blocked",blockedP:"Tap below, then switch on notifications for Home Coach.",
+  openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",
+  gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
+  cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",
+    higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",
+    reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",
+    hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",
+    curl:"Curl hands closer to shoulders",open:"Open both arms wider",hamcurl:"Curl your heel higher behind you",
+    press:"Press both arms all the way overhead",cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
+    lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
+    hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Keep going or tap Next"}
+ },
+ hi:{
+  hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>n?"आज हो गया ✓":"आज अभी बाकी है",
+  nWeek:"इस हफ़्ते",streak:"दिन लगातार",bestStreak:"सबसे लंबी लड़ी",totReps:"कुल बार",
+  practice:"अभ्यास",min:(n,k,r)=>`करीब ${n} मिनट<span class="sub">${k} अलग व्यायाम${r>1?` · ${r} राउंड`:" · कोई दोहराव नहीं"}</span>`,
+  start:"व्यायाम शुरू करें",doneToday:"आज का व्यायाम पूरा!",again:"एक और व्यायाम शुरू करें",
+  prog:"आपकी प्रगति",chart:"पिछले 14 दिन · किसी दिन पर दबाएँ",
+  dayStat:(d,w,r,m)=>`<b>${d}</b> · ${w?`${w} व्यायाम${r?`, ${r} बार`:""}${m?`, ${m} मिनट`:""}`:"आराम का दिन"}`,
+  presets:"तैयार रूटीन",
+  all:"सभी व्यायाम",allcap:"वीडियो देखने के लिए तस्वीर दबाएँ। अंदर/बाहर से रूटीन चुनें। ▶ से अकेले अभ्यास।",
+  inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"बेस्ट",newTag:"नया",
+  nav:{today:"आज",ex:"व्यायाम",hist:"इतिहास"},
+  cat:{all:"सभी",cardio:"कार्डियो",strength:"ताक़त",mobility:"लचीलापन",balance:"संतुलन"},
+  preset:[
+    {id:"daily",name:"रोज़ का मिश्रण",sub:"12 अलग · ~16 मिनट",ids:["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"],rounds:1},
+    {id:"full",name:"पूरे 16",sub:"सभी 16 · ~21 मिनट",ids:["march","raise","open","squat","press","step","curl","sumo","punch","jacks","bend","hamcurl","cross","abduct","hinge","balance"],rounds:1},
+    {id:"quick",name:"झटपट 8",sub:"8 अलग · ~10 मिनट",ids:["march","open","squat","press","curl","jacks","cross","balance"],rounds:1},
+    {id:"strong",name:"ताक़त और पैर",sub:"8 अलग · ~11 मिनट",ids:["squat","sumo","press","curl","hamcurl","abduct","hinge","balance"],rounds:1}
+  ],
+  hist:"व्यायाम का इतिहास",noHist:"अभी कोई व्यायाम नहीं। 'आज' टैब से शुरू करें।",
+  set:"⚙ सेटिंग",rounds:"कितने राउंड",sound:"आवाज़ और घंटी",
+  sounds:{all:"आवाज़ + घंटी",chime:"सिर्फ़ घंटी",off:"शांत"},
+  lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। सेटिंग → Text-to-speech में डालें।",
+  backup:"प्रगति सुरक्षित रखें",exp:"बैकअप सेव करें",imp:"बैकअप वापस लाएँ",
+  expOk:"बैकअप फ़ाइल सेव हो गई।",impOk:"प्रगति वापस आ गई!",impBad:"बैकअप फ़ाइल नहीं पढ़ी जा सकी।",
+  safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",
+  ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",
+  paused:"रुका हुआ",pauseHint:"थोड़ा आराम करें। जारी रखने के लिए ▶ दबाएँ।",
+  loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",
+  place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों ताकि पूरा शरीर दिखे। पास में कुर्सी रखें।",
+  steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,
+  view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, बगल से"},
+  finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",
+  keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",
+  sumTime:"समय",sumReps:"बार / से.",sumForm:"सही मुद्रा",newBest:"नया रिकॉर्ड!",
+  setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",
+  remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",
+  test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",
+  blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"नीचे दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",
+  openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",
+  gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
+  cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",
+    higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",
+    reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",
+    hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",
+    curl:"हाथ कंधों तक और मोड़िए",open:"दोनों बाहें और चौड़ी फैलाएँ",hamcurl:"एड़ी पीछे और ऊपर मोड़िए",
+    press:"दोनों हाथ सिर के ऊपर पूरे सीधे कीजिए",cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
+    lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
+    hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! चलते रहिए या अगला दबाएँ"}
+ }
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
-
-// Exercise pictures: stills from the demo videos (anim.js).
 const fig=id=>still(id);
 
 // ---------- geometry ----------
 let AR=1;
 const ang=(a,b,c)=>{const v1=[(a.x-b.x)*AR,a.y-b.y],v2=[(c.x-b.x)*AR,c.y-b.y];const d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
-// 3D angle on world landmarks (metres): works whichever way the person faces.
 const ang3=(a,b,c)=>{const u=[a.x-b.x,a.y-b.y,a.z-b.z],v=[c.x-b.x,c.y-b.y,c.z-b.z];const d=(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(...u)*Math.hypot(...v)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
 const lean=(s,h)=>Math.abs(Math.atan2((s.x-h.x)*AR,h.y-s.y)*180/Math.PI);
-// Pick the side facing the camera; right landmark = left + 1.
 const side=(lm,Ls)=>{const Rs=Ls.map(i=>i+1),v=a=>a.reduce((s,i)=>s+(lm[i].visibility??1),0);return(v(Ls)>=v(Rs)?Ls:Rs).map(i=>lm[i])};
-// Visible = confident AND inside the frame (visibility can be high for off-screen points).
 const ok=p=>(p.visibility??1)>.5&&p.x>-.02&&p.x<1.02&&p.y>-.02&&p.y<1.02;
 const vis=(lm,ex)=>ex.need.every(i=>ok(lm[i]))||(ex.sideOn&&ex.need.every(i=>ok(lm[i+1])));
-// Lowest hip / knee angle of the two legs, 3D when world landmarks exist.
 const both=(lm,w,a,b,c)=>w?Math.min(ang3(w[a],w[b],w[c]),ang3(w[a+1],w[b+1],w[c+1])):Math.min(ang(lm[a],lm[b],lm[c]),ang(lm[a+1],lm[b+1],lm[c+1]));
+const pair=(lm,w,a,b,c)=>w?[ang3(w[a],w[b],w[c]),ang3(w[a+1],w[b+1],w[c+1])]:[ang(lm[a],lm[b],lm[c]),ang(lm[a+1],lm[b+1],lm[c+1])];
 const L2=(en,hi,n)=>[en,hi,n];
-
-// ---------- exercises ----------
-// Reps: leave rest, pass `act` (counted), come back to rest. Not reaching `ideal` = counted but flagged with `endCue`.
-// low=true: the metric drops during the move (sit to stand); false: it rises (arm raise).
-// Every move is standing and low-impact (no floor, no jumping, no push-ups): pitched at parents in their 50s-60s.
-// Front-view moves need the whole body, ankles included, so waving arms close to the phone counts nothing.
-// levels: [English, Hindi, target].
 const FULL=[11,12,13,14,15,16,23,24,27,28];
-// Moves where the hands don't matter: a hand behind the head (side bend) must not stop the count.
 const BODY=[11,12,23,24,27,28];
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+
+// ---------- exercises (16 standing, moderate-effort, anti-cheat moves) ----------
+// alt:true runs independent left/right limb state machines so fast alternating reps never merge.
+// hold:true accumulates seconds in valid posture instead of discrete reps.
 const EX=[
- {id:"march",view:"side",sideOn:true,need:[11,23,25],en:"March on the spot",hi:"एक जगह मार्च",
-  tip:{en:"March in place, lift each knee up towards hip height.",hi:"एक जगह मार्च करें, घुटना कमर की ओर उठाएँ।"},
-  levels:[L2("Easy march","आराम से मार्च",20),L2("March","मार्च",30),L2("March","मार्च",40),L2("Brisk march","तेज़ मार्च",40),L2("Brisk march","तेज़ मार्च",50),L2("Brisk march","तेज़ मार्च",60)],
-  // ponytail: one state machine on the higher knee; fast marching can merge two lifts. Per-leg machines if it undercounts.
+ {id:"march",cat:"cardio",view:"side",sideOn:true,alt:true,need:[11,23,25],en:"March on the spot",hi:"एक जगह मार्च",
+  tip:{en:"March in place, lifting each knee up toward hip height.",hi:"एक जगह मार्च करें, घुटना कमर की ओर उठाएँ।"},
+  levels:[L2("Steady march","आराम से मार्च",30),L2("March","मार्च",40),L2("March","मार्च",50),L2("Brisk march","तेज़ मार्च",60),L2("Brisk march","तेज़ मार्च",70),L2("Brisk march","तेज़ मार्च",80)],
   low:true,rest:155,act:145,ideal:130,endCue:"knee",
-  metric:(lm,w)=>both(lm,w,11,23,25),
-  live:lm=>lean(lm[11],lm[23])>25?"tall":null},
- {id:"raise",view:"front",need:FULL,en:"Arm raise",hi:"हाथ ऊपर",
-  tip:{en:"Raise both arms up over your head, then lower them to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर नीचे लाएँ।"},
-  levels:[L2("Arm raise","हाथ ऊपर",10),L2("Arm raise","हाथ ऊपर",14),L2("Arm raise","हाथ ऊपर",18),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",12),L2("Arm raise","हाथ ऊपर",24),L2("Holding water bottles","पानी की बोतल लेकर",16)],
+  metric2:(lm,w)=>pair(lm,w,11,23,25),
+  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"raise",cat:"mobility",view:"front",need:FULL,en:"Arm raise",hi:"हाथ ऊपर",
+  tip:{en:"Raise both arms up overhead, then lower them slowly to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर धीरे नीचे लाएँ।"},
+  levels:[L2("Arm raise","हाथ ऊपर",16),L2("Arm raise","हाथ ऊपर",20),L2("Arm raise","हाथ ऊपर",24),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",28),L2("Arm raise","हाथ ऊपर",32),L2("Holding water bottles","पानी की बोतल लेकर",36)],
   low:false,rest:40,act:120,ideal:150,endCue:"higher",
   metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
   live:()=>null},
- {id:"squat",view:"side",sideOn:true,need:[11,23,25,27],en:"Sit to stand",hi:"कुर्सी से उठना-बैठना",
-  tip:{en:"Sit down on a chair and stand up again. Try not to use your hands.",hi:"कुर्सी पर बैठें और फिर खड़े हों। हाथों का सहारा न लें।"},
-  levels:[L2("Hands on knees if needed","ज़रूरत हो तो घुटनों पर हाथ",6),L2("No hands","बिना हाथ",8),L2("No hands","बिना हाथ",10),L2("No hands","बिना हाथ",12),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",10),L2("No hands","बिना हाथ",15)],
+ {id:"open",cat:"mobility",isNew:true,view:"front",need:FULL,en:"Chest opener",hi:"सीना खोलना",
+  tip:{en:"Bring hands together in front of your chest, then open both arms wide.",hi:"सीने के सामने दोनों हाथ मिलाएँ, फिर दोनों बाहें पूरी चौड़ी फैलाएँ।"},
+  levels:[L2("Chest opener","सीना खोलना",16),L2("Chest opener","सीना खोलना",20),L2("Chest opener","सीना खोलना",24),L2("Hold 1 s wide","1 सेकंड फैलाकर रुकें",28),L2("Chest opener","सीना खोलना",32),L2("Chest opener","सीना खोलना",36)],
+  low:false,rest:145,act:245,ideal:305,endCue:"open",
+  metric:lm=>{const sw=Math.abs(lm[11].x-lm[12].x);return sw<.04?100:100*Math.abs(lm[15].x-lm[16].x)/sw},
+  live:()=>null},
+ {id:"squat",cat:"strength",view:"side",sideOn:true,need:[11,23,25,27],en:"Sit to stand",hi:"कुर्सी से उठना-बैठना",
+  tip:{en:"Sit down gently on a chair and stand up again. Try not to use your hands.",hi:"कुर्सी पर धीरे बैठें और फिर खड़े हों। हाथों का सहारा न लें।"},
+  levels:[L2("Touch chair","कुर्सी छूकर उठें",12),L2("No hands","बिना हाथ",15),L2("No hands","बिना हाथ",18),L2("No hands","बिना हाथ",22),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",26),L2("No hands","बिना हाथ",30)],
   low:true,rest:155,act:130,ideal:110,endCue:"low",
   metric:lm=>{const[h,k,a]=side(lm,[23,25,27]);return ang(h,k,a)},
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>65?"chest":null}},
- {id:"punch",view:"front",need:FULL,en:"Punches",hi:"मुक्के",
-  tip:{en:"Fists up by your chin. Punch straight out, one arm then the other.",hi:"मुट्ठी ठोड़ी के पास। एक-एक हाथ से सीधा मुक्का मारें।"},
-  levels:[L2("Slow punches","धीरे मुक्के",20),L2("Punches","मुक्के",30),L2("Punches","मुक्के",40),L2("Fast punches","तेज़ मुक्के",40),L2("Fast punches","तेज़ मुक्के",50),L2("Fast punches","तेज़ मुक्के",60)],
-  // Arms point at the phone, so 2D elbow angles foreshorten: use 3D world landmarks when there are any.
-  // ponytail: one machine on the straighter arm; overlapping punches can merge. Per-arm machines if it undercounts.
-  low:false,rest:115,act:140,ideal:155,endCue:"reach",
-  metric:(lm,w)=>w?Math.max(ang3(w[11],w[13],w[15]),ang3(w[12],w[14],w[16])):Math.max(ang(lm[11],lm[13],lm[15]),ang(lm[12],lm[14],lm[16])),
+ {id:"press",cat:"strength",isNew:true,view:"front",need:FULL,en:"Overhead press",hi:"ऊपर धकेलना",
+  tip:{en:"Start with hands at shoulder height. Push both arms straight up overhead, then back to shoulders.",hi:"हाथ कंधों के पास रखें। दोनों हाथ सिर के ऊपर सीधे धकेलें, फिर कंधों तक लाएँ।"},
+  levels:[L2("Empty hands","खाली हाथ",14),L2("Overhead press","ऊपर धकेलना",18),L2("Overhead press","ऊपर धकेलना",22),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",26),L2("Water bottles","पानी की बोतल लेकर",30),L2("Water bottles","पानी की बोतल लेकर",36)],
+  low:false,rest:112,act:128,ideal:138,endCue:"press",
+  metric:(lm,w)=>{
+    const torso=Math.max(.08,Math.abs(mid(lm[11],lm[12]).y-mid(lm[23],lm[24]).y));
+    const lift=Math.min((lm[11].y-lm[15].y)/torso,(lm[12].y-lm[16].y)/torso);
+    const el=Math.min(...pair(lm,w,11,13,15));
+    return lift<.15?40:Math.min(el,60+lift*160);
+  },
   live:()=>null},
- {id:"step",view:"front",need:BODY,en:"Side steps",hi:"साइड स्टेप",
+ {id:"step",cat:"cardio",view:"front",need:BODY,en:"Side steps",hi:"साइड स्टेप",
   tip:{en:"Step one foot out to the side and back, then the other. Swing your arms.",hi:"एक पैर बगल में रखें और वापस लाएँ, फिर दूसरा। हाथ भी चलाएँ।"},
-  levels:[L2("Side steps","साइड स्टेप",16),L2("Side steps","साइड स्टेप",24),L2("Side steps","साइड स्टेप",30),L2("Brisk side steps","तेज़ साइड स्टेप",30),L2("Brisk side steps","तेज़ साइड स्टेप",40),L2("Brisk side steps","तेज़ साइड स्टेप",50)],
-  // Feet apart as a share of hip width (x100). Measured on a real step-touch clip (Dec 2026): dips between steps
-  // reach 160, steps peak at 280+. Hips too narrow = turned sideways, read as rest.
+  levels:[L2("Side steps","साइड स्टेप",24),L2("Side steps","साइड स्टेप",30),L2("Side steps","साइड स्टेप",36),L2("Brisk side steps","तेज़ साइड स्टेप",44),L2("Brisk side steps","तेज़ साइड स्टेप",52),L2("Brisk side steps","तेज़ साइड स्टेप",60)],
   low:false,rest:175,act:220,ideal:260,endCue:"wide",
   metric:lm=>{const hw=Math.abs(lm[23].x-lm[24].x);return hw<.03?100:100*Math.abs(lm[27].x-lm[28].x)/hw},
   live:()=>null},
- {id:"jacks",view:"front",need:FULL,en:"Step jacks",hi:"स्टेप जैक",
+ {id:"curl",cat:"strength",isNew:true,view:"front",need:FULL,en:"Arm curls",hi:"बाहें मोड़ना",
+  tip:{en:"Keep elbows by your sides. Curl both hands up toward your shoulders, then lower.",hi:"कोहनी बगल में रखें। दोनों हाथ कंधों तक मोड़ें, फिर धीरे नीचे लाएँ।"},
+  levels:[L2("Empty hands","खाली हाथ",16),L2("Arm curls","बाहें मोड़ना",20),L2("Arm curls","बाहें मोड़ना",24),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",28),L2("Water bottles","पानी की बोतल लेकर",32),L2("Water bottles","पानी की बोतल लेकर",36)],
+  low:true,rest:142,act:105,ideal:88,endCue:"curl",
+  metric:(lm,w)=>Math.max(...pair(lm,w,11,13,15)),
+  live:()=>null},
+ {id:"sumo",cat:"strength",isNew:true,view:"front",need:FULL,en:"Wide squat",hi:"चौड़ा बैठना",
+  tip:{en:"Stand with feet wide apart, chest up. Bend both knees smoothly into a shallow squat and stand tall.",hi:"पैर चौड़े खोलकर खड़े हों, सीना ऊपर। दोनों घुटने आराम से मोड़कर नीचे जाएँ और सीधे खड़े हों।"},
+  levels:[L2("Shallow squat","हल्का नीचे बैठें",12),L2("Wide squat","चौड़ा बैठना",16),L2("Wide squat","चौड़ा बैठना",20),L2("Wide squat","चौड़ा बैठना",24),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",28),L2("Wide squat","चौड़ा बैठना",32)],
+  low:true,rest:154,act:132,ideal:114,endCue:"low",
+  metric:(lm,w)=>{
+    const hw=Math.max(.03,Math.abs(lm[23].x-lm[24].x));
+    const wide=Math.abs(lm[27].x-lm[28].x)/hw;
+    return wide<1.25?175:Math.max(...pair(lm,w,23,25,27));
+  },
+  live:lm=>{const hw=Math.max(.03,Math.abs(lm[23].x-lm[24].x));return Math.abs(lm[27].x-lm[28].x)/hw<1.25?"wide":null}},
+ {id:"punch",cat:"cardio",view:"front",alt:true,need:FULL,en:"Punches",hi:"मुक्के",
+  tip:{en:"Fists up by your chin. Punch straight out, one arm then the other.",hi:"मुट्ठी ठोड़ी के पास। एक-एक हाथ से सीधा मुक्का मारें।"},
+  levels:[L2("Steady punches","आराम से मुक्के",30),L2("Punches","मुक्के",40),L2("Punches","मुक्के",50),L2("Brisk punches","तेज़ मुक्के",60),L2("Brisk punches","तेज़ मुक्के",70),L2("Brisk punches","तेज़ मुक्के",80)],
+  low:false,rest:115,act:140,ideal:155,endCue:"reach",
+  metric2:(lm,w)=>pair(lm,w,11,13,15),
+  live:()=>null},
+ {id:"jacks",cat:"cardio",view:"front",need:FULL,en:"Step jacks",hi:"स्टेप जैक",
   tip:{en:"No jumping: step one foot out as both arms go up overhead, then back.",hi:"बिना कूदे: एक पैर बगल में, दोनों हाथ सिर के ऊपर, फिर वापस।"},
-  levels:[L2("Step jacks","स्टेप जैक",12),L2("Step jacks","स्टेप जैक",16),L2("Step jacks","स्टेप जैक",20),L2("Brisk step jacks","तेज़ स्टेप जैक",20),L2("Brisk step jacks","तेज़ स्टेप जैक",26),L2("Brisk step jacks","तेज़ स्टेप जैक",32)],
+  levels:[L2("Step jacks","स्टेप जैक",20),L2("Step jacks","स्टेप जैक",26),L2("Step jacks","स्टेप जैक",32),L2("Brisk step jacks","तेज़ स्टेप जैक",38),L2("Brisk step jacks","तेज़ स्टेप जैक",44),L2("Brisk step jacks","तेज़ स्टेप जैक",50)],
   low:false,rest:50,act:120,ideal:140,endCue:"higher",
   metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
   live:()=>null},
- {id:"bend",view:"front",need:BODY,en:"Side bend",hi:"बगल में झुकना",
-  tip:{en:"Feet apart, one hand up. Lean slowly to the side and come back. Swap sides.",hi:"पैर खुले, एक हाथ ऊपर। धीरे बगल में झुकें और सीधे हों। फिर दूसरी ओर।"},
-  levels:[L2("Side bend","बगल में झुकना",8),L2("Side bend","बगल में झुकना",12),L2("Side bend","बगल में झुकना",16),L2("Both hands up","दोनों हाथ ऊपर",12),L2("Both hands up","दोनों हाथ ऊपर",16),L2("Both hands up","दोनों हाथ ऊपर",20)],
-  // Torso tilt from vertical, shoulders' middle over hips' middle, either side.
+ {id:"bend",cat:"mobility",view:"front",need:BODY,en:"Side bend",hi:"बगल में झुकना",
+  tip:{en:"Feet apart, hands up. Lean slowly to one side and stand tall, then the other side.",hi:"पैर खुले, हाथ ऊपर। धीरे एक तरफ़ झुकें और सीधे हों, फिर दूसरी ओर।"},
+  levels:[L2("Side bend","बगल में झुकना",16),L2("Side bend","बगल में झुकना",20),L2("Side bend","बगल में झुकना",24),L2("Both hands up","दोनों हाथ ऊपर",28),L2("Both hands up","दोनों हाथ ऊपर",32),L2("Both hands up","दोनों हाथ ऊपर",36)],
   low:false,rest:7,act:16,ideal:22,endCue:"side",
   metric:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24])),
   live:()=>null},
- {id:"hinge",view:"side",sideOn:true,need:[11,23,25],en:"Bow forward",hi:"आगे झुकना",
+ {id:"hamcurl",cat:"strength",isNew:true,view:"side",sideOn:true,alt:true,need:[11,23,25,27],en:"Standing leg curls",hi:"पीछे पैर मोड़ना",
+  tip:{en:"Stand tall (hold a chair if needed) and curl one heel back toward your hip, then switch.",hi:"सीधे खड़े रहें (चाहें तो कुर्सी पकड़ें) और एक एड़ी पीछे कमर की ओर मोड़ें, फिर दूसरा पैर।"},
+  levels:[L2("Leg curls","पैर मोड़ना",20),L2("Leg curls","पैर मोड़ना",26),L2("Leg curls","पैर मोड़ना",32),L2("Leg curls","पैर मोड़ना",38),L2("Pause 1 s up","1 सेकंड रोकें",44),L2("Leg curls","पैर मोड़ना",50)],
+  low:true,rest:155,act:125,ideal:102,endCue:"hamcurl",
+  metric2:(lm,w)=>pair(lm,w,23,25,27),
+  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"cross",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Knee to elbow",hi:"घुटना-कोहनी",
+  tip:{en:"Hands by your ears. Lift one knee high and twist the opposite elbow toward it. Alternate sides.",hi:"हाथ कानों के पास। एक घुटना ऊपर उठाएँ और दूसरी कोहनी उसके पास लाएँ। बारी-बारी करें।"},
+  levels:[L2("Steady pace","आराम से करें",20),L2("Knee to elbow","घुटना-कोहनी",26),L2("Knee to elbow","घुटना-कोहनी",32),L2("Brisk pace","तेज़ गति",38),L2("Brisk pace","तेज़ गति",44),L2("Brisk pace","तेज़ गति",50)],
+  low:true,rest:62,act:50,ideal:44,endCue:"cross",
+  metric2:lm=>{
+    const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));
+    const handsUp=Math.max(lm[15].y,lm[16].y)<sY+torso*.45;
+    if(!handsUp)return [80,80];
+    return [100*(lm[25].y-lm[23].y)/torso,100*(lm[26].y-lm[24].y)/torso];
+  },
+  live:()=>null},
+ {id:"abduct",cat:"strength",isNew:true,view:"front",alt:true,need:BODY,en:"Side leg lift",hi:"बगल में पैर उठाना",
+  tip:{en:"Stand tall (chair nearby for balance). Lift one straight leg out to the side without leaning, then switch.",hi:"सीधे खड़े रहें (संतुलन के लिए कुर्सी पास रखें)। बिना झुके एक सीधा पैर बगल में उठाएँ, फिर दूसरा।"},
+  levels:[L2("Light lift","हल्का उठाएँ",16),L2("Side leg lift","बगल में पैर उठाना",22),L2("Side leg lift","बगल में पैर उठाना",28),L2("Side leg lift","बगल में पैर उठाना",34),L2("Pause 1 s out","1 सेकंड रोकें",40),L2("Side leg lift","बगल में पैर उठाना",46)],
+  low:false,rest:12,act:22,ideal:30,endCue:"legout",
+  metric2:lm=>[lean(lm[23],lm[27]),lean(lm[24],lm[28])],
+  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>20?"tall":null},
+ {id:"hinge",cat:"strength",view:"side",sideOn:true,need:[11,23,25],en:"Bow forward",hi:"आगे झुकना",
   tip:{en:"Knees soft, back flat, push hips back and bow forward. Stand up tall.",hi:"घुटने हल्के मुड़े, पीठ सीधी, कमर पीछे करके आगे झुकें। फिर सीधे खड़े हों।"},
-  levels:[L2("Hands on hips","हाथ कमर पर",8),L2("Hands on hips","हाथ कमर पर",10),L2("Hands on hips","हाथ कमर पर",12),L2("Hands behind head","हाथ सिर के पीछे",10),L2("Hands behind head","हाथ सिर के पीछे",14),L2("Holding water bottles","पानी की बोतल लेकर",14)],
+  levels:[L2("Hands on hips","हाथ कमर पर",12),L2("Hands on hips","हाथ कमर पर",16),L2("Hands on hips","हाथ कमर पर",20),L2("Hands behind head","हाथ सिर के पीछे",24),L2("Hands behind head","हाथ सिर के पीछे",28),L2("Holding water bottles","पानी की बोतल लेकर",32)],
   low:true,rest:160,act:140,ideal:120,endCue:"hinge",
   metric:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)},
-  live:()=>null}
+  live:()=>null},
+ {id:"balance",cat:"balance",isNew:true,hold:true,view:"front",need:BODY,en:"One-leg balance",hi:"एक पैर पर संतुलन",
+  tip:{en:"Keep a chair nearby. Lift one foot off the floor and hold steady. Switch legs halfway.",hi:"पास में कुर्सी रखें। एक पैर ज़मीन से थोड़ा उठाएँ और रुकें। आधे समय में पैर बदलें।"},
+  levels:[L2("Hand on chair","कुर्सी पकड़कर",20),L2("Light touch","हल्का सहारा",30),L2("No hands","बिना सहारे",40),L2("No hands","बिना सहारे",50),L2("Arms out","बाहें फैलाकर",60),L2("Steady hold","पूरा संतुलन",75)],
+  low:false,rest:10,act:16,ideal:22,endCue:"lift",
+  metric:(lm,w)=>{
+    const torso=Math.max(.08,Math.abs(mid(lm[11],lm[12]).y-mid(lm[23],lm[24]).y));
+    const lift=100*Math.abs(lm[27].y-lm[28].y)/torso;
+    const bend=Math.max(0,165-Math.min(both(lm,w,11,23,25),both(lm,w,23,25,27)));
+    return Math.max(lift,bend);
+  },
+  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null}
 ];
-// Retired in Dec 2026 (too hard for them): kept only so old history still shows names.
 const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["lunge","Reverse lunge","रिवर्स लंज"],["situp","Sit-up","सिट-अप"]];
-const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:h?()=>0:undefined,old:1}]),...EX.map(e=>[e.id,e])]);
-const DEFAULT_ON=["march","raise","squat","punch","step","jacks","bend"];
+const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:!!h,old:1}]),...EX.map(e=>[e.id,e])]);
+const DEFAULT_ON=["march","raise","open","squat","press","step","curl","sumo","punch","bend","cross","balance"];
 
 // ---------- storage ----------
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 if(!S){
- // Merge the old per-person stores (homecoach2:mom, homecoach2:dad): every session and set kept, highest level wins.
  for(const k of Object.keys(localStorage).filter(k=>k.startsWith(KEY+":"))){try{const o=JSON.parse(localStorage[k]);
   S??={lang:o.lang,data:{},sessions:[]};S.on??=o.on;S.rounds??=o.rounds;S.sessions.push(...(o.sessions||[]));
   for(const[id,q]of Object.entries(o.data||{})){const p=S.data[id]??={level:0,log:[]};p.level=Math.max(p.level,q.level||0);p.log.push(...(q.log||[]))}}catch{}}
 }
-if(!S){
- // Oldest version: Mom/Dad inside one store. Take the person last selected.
- try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}
-}
+if(!S){try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}}
 if(!S||typeof S.data!="object"||!S.data||!T[S.lang])S={lang:S?.lang in T?S.lang:"en",data:{}};
-if((S.v??0)<4)S.on=[...DEFAULT_ON]; // Dec 2026: new gentle exercise set replaces the old picks
+if((S.v??0)<6){S.on=[...DEFAULT_ON];S.rounds=1} // v6: 12 unique exercises, 1 non-repeating round, higher reps
 S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
-S.rounds=[1,2,3].includes(S.rounds)?S.rounds:2;
+S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
+S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
 S.sessions??=[];
-// Each session lists what was done in it. Older sessions didn't: attach the sets saved within 5 s of them,
-// and turn sets with no session into one entry per day.
-if(S.v!=3){
+if((S.v??0)<3){
  const logs=Object.entries(S.data).flatMap(([id,p])=>p.log.map(l=>({...l,id}))),row=l=>(l.used=1,{id:l.id,reps:l.reps,good:l.good,target:l.target});
  for(const x of S.sessions)x.ex??=logs.filter(l=>!l.used&&Math.abs(l.t-x.t)<5000).map(row);
  const byDay={};for(const l of logs)if(!l.used)(byDay[l.d]??=[]).push(l);
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
- S.v=3;
 }
-S.v=4;
+S.v=6;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 navigator.storage?.persist?.().catch(()=>{});
-save(); // keep the merged/migrated store
-// A workout counts toward the goal and streak; practice (w:false) does not. Old sessions have no flag and count.
+save();
+
 const counted=s=>s.w!==false;
-function streakNow(){
- // Counts back from today, or from yesterday so the streak isn't 0 before today's workout.
- const days=new Set(S.sessions.filter(counted).map(s=>s.d)),DAY=864e5;let n=0,d=Date.now();
- if(!days.has(ymd(d)))d-=DAY;while(days.has(ymd(d))){n++;d-=DAY}return n}
-const L=()=>T[S.lang];
-const prog=id=>S.data[id]??={level:0,log:[]};
-const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1}};
-const unit=(e,n)=>e.hold?L().secs:n==1&&S.lang=="en"?"rep":L().reps;
-// Local date, not UTC: a 5 a.m. IST workout belongs to today.
+const DAY=864e5;
 const ymd=ms=>{const t=new Date(ms);t.setMinutes(t.getMinutes()-t.getTimezoneOffset());return t.toISOString().slice(0,10)};
 const today=()=>ymd(Date.now());
-// Stars = share of good reps out of the target (or of the reps done, if more), so a set stopped early can't get 3 stars.
+function streakNow(){
+ const days=new Set(S.sessions.filter(counted).map(s=>s.d));let n=0,d=Date.now();
+ if(!days.has(ymd(d)))d-=DAY;while(days.has(ymd(d))){n++;d-=DAY}return n;
+}
+function bestStreak(){
+ const days=[...new Set(S.sessions.filter(counted).map(s=>s.d))].sort();
+ let best=0,cur=0,prev=0;
+ for(const d of days){const ms=Date.parse(d+"T12:00:00Z");cur=prev&&Math.round((ms-prev)/DAY)==1?cur+1:1;if(cur>best)best=cur;prev=ms}
+ return best;
+}
+const L=()=>T[S.lang];
+const prog=id=>S.data[id]??={level:0,log:[]};
+const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1,max:e.levels.length}};
+const unit=(e,n)=>e.hold?L().secs:n==1&&S.lang=="en"?"rep":L().reps;
 const stars=(g,r,t=0)=>!r?0:(g/=Math.max(r,t))>=.8?3:g>=.5?2:1;
 const plan=()=>[...Array(S.rounds)].flatMap(()=>EX.filter(e=>S.on.includes(e.id)).map(e=>e.id));
 
-// ---------- voice ----------
+// ---------- voice + Web Audio chimes ----------
 let hv=null;const loadVoices=()=>{try{hv=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith("hi"))||null}catch{}};
-loadVoices();try{speechSynthesis.addEventListener("voiceschanged",()=>{loadVoices();if(!$("home").hidden)home()})}catch{}
+loadVoices();try{speechSynthesis.addEventListener("voiceschanged",()=>{loadVoices();if(!$("home").hidden)renderSettings()})}catch{}
+let actx=null;
+function unlockAudio(){
+ try{if(!actx&&window.AudioContext)actx=new AudioContext();if(actx?.state=="suspended")actx.resume()}catch{}
+}
+function tone(kind){
+ if(S.sound=="off")return;
+ try{
+  unlockAudio();if(!actx)return;
+  const t=actx.currentTime,playNote=(f,dt,dur,vol=.12,type="triangle")=>{
+   const o=actx.createOscillator(),g=actx.createGain();
+   o.type=type;o.frequency.setValueAtTime(f,t+dt);
+   g.gain.setValueAtTime(.001,t+dt);g.gain.exponentialRampToValueAtTime(vol,t+dt+.015);
+   g.gain.exponentialRampToValueAtTime(.001,t+dt+dur);
+   o.connect(g);g.connect(actx.destination);o.start(t+dt);o.stop(t+dt+dur+.02);
+  };
+  if(kind=="rep"){playNote(523.25,0,.09,.12);playNote(659.25,.06,.12,.11)}
+  else if(kind=="warn"){playNote(310,0,.13,.1,"sine")}
+  else if(kind=="tick"){playNote(440,0,.045,.06,"sine")}
+  else if(kind=="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>playNote(f,i*.085,.18,.13))}
+ }catch{}
+}
 let lastSay=0;
-function say(t,force){if(!force&&Date.now()-lastSay<3000)return;lastSay=Date.now();try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch{}}
+function say(t,force){
+ if(S.sound!="all")return;
+ if(!force&&Date.now()-lastSay<3000)return;
+ lastSay=Date.now();
+ try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch{}
+}
 function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").className=cls||"";return t}
 
 // ---------- native reminders (Android app) ----------
-// In the Android app the phone schedules its own reminders: no server, no internet needed.
-// Every open and every workout cancels and reschedules the next 7 days. A reminder can only fire if the
-// app wasn't opened since it was set, so a reminder on a later day means no workout happened in between.
 const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null,CO=window.Capacitor?.Plugins?.Coach;
 const SLOTS=[9,11,13,15,17,19,21];
-// One per slot, angrier as the day goes: [channel, mascot mood, en title, en text, hi title, hi text]
 const NAG=[
  ["gentle",1,"Good morning!","Today's workout is only about 15 minutes. Shall we start?","सुप्रभात!","आज का व्यायाम बस 15 मिनट का है। चलिए शुरू करें?"],
  ["gentle",1,"The coach is waiting","No workout yet today. Find 15 minutes.","कोच इंतज़ार कर रहा है","आज अभी तक व्यायाम नहीं हुआ। 15 मिनट निकालिए।"],
@@ -344,7 +653,6 @@ const NAG=[
 const BROKE=["sad",5,"Your streak broke",n=>`No workout yesterday, and your ${n}-day streak is gone. That's OK, let's start again today.`,"लड़ी टूट गई",n=>`कल व्यायाम नहीं हुआ और ${n} दिन की लड़ी टूट गई। कोई बात नहीं, आज से फिर शुरू करते हैं।`];
 const QUIT=["sad",5,"These reminders aren't working","So I'll stop sending them for now. Open the app any time and I'll be back.","याद दिलाना काम नहीं कर रहा","इसलिए अभी के लिए बंद कर रहा हूँ। ऐप खोलिए, मैं फिर से याद दिलाऊँगा।"];
 const RISK={en:n=>` 🔥 Your ${n}-day streak is on the line!`,hi:n=>` 🔥 ${n} दिन की लड़ी दाँव पर है!`};
-// Plan from today's state. gap = days since the last workout (opening the app counts as a fresh start).
 function remindPlan(now=new Date()){
  const out=[],done=S.sessions.some(s=>s.d==today()&&counted(s)),st=streakNow(),hi=S.lang=="hi",last=done?0:-1;
  const add=(d,hr,[ch,mood,et,eb,ht,hb],n,extra="")=>{const at=new Date(now);at.setDate(at.getDate()+d);at.setHours(hr,0,0,0);
@@ -352,54 +660,45 @@ function remindPlan(now=new Date()){
   if(at>now)out.push({id:d*10+SLOTS.indexOf(hr)+1,at:+at,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,ch,mood,lang:S.lang})};
  for(let d=0;d<7;d++){
   const gap=d-last;
-  if(gap<1)continue;              // today is already done
-  if(gap==4){add(d,11,QUIT);break} // three ignored days: say so once and go quiet, like Duolingo
+  if(gap<1)continue;
+  if(gap==4){add(d,11,QUIT);break}
   SLOTS.forEach((hr,i)=>{
    if(i==0&&gap==2&&st>=2)return add(d,hr,BROKE,st);
    add(d,hr,NAG[i],0,gap==1&&st?RISK[S.lang](st):"")});
  }
  return out;
 }
-// The phone shows reminders itself (Reminders.java): pop-up, big mascot picture, the coach's voice.
-// extra: one more reminder on top of the plan (the test button).
 async function reschedule(extra){
  if(!LN||!S.remind||!CO)return;
  try{
-  // Up to v1.3 reminders went through LocalNotifications: clear those so nothing fires twice.
   const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
   await CO.schedule({items:[...remindPlan(),...(extra?[extra]:[])]});
  }catch(e){console.warn("reminders",e)}
 }
 let blocked=false,battFree=true;
 async function enableReminders(){
- // After one "Don't allow" Android stops asking: show how to switch it on instead of doing nothing.
- try{const r=await LN.requestPermissions();if(r.display!="granted"){blocked=true;return home()}}catch{return}
+ try{const r=await LN.requestPermissions();if(r.display!="granted"){blocked=true;return setup()}}catch{return}
  blocked=false;S.remind=1;save();await reschedule();
  try{if(!(await CO.batteryFree()).free)await CO.askBatteryFree()}catch{}
- home();
+ setup();
 }
-// Permission can change outside the app (settings, phone cleaners): re-read it on every open.
 async function syncReminders(){
  if(!LN)return;
  try{const r=await LN.checkPermissions(),on=r.display=="granted";
   blocked=r.display=="denied";
   if(on!=!!S.remind){S.remind=on?1:0;save()}
   try{battFree=(await CO.batteryFree()).free}catch{}
-  await reschedule();if(!$("home").hidden)home();
+  await reschedule();if(!$("home").hidden)setup();
  }catch{}
 }
 async function testReminder(){
  const t=L();
  await reschedule({id:999,at:Date.now()+5000,title:t.testT,body:t.testB,ch:"gentle",mood:1,lang:S.lang});
- say(t.testSent,true);$("tested").textContent=t.testSent;
+ say(t.testSent,true);if($("tested"))$("tested").textContent=t.testSent;
 }
-
-// ---------- reminders setup card ----------
-// Reminders need the Android app (the phone schedules them itself); the website only links to it.
 const APK="https://github.com/devonburnedead/homecoach/releases/latest/download/homecoach.apk";
 function setup(){
  const t=L(),el=$("setup");
- // Settings: status, a test, and the battery switch, so anyone can check reminders really arrive.
  $("remset").innerHTML=LN&&S.remind?`<p class="soft" style="margin-top:16px">🔔 ${t.remOn}</p><div class="row"><button class="btn" id="test">${t.test}</button>${battFree?"":`<button class="btn" id="batt">${t.batt}</button>`}</div><p class="soft" id="tested">${battFree?"":t.battP}</p>`:"";
  if($("test"))$("test").onclick=testReminder;
  if($("batt"))$("batt").onclick=()=>CO?.askBatteryFree().catch(()=>{});
@@ -409,77 +708,198 @@ function setup(){
  el.innerHTML=`<b>🔔 ${t.setupH}</b><p class="soft">${t.setupP}</p><a class="big" href="${APK}">${t.getApp}</a>`;
 }
 
-// ---------- home ----------
-function show(id){for(const s of["home","place","cam","result"])$(s).hidden=s!=id;scrollTo(0,0)}
-function home(){
- show("home");const t=L();document.documentElement.lang=S.lang;
- $("hello").textContent=t.hello;
- const p=plan(),nOn=day=>S.sessions.filter(s=>s.d==day&&counted(s)).length,n=nOn(today());
- // Coach mood, same as the phone nudges: happy once done, crosser as the day runs out.
+// ---------- home & tabs ----------
+let activeTab="today",activeCat="all",selDay=null;
+function show(id){
+ for(const s of["home","place","cam","result"])$(s).hidden=s!=id;
+ $("bnav").hidden=id!="home";
+ scrollTo(0,0);
+}
+function setTab(tab){
+ activeTab=tab;
+ for(const k of["today","ex","hist"])$("tab-"+k).hidden=k!=tab;
+ $("bnav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab==tab));
+ scrollTo(0,0);
+}
+$("bnav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)setTab(b.dataset.tab)};
+
+function renderTodayCard(){
+ const t=L(),p=plan(),n=S.sessions.filter(s=>s.d==today()&&counted(s)).length;
  const h=new Date().getHours(),mood=n?1:h<13?1:h<17?2:h<19?3:4;
- // ponytail: ~70 s per set (work + getting into position); measure real sessions if this is far off.
- $("today").innerHTML=`<img class="coach" src="mascot/${mood}.png" alt="" width="84" height="84"><div class="lab">${n>=GOAL?t.doneToday:t.today}</div><div class="what">${t.min(Math.round(p.length*70/60),S.on.length,S.rounds)}</div><div class="figs">${[...new Set(p)].map(fig).join("")}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}<span>${t.todayN(n)}</span></div><button id="go">${n?t.again:t.start}</button>`;
- $("go").onclick=()=>place(p);
- setup();
- // Progress: streak counts back from today (or yesterday, so the streak isn't 0 before today's workout).
- const DAY=864e5,streak=streakNow();
- const wk=[...Array(7)].map((_,i)=>ymd(Date.now()-i*DAY));
+ const estMin=Math.max(1,Math.round(p.length*80/60));
+ const uniq=[...new Set(p)],shown=uniq.length>8?uniq.slice(0,7):uniq,extra=uniq.length-shown.length;
+ $("today").innerHTML=`<div class="today-top"><div><div class="status">${n>=GOAL?"✓ "+t.doneToday:t.today}</div><div class="what">${t.min(estMin,S.on.length,S.rounds)}</div></div><img class="coach" src="mascot/${mood}.png" alt="" width="80" height="80"></div><div class="figs">${shown.map(fig).join("")}${extra>0?`<span class="more">+${extra}</span>`:""}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}">${i<n?"✓":""}</i>`).join("")}<span>${t.todayN(n)}</span></div><button class="cta" id="go">${n?t.again:t.start}</button>`;
+ $("go").onclick=()=>{unlockAudio();place(plan())};
+}
+
+function renderProgress(){
+ const t=L(),loc=S.lang=="hi"?"hi-IN":"en-IN";
+ const byDay={};
+ for(const s of S.sessions){
+  const b=byDay[s.d]??={w:0,reps:0,secs:0};
+  if(counted(s))b.w++;
+  b.secs+=s.secs||0;
+  for(const r of s.ex||[])b.reps+=r.reps||0;
+ }
+ const nOn=d=>byDay[d]?.w||0;
  $("h-prog").textContent=t.prog;
- $("stats").innerHTML=[[streak,t.streak],[wk.reduce((a,x)=>a+nOn(x),0),t.nWeek]].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
- const last14=[...Array(14)].map((_,i)=>{const ms=Date.now()-(13-i)*DAY;return{m:nOn(ymd(ms)),dn:new Date(ms).getDay(),now:i==13}}),top=Math.max(GOAL,...last14.map(x=>x.m));
- // Days under the goal get a pale bar.
- $("chart").innerHTML=last14.map(x=>`<div class="${x.now?"now":""}">${x.m?`<small>${x.m}</small>`:""}<i class="${!x.m?"z":x.m<GOAL?"h":""}" style="height:${x.m/top*70}%"></i><span>${DAYS[S.lang][x.dn]}</span></div>`).join("");
- $("chartcap").textContent=t.chart;
- $("chart").hidden=$("chartcap").hidden=!S.sessions.length;
- $("h-all").textContent=t.all;$("allcap").textContent=t.allcap;$("h-hist").textContent=t.hist;$("h-set").textContent=t.set;
- $("list").innerHTML=EX.map(e=>{const l=lvl(e),on=S.on.includes(e.id),best=Math.max(0,...prog(e.id).log.map(x=>x.reps));
-  return `<div class="ex ${on?"":"off"}"><button class="how" data-h="${e.id}" aria-label="${esc(e[S.lang])}">${fig(e.id)}</button><span><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><span class="soft"><span class="pill">${t.level} ${l.n}</span>${best?` ${t.best} ${best}`:""}</span></span><button class="tog ${on?"on":""}" data-t="${e.id}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${esc(e[S.lang])}">▶</button></div>`}).join("");
- // History: every session, newest first. Sessions rebuilt from old sets have secs:0 and show no time.
- const loc=S.lang=="hi"?"hi-IN":"en-IN";
- $("hist").innerHTML=[...S.sessions].sort((a,b)=>b.t-a.t).slice(0,20).map(x=>{const when=new Date(x.secs?x.t:Date.parse(x.d+"T12:00")),m=Math.round(x.secs/60);
-  return `<div class="dcard"><b>${when.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"})}${x.secs?" · "+when.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}):""}${m?` · ${m} min`:""}${x.w===false?` · ${t.practice}`:""}</b>${x.ex.filter(r=>EXM[r.id]).map(r=>`<div><span>${esc(EXM[r.id][S.lang])}</span><span>${r.reps} ${unit(EXM[r.id],r.reps)} <span class="st">${"★".repeat(stars(r.good,r.reps,r.target))}</span></span></div>`).join("")}</div>`}).join("")||`<p class="soft">${t.noHist}</p>`;
+ // Last 7 days strip
+ const wk=[...Array(7)].map((_,i)=>{const ms=Date.now()-(6-i)*DAY,d=ymd(ms);return{d,dn:new Date(ms).getDay(),done:nOn(d)>=GOAL,now:i==6}});
+ $("week").innerHTML=wk.map(x=>`<div class="wday ${x.now?"now":""}"><span>${DAYS[S.lang][x.dn]}</span><div class="wdot ${x.done?"done":""}">${x.done?"✓":""}</div></div>`).join("");
+ // 4 stats
+ const totReps=S.sessions.reduce((a,s)=>a+(s.ex||[]).reduce((b,r)=>b+(r.reps||0),0),0);
+ const wkCount=wk.reduce((a,x)=>a+nOn(x.d),0);
+ $("stats").innerHTML=[
+  [`${streakNow()} 🔥`,t.streak],
+  [`${bestStreak()} 🏆`,t.bestStreak],
+  [wkCount,t.nWeek],
+  [totReps.toLocaleString(loc),t.totReps]
+ ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+ // Interactive 14-day chart
+ const last14=[...Array(14)].map((_,i)=>{const ms=Date.now()-(13-i)*DAY,d=ymd(ms);return{d,ms,m:nOn(d),dn:new Date(ms).getDay(),now:i==13,info:byDay[d]}});
+ const top=Math.max(GOAL,...last14.map(x=>x.m));
+ $("chartbox").hidden=!S.sessions.length;
+ if(S.sessions.length){
+  if(!selDay||!last14.some(x=>x.d==selDay))selDay=today();
+  const drawChart=()=>{
+   $("chart").innerHTML=last14.map(x=>`<button data-d="${x.d}" class="${x.now?"now":""} ${x.d==selDay?"sel":""}" aria-label="${x.d}">${x.m?`<small>${x.m}</small>`:""}<i class="${!x.m?"z":x.m<GOAL?"h":""}" style="height:${x.m?Math.max(12,x.m/top*68):4}%"></i><span>${DAYS[S.lang][x.dn]}</span></button>`).join("");
+   const pick=last14.find(x=>x.d==selDay)||last14[13];
+   const label=new Date(pick.ms).toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});
+   const inf=pick.info;
+   $("chartinfo").innerHTML=`<span>${t.dayStat(label,inf?.w||0,inf?.reps||0,Math.round((inf?.secs||0)/60))}</span><span class="soft">${t.chart}</span>`;
+  };
+  drawChart();
+  $("chart").onclick=e=>{const b=e.target.closest("[data-d]");if(b){selDay=b.dataset.d;drawChart()}};
+ }
+}
+
+function samePreset(pr){return S.rounds==pr.rounds&&S.on.length==pr.ids.length&&pr.ids.every(id=>S.on.includes(id))}
+function renderExercises(){
+ const t=L();
+ $("h-presets").textContent=t.presets;
+ $("presets").innerHTML=t.preset.map(pr=>`<button class="preset ${samePreset(pr)?"on":""}" data-pr="${pr.id}"><b>${esc(pr.name)}</b><span>${esc(pr.sub)}</span></button>`).join("");
+ $("h-all").textContent=`${t.all} (${EX.length})`;
+ $("allcap").textContent=t.allcap;
+ const cats=["all","cardio","strength","mobility","balance"];
+ $("cats").innerHTML=cats.map(c=>{const cnt=c=="all"?EX.length:EX.filter(e=>e.cat==c).length;return`<button class="chip ${activeCat==c?"on":""}" data-cat="${c}">${esc(t.cat[c])} · ${cnt}</button>`}).join("");
+ const shown=activeCat=="all"?EX:EX.filter(e=>e.cat==activeCat);
+ $("list").innerHTML=shown.map(e=>{
+  const l=lvl(e),on=S.on.includes(e.id),best=Math.max(0,...prog(e.id).log.map(x=>x.reps));
+  const bars=[...Array(l.max)].map((_,i)=>`<i class="${i<l.n?"on":""}"></i>`).join("");
+  return `<div class="ex ${on?"":"off"}" data-card="${e.id}"><button class="how" data-h="${e.id}" aria-label="${esc(e[S.lang])}">${fig(e.id)}</button><div><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e,l.reps)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><div class="meta"><span class="pill">${t.level} ${l.n}</span><span class="lvbar" aria-hidden="true">${bars}</span><span class="pill cat">${esc(t.cat[e.cat])}</span>${e.isNew&&!best?`<span class="pill new">${t.newTag}</span>`:""}${best?`<span class="soft" style="margin:0">${t.best} ${best}</span>`:""}</div></div><button class="tog ${on?"on":""}" data-t="${e.id}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${esc(e[S.lang])}">▶</button></div>`;
+ }).join("");
+}
+
+function renderHistory(){
+ const t=L(),loc=S.lang=="hi"?"hi-IN":"en-IN";
+ $("h-hist").textContent=t.hist;
+ $("hist").innerHTML=[...S.sessions].sort((a,b)=>b.t-a.t).slice(0,25).map(x=>{
+  const when=new Date(x.secs?x.t:Date.parse(x.d+"T12:00")),m=Math.round(x.secs/60);
+  const totR=x.ex.reduce((a,r)=>a+(r.reps||0),0),totG=x.ex.reduce((a,r)=>a+(r.good||0),0);
+  const acc=totR?Math.round(totG/totR*100):0;
+  return `<div class="dcard"><div class="dcard-h"><b>${when.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"})}${x.secs?" · "+when.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}):""}${m?` · ${m} min`:""}</b>${x.w===false?`<span class="pill cat">${t.practice}</span>`:acc?`<span class="pill">${acc}%</span>`:""}</div>${x.ex.filter(r=>EXM[r.id]).map(r=>`<div class="erow"><span>${esc(EXM[r.id][S.lang])}</span><span>${r.reps} ${unit(EXM[r.id],r.reps)} <span class="st">${"★".repeat(stars(r.good,r.reps,r.target))}</span></span></div>`).join("")}</div>`;
+ }).join("")||`<p class="soft">${t.noHist}</p>`;
+}
+
+function renderSettings(){
+ const t=L();
+ $("h-set").textContent=t.set;
  $("l-rounds").textContent=t.rounds;
  $("rounds").innerHTML=[1,2,3].map(n=>`<button class="btn ${S.rounds==n?"on":""}" data-r="${n}">${n}</button>`).join("");
- $("lang-en").className="btn"+(S.lang=="en"?" on":"");$("lang-hi").className="btn"+(S.lang=="hi"?" on":"");
- $("novoice").textContent=t.novoice;$("novoice").hidden=!(S.lang=="hi"&&!hv);
+ $("l-sound").textContent=t.sound;
+ $("sound").innerHTML=["all","chime","off"].map(k=>`<button class="btn ${S.sound==k?"on":""}" data-snd="${k}">${esc(t.sounds[k])}</button>`).join("");
  $("l-lang").textContent=t.lang;
-
+ $("lang-en").className="btn"+(S.lang=="en"?" on":"");
+ $("lang-hi").className="btn"+(S.lang=="hi"?" on":"");
+ $("q-en").className=S.lang=="en"?"on":"";
+ $("q-hi").className=S.lang=="hi"?"on":"";
+ $("novoice").textContent=t.novoice;$("novoice").hidden=!(S.lang=="hi"&&!hv);
+ $("l-backup").textContent=t.backup;
+ $("b-export").textContent=t.exp;$("b-import").textContent=t.imp;
  $("safety").textContent=t.safety;
 }
-$("lang-en").onclick=()=>{S.lang="en";save();home();reschedule()};
-$("lang-hi").onclick=()=>{S.lang="hi";save();home();reschedule()};
-$("rounds").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.rounds=+b.dataset.r;save();home()}};
+
+function home(){
+ show("home");
+ const t=L(),loc=S.lang=="hi"?"hi-IN":"en-IN";
+ document.documentElement.lang=S.lang;
+ $("hello").textContent=t.hello;
+ $("todaydate").textContent=new Date().toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long"});
+ $("nav-today").textContent=t.nav.today;$("nav-ex").textContent=t.nav.ex;$("nav-hist").textContent=t.nav.hist;
+ renderTodayCard();setup();renderProgress();renderExercises();renderHistory();renderSettings();
+ setTab(activeTab);
+}
+
+const setLang=l=>{if(S.lang==l)return;S.lang=l;save();home();reschedule()};
+$("q-en").onclick=$("lang-en").onclick=()=>setLang("en");
+$("q-hi").onclick=$("lang-hi").onclick=()=>setLang("hi");
+$("rounds").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.rounds=+b.dataset.r;save();renderTodayCard();renderExercises();renderSettings()}};
+$("sound").onclick=e=>{const b=e.target.closest("[data-snd]");if(b){S.sound=b.dataset.snd;save();renderSettings();if(S.sound!="off")tone("rep")}};
+$("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){activeCat=b.dataset.cat;renderExercises()}};
+$("presets").onclick=e=>{
+ const b=e.target.closest("[data-pr]");if(!b)return;
+ const pr=L().preset.find(x=>x.id==b.dataset.pr);if(!pr)return;
+ S.on=[...pr.ids];S.rounds=pr.rounds;save();tone("rep");
+ renderTodayCard();renderExercises();renderSettings();
+};
+// Surgical In/Out toggle: no full list rebuild or scroll flicker!
 $("list").onclick=e=>{
  const h=e.target.closest("[data-h]");if(h)return howTo(h.dataset.h);
- const p=e.target.closest("[data-e]");if(p)return place([p.dataset.e]);
- const b=e.target.closest("[data-t]");if(!b)return;const id=b.dataset.t;
- if(S.on.includes(id)){if(S.on.length>1)S.on=S.on.filter(x=>x!=id)}else S.on.push(id);
- save();const y=scrollY;home();scrollTo(0,y);
+ const p=e.target.closest("[data-e]");if(p){unlockAudio();return place([p.dataset.e])}
+ const b=e.target.closest("[data-t]");if(!b)return;
+ const id=b.dataset.t,t=L();
+ if(S.on.includes(id)){if(S.on.length<=1)return;S.on=S.on.filter(x=>x!=id)}else S.on.push(id);
+ save();
+ const on=S.on.includes(id);
+ b.classList.toggle("on",on);b.textContent=on?"✓ "+t.inW:t.outW;
+ b.closest(".ex")?.classList.toggle("off",!on);
+ $("presets").querySelectorAll("[data-pr]").forEach(el=>{const pr=t.preset.find(x=>x.id==el.dataset.pr);if(pr)el.classList.toggle("on",samePreset(pr))});
+ renderTodayCard();
 };
 
-// How-to demo: a looping video from demo/ (anim.js).
-const demo=play;
+// Backup export & restore
+$("b-export").onclick=()=>{
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`homecoach-backup-${today()}.json`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ $("backup-msg").textContent=L().expOk;
+};
+$("b-import").onclick=()=>$("f-import").click();
+$("f-import").onchange=async e=>{
+ const f=e.target.files?.[0];e.target.value="";if(!f)return;
+ try{
+  const o=JSON.parse(await f.text());
+  if(!o||typeof o.data!="object"||!Array.isArray(o.sessions))throw 0;
+  S={...S,...o,v:6};
+  S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
+  S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
+  S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
+  save();home();reschedule();$("backup-msg").textContent=L().impOk;
+ }catch{$("backup-msg").textContent=L().impBad}
+};
+
+// How-to dialog (releases hardware video decoder cleanly on close)
 function howTo(id){
  const ex=EXM[id],d=$("howd");
- demo($("howv"),id);$("howt").textContent=ex[S.lang];$("howp").textContent=ex.tip[S.lang];$("howok").textContent=L().gotIt;
+ play($("howv"),id);$("howt").textContent=ex[S.lang];$("howp").textContent=ex.tip[S.lang];$("howok").textContent=L().gotIt;
  d.showModal();say(ex.tip[S.lang],true);
 }
 $("howok").onclick=()=>$("howd").close();
-$("howd").onclose=()=>{$("howv").innerHTML="";try{speechSynthesis.cancel()}catch{}};
+$("howd").onclose=()=>{stop($("howv"));try{speechSynthesis.cancel()}catch{}};
 
 // ---------- placement guide ----------
 function place(ids){
  const t=L(),ex=EXM[ids[0]];show("place");
- $("place").innerHTML=`<h1>${ids.length>1?t.today:esc(ex[S.lang])}</h1>
+ $("place").innerHTML=`<h1 style="margin:6px 0 10px">${ids.length>1?t.today:esc(ex[S.lang])}</h1>
  <svg viewBox="0 0 320 170" class="fig" aria-hidden="true"><path class="prop" d="M14 8V156H312"/><rect x="18" y="118" width="16" height="34" rx="3" transform="rotate(-14 26 152)" style="stroke:var(--ink);stroke-width:3"/><path d="M50 146H196" style="stroke:var(--soft);stroke-dasharray:3 12;stroke-width:4"/><text x="123" y="134" text-anchor="middle" style="fill:var(--soft);stroke:none;font:600 17px Mukta,sans-serif">${t.steps}</text><image href="demo/stand.jpg" x="184" y="22" width="132" height="132" style="clip-path:inset(0 round 16px)"/></svg>
  <p>${t.place}</p><button class="big" id="ready">${t.ready}</button><p style="margin-top:12px"><button class="btn" id="pback" style="width:100%">${t.back}</button></p>`;
- $("ready").onclick=e=>{e.target.disabled=true;start(ids)};$("pback").onclick=home;
+ $("ready").onclick=e=>{e.target.disabled=true;unlockAudio();start(ids)};$("pback").onclick=home;
 }
 
-// ---------- camera + model ----------
+// ---------- camera + pose engine ----------
 let landmarker=null,modelP=null,delegate="GPU",stream=null,facing="user",run=null,W=null,wl=null,loop=0;
+const cvCtx=$("cv").getContext("2d");
 const MODEL="vendor/pose_landmarker_lite.task";
-// One load shared by the early preload and the workout; a failed load can be retried.
 function getModel(){
  return modelP??=(async()=>{
   const fs=await FilesetResolver.forVisionTasks(new URL("vendor/wasm",location.href).href);
@@ -488,9 +908,11 @@ function getModel(){
   return landmarker;
  })().catch(e=>{modelP=null;throw e});
 }
-// ?video=<url> plays a recorded clip instead of the camera: lets tests run the real counting on real bodies.
 const TESTVID=new URLSearchParams(location.search).get("video");
-const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;let lastDet=0;
+const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;
+// Cap live detection at ~20 fps (48 ms) to cut mobile GPU heat & battery drain without losing rep fidelity.
+const MIN_DET_MS=TESTFPS?1000/TESTFPS:48;
+let lastDet=0;
 async function openCam(){
  if(TESTVID){const v=$("vid");v.src=TESTVID;v.muted=true;v.classList.remove("mirror");$("cv").classList.remove("mirror");await v.play();return}
  stream?.getTracks().forEach(t=>t.stop());
@@ -498,61 +920,90 @@ async function openCam(){
  const v=$("vid");v.srcObject=stream;await v.play();
  v.classList.toggle("mirror",facing=="user");$("cv").classList.toggle("mirror",facing=="user");
 }
-// Keep the screen on: Android dims after ~30 s without a touch and the camera stops.
 async function wake(){try{wl=await navigator.wakeLock?.request("screen")}catch{wl=null}}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState=="visible"&&!W)syncReminders();if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}});
-// Phone Back (called by MainActivity): close the demo, end the workout with results, or go home.
-// Returns false on home so the app closes as usual.
-window.onBack=()=>{if($("howd").open){$("howd").close();return true}if(W){$("quit").click();return true}if($("home").hidden){home();return true}return false};
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState=="visible"&&!W)syncReminders();
+ if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}
+});
+window.onBack=()=>{
+ if($("howd").open){$("howd").close();return true}
+ if(W){$("quit").click();return true}
+ if($("home").hidden){home();return true}
+ if(activeTab!="today"){setTab("today");return true}
+ return false;
+};
 
-const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,secs:0,inN:0,outN:0,lt:0,state:"rest",ext:0,bad:false,liveN:0,lost:0,smooth:null,live:false,why:null}};
+const mkSub=()=>({state:"rest",smooth:null,ext:0,bad:false,liveN:0,why:null,ms:0});
+const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,holdSec:0,goodSec:0,halfDone:false,lt:0,lost:0,live:false,sub:[mkSub(),mkSub()]}};
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
-const showCount=R=>$("count").innerHTML=`${R.reps}<small>/${R.target}${R.ex.hold?" "+L().secs:""}</small>`;
+function showCount(R,pulse=false){
+ const el=$("count");
+ el.innerHTML=`${R.reps}<small>/${R.target}${R.ex.hold?" "+L().secs:""}</small>`;
+ if(pulse){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
+ const pct=Math.min(100,Math.round(R.reps/Math.max(1,R.target)*100));
+ $("progfill").style.width=pct+"%";
+ $("progfill").classList.toggle("done",R.reps>=R.target);
+ $("next").classList.toggle("ready",!W?.cd&&R.reps>=R.target);
+}
+function elapsedSecs(w){return w.t0?Math.max(0,Math.floor(((w.pausedAt||Date.now())-w.t0-w.pauseMs)/1000)):0}
 
 async function start(ids){
- // iOS only speaks after a tap: unlock speech now, before any await.
- try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
+ try{if(S.sound=="all")speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
  const t=L();show("cam");
- const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,seen:new Set};
+ const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,seen:new Set,paused:false,pausedAt:0,pauseMs:0};
  run=mkRun(ids[0]);
  $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
- $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";$("cd").hidden=true;$("cue").hidden=false;cue(t.loading);
+ $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";
+ $("progfill").style.width="0%";$("progfill").classList.remove("done");$("next").classList.remove("ready");
+ $("stage").classList.remove("lost");$("pauseov").hidden=true;$("cd").hidden=true;$("cue").hidden=false;
+ setPauseIcon(false);cue(t.loading);
  $("next").disabled=true;const t0=performance.now();
  try{await Promise.all([getModel(),openCam()])}catch(err){if(W===w)cue(t.fail+err.message,"bad");return}
  console.info("ready-ms",Math.round(performance.now()-t0));$("next").disabled=false;
- // Ended while loading: don't leave the camera on.
  if(W!==w){stream?.getTracks().forEach(x=>x.stop());stream=null;return}
  w.t0=Date.now();wake();tick(++loop);intro(true);
  w.iv=setInterval(second,1000);
 }
-// Short "up next" screen, then counting starts by itself. Next skips the wait.
 function intro(first){
  const t=L(),w=W,ex=run.ex,l=lvl(ex);
- // Time to watch the demo; shorter once this exercise was already shown in an earlier round.
  w.cd=first?15:w.seen.has(ex.id)?7:12;w.seen.add(ex.id);run.live=false;
  $("name").textContent=ex[S.lang];showCount(run);$("step").textContent=t.stepOf(w.i+1,w.ids.length);
- $("next").textContent=t.go;
+ $("next").textContent=t.go;$("next").classList.remove("ready");
+ $("stage").classList.remove("lost");
  $("cd").hidden=false;
- $("cd").innerHTML=`<div class="h">${t.upNext}</div><div class="demo" id="cdv"></div><div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":" · "+esc(l.name)}</div><div class="t">${esc(ex.tip[S.lang])}</div><div class="h">${run.target} ${unit(ex)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div>`;demo($("cdv"),ex.id);
- // The tip sits in the intro itself: the cue box under the dark overlay was unreadable.
+ $("cd").innerHTML=`<div class="h">${t.upNext}</div><div class="demo" id="cdv"></div><div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":" · "+esc(l.name)}</div><div class="t">${esc(ex.tip[S.lang])}</div><div class="h">${run.target} ${unit(ex,run.target)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div>`;
+ play($("cdv"),ex.id);
  $("cue").hidden=true;
+ cvCtx.clearRect(0,0,$("cv").width,$("cv").height);
  say(`${ex[S.lang]}. ${t.view[ex.view]}.`,true);
 }
 function go(){
- const w=W,t=L();w.cd=0;$("cd").hidden=true;$("cd").innerHTML="";$("cue").hidden=false;run.live=true;
+ const w=W,t=L();w.cd=0;$("cd").hidden=true;stop($("cdv"));$("cd").innerHTML="";
+ $("cue").hidden=false;run.live=true;run.lt=0;
  $("next").textContent=w.i==w.ids.length-1?t.last:t.next;
- say(cue("go"),true);
+ tone("rep");say(cue("go"),true);
 }
 function second(){
- const w=W;if(!w)return;
- $("time").textContent=clock(Math.floor((Date.now()-w.t0)/1000));
+ const w=W;if(!w||w.paused)return;
+ $("time").textContent=clock(elapsedSecs(w));
  if(!w.cd)return;
  w.cd--;if($("cdn"))$("cdn").textContent=w.cd;
- if(w.cd>0&&w.cd<=3)say(String(w.cd),true);
+ if(w.cd>0&&w.cd<=3){tone("tick");say(String(w.cd),true)}
  if(!w.cd)go();
 }
+function setPauseIcon(paused){
+ $("pauseico").innerHTML=paused?'<polygon points="7,5 19,12 7,19"/>':'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
+}
+$("pause").onclick=()=>{
+ const w=W;if(!w||!w.t0)return;
+ w.paused=!w.paused;
+ if(w.paused){w.pausedAt=Date.now();$("pauset").textContent=L().paused;$("pausep").textContent=L().pauseHint;$("pauseov").hidden=false;try{speechSynthesis.cancel()}catch{}}
+ else{w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;run.lt=0;$("pauseov").hidden=true}
+ setPauseIcon(w.paused);
+};
 $("next").onclick=()=>{
  const w=W;if(!w||!w.t0)return;
+ if(w.paused)$("pause").click();
  if(w.cd)return go();
  w.done.push(run);w.i++;
  if(w.i>=w.ids.length)return finish();
@@ -561,98 +1012,166 @@ $("next").onclick=()=>{
 
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 function draw(lm,color){
- const c=$("cv"),v=$("vid"),x=c.getContext("2d");
+ const c=$("cv"),v=$("vid");
  if(c.width!=v.videoWidth||c.height!=v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight}
- x.clearRect(0,0,c.width,c.height);if(!lm)return;
- x.lineWidth=7;x.lineCap="round";x.strokeStyle=color;x.fillStyle="#fff";
- for(const[a,b]of BONES){x.beginPath();x.moveTo(lm[a].x*c.width,lm[a].y*c.height);x.lineTo(lm[b].x*c.width,lm[b].y*c.height);x.stroke()}
- for(const i of[11,12,13,14,15,16,23,24,25,26,27,28]){x.beginPath();x.arc(lm[i].x*c.width,lm[i].y*c.height,6,0,7);x.fill()}
+ cvCtx.clearRect(0,0,c.width,c.height);if(!lm)return;
+ cvCtx.lineWidth=7;cvCtx.lineCap="round";cvCtx.strokeStyle=color;cvCtx.fillStyle="#fff";
+ for(const[a,b]of BONES){cvCtx.beginPath();cvCtx.moveTo(lm[a].x*c.width,lm[a].y*c.height);cvCtx.lineTo(lm[b].x*c.width,lm[b].y*c.height);cvCtx.stroke()}
+ for(const i of[11,12,13,14,15,16,23,24,25,26,27,28]){cvCtx.beginPath();cvCtx.arc(lm[i].x*c.width,lm[i].y*c.height,5.5,0,7);cvCtx.fill()}
 }
-// One detection per new camera frame (requestVideoFrameCallback), rAF where unsupported.
-// `g` retires the loop from an earlier workout: its pending frame callback would otherwise run a second loop.
+
 function tick(g){
- if(!W||g!=loop)return;const v=$("vid");
- // Test mode &fps=N: detect at most N times a second, to check counting on slow phones.
- if(v.readyState>=2&&landmarker&&!(TESTFPS&&performance.now()-lastDet<1000/TESTFPS)){lastDet=performance.now();
-  AR=v.videoWidth/v.videoHeight;
-  try{const r=landmarker.detectForVideo(v,performance.now());step(r.landmarks?.[0],r.worldLandmarks?.[0])}
+ if(!W||g!=loop)return;
+ const v=$("vid"),now=performance.now();
+ // Efficiency: skip MediaPipe inference when hidden, paused, or during countdown overlay.
+ const shouldDetect=!document.hidden&&!W.paused&&!W.cd&&v.readyState>=2&&landmarker&&(now-lastDet>=MIN_DET_MS);
+ if(shouldDetect){
+  lastDet=now;AR=v.videoWidth/v.videoHeight;
+  try{const r=landmarker.detectForVideo(v,now);step(r.landmarks?.[0],r.worldLandmarks?.[0])}
   catch(e){
-   // GPU delegate can die mid-session on some phones: rebuild on CPU once.
    if(delegate=="GPU"){delegate="CPU";const old=landmarker;landmarker=null;modelP=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
   }
  }
  const nx=()=>tick(g);v.requestVideoFrameCallback?v.requestVideoFrameCallback(nx):requestAnimationFrame(nx);
 }
+
+function scoreRep(R,bad,why){
+ R.reps++;if(!bad)R.good++;
+ showCount(R,true);
+ cue(bad?why:"good",bad?"bad":"good");
+ if(R.reps==R.target){tone("win");say(L().cue.fin,true)}
+ else{
+  tone(bad?"warn":"rep");
+  say(R.target>20?String(R.reps):R.reps+". "+L().cue[bad?why:"good"],true);
+ }
+}
+
+function updateSub(R,sub,raw,gap,now,lm){
+ const ex=R.ex,k=1-Math.exp(-gap/.08);
+ sub.smooth=sub.smooth==null||!gap?raw:sub.smooth+(raw-sub.smooth)*k;
+ const m=sub.smooth,past=(a,b)=>ex.low?a<b:a>b;
+ if(sub.state=="rest"&&past(m,ex.low?ex.rest-8:ex.rest+8)){sub.state="move";sub.ext=m;sub.bad=false;sub.liveN=0;sub.why=null;sub.ms=now}
+ if(sub.state!="move")return m;
+ sub.ext=ex.low?Math.min(sub.ext,m):Math.max(sub.ext,m);
+ const f=ex.live(lm);sub.liveN=f?sub.liveN+1:0;
+ if(sub.liveN>=5&&!sub.bad){sub.bad=true;sub.why=f;say(cue(f,"bad"))}
+ if(!past(ex.rest,m))return m;
+ sub.state="rest";
+ if(now-sub.ms<280)return m;
+ if(!past(sub.ext,ex.act)){tone("warn");say(cue(ex.endCue,"bad"));return m}
+ if(!past(sub.ext,ex.ideal)){sub.bad=true;sub.why??=ex.endCue}
+ scoreRep(R,sub.bad,sub.why);
+ return m;
+}
+
 function step(lm,w){
  const R=run,ex=R.ex,now=performance.now(),gap=R.lt?(now-R.lt)/1000:0,dt=Math.min(gap,.25);R.lt=now;
  if(!lm||!vis(lm,ex)){
   draw(lm,"#888");
-  // Only react after ~20 lost frames, so one bad frame doesn't reset or nag.
-  if(++R.lost>=20){R.smooth=null;R.inN=0;if(R.state=="move")R.state="rest";if(R.live)say(cue("body"))}
+  R.lost++;
+  $("stage").classList.toggle("lost",R.lost>=10);
+  if(R.lost>=20){
+   for(const s of R.sub){s.smooth=null;if(s.state=="move")s.state="rest"}
+   if(R.live)say(cue("body"));
+  }
   return;
  }
- if(R.lost>=20)cue(ex.tip[S.lang]);R.lost=0;
- // Smoothing by time, not by frame: 80 ms time constant. ~0.35 new per frame at 30 fps, nearly raw at 4 fps,
- // so slow phones don't flatten each rep below the counting line (measured: 4 fps step jacks went 8 -> 2).
- const raw=ex.metric(lm,w),k=1-Math.exp(-gap/.08);R.smooth=R.smooth==null||!gap?raw:R.smooth+(raw-R.smooth)*k;const m=R.smooth;
- if(TESTVID&&R.live)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),R.state[0]]);
- draw(lm,R.state=="move"&&R.bad?"#d9480f":"#0a8f5a");
- if(!R.live)return;
- const past=(a,b)=>ex.low?a<b:a>b;
- if(R.state=="rest"&&past(m,ex.low?ex.rest-8:ex.rest+8)){R.state="move";R.ext=m;R.bad=false;R.liveN=0;R.why=null;R.ms=now}
- if(R.state!="move")return;
- R.ext=ex.low?Math.min(R.ext,m):Math.max(R.ext,m);
- // A form fault must hold 5 frames before it marks the rep.
- const f=ex.live(lm);R.liveN=f?R.liveN+1:0;
- if(R.liveN>=5&&!R.bad){R.bad=true;R.why=f;say(cue(f,"bad"))}
- if(!past(ex.rest,m))return; // not back at rest yet
- R.state="rest";
- // Under 0.3 s is a twitch or a flailing arm, not a rep.
- if(now-R.ms<300)return;
- if(!past(R.ext,ex.act)){say(cue(ex.endCue,"bad"));return} // too small to count
- if(!past(R.ext,ex.ideal)){R.bad=true;R.why??=ex.endCue}
- R.reps++;if(!R.bad)R.good++;
- showCount(R);
- cue(R.bad?R.why:"good",R.bad?"bad":"good");
- if(R.reps==R.target)say(L().cue.fin,true);
- // Fast moves (jacks, high knees): just the number, a full phrase each rep would pile up.
- else say(R.target>20?String(R.reps):R.reps+". "+L().cue[R.bad?R.why:"good"],true);
+ if(R.lost>=10)$("stage").classList.remove("lost");
+ if(R.lost>=20)cue(ex.tip[S.lang]);
+ R.lost=0;
+ if(!R.live){draw(lm,"#0a8f5a");return}
+
+ // Timed hold mode (e.g. One-leg balance)
+ if(ex.hold){
+  const sub=R.sub[0],raw=ex.metric(lm,w),k=1-Math.exp(-gap/.1);
+  sub.smooth=sub.smooth==null||!gap?raw:sub.smooth+(raw-sub.smooth)*k;
+  const m=sub.smooth,inHold=m>=ex.act,f=ex.live(lm);
+  if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),inHold?"h":"r"]);
+  draw(lm,inHold?(f?"#d9480f":"#0a8f5a"):"#f4b400");
+  if(inHold){
+   R.holdSec+=dt;if(m>=ex.ideal&&!f)R.goodSec+=dt;
+   const sec=Math.floor(R.holdSec);R.good=Math.floor(R.goodSec);
+   if(sec>R.reps){
+    R.reps=sec;showCount(R,true);
+    cue(f||"hold",f?"bad":"good");
+    const half=Math.floor(R.target/2);
+    if(R.reps==R.target){tone("win");say(L().cue.fin,true)}
+    else if(half>=5&&R.reps==half&&!R.halfDone){R.halfDone=true;tone("rep");say(cue("half","good"),true)}
+    else if(R.reps%5==0){tone("rep");say(String(R.reps),true)}
+    else tone("tick");
+   }else if(f)cue(f,"bad");
+  }else if(m<ex.rest){cue(ex.endCue)}
+  return;
+ }
+
+ // Per-limb alternating mode (march, punch, hamcurl)
+ if(ex.alt){
+  const vals=ex.metric2(lm,w);
+  const m0=updateSub(R,R.sub[0],vals[0],gap,now,lm);
+  const m1=updateSub(R,R.sub[1],vals[1],gap,now,lm);
+  const anyBad=R.sub.some(s=>s.state=="move"&&s.bad);
+  if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(ex.low?Math.min(m0,m1):Math.max(m0,m1)),R.sub[0].state[0]+R.sub[1].state[0]]);
+  draw(lm,anyBad?"#d9480f":"#0a8f5a");
+  return;
+ }
+
+ // Standard symmetric / single-metric mode
+ const m=updateSub(R,R.sub[0],ex.metric(lm,w),gap,now,lm);
+ if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),R.sub[0].state[0]]);
+ draw(lm,R.sub[0].state=="move"&&R.sub[0].bad?"#d9480f":"#0a8f5a");
 }
-function stopCam(){const w=W;W=null;if(w)clearInterval(w.iv);stream?.getTracks().forEach(t=>t.stop());stream=null;try{wl?.release()}catch{}wl=null;try{speechSynthesis.cancel()}catch{}return w}
+
+function stopCam(){
+ const w=W;W=null;if(w)clearInterval(w.iv);
+ stop($("cdv"));
+ stream?.getTracks().forEach(t=>t.stop());stream=null;
+ try{wl?.release()}catch{}wl=null;
+ try{speechSynthesis.cancel()}catch{}
+ return w;
+}
 $("quit").onclick=()=>{const w=W;if(!w)return;if(!w.cd&&run.reps>0)w.done.push(run);finish()};
 $("flip").onclick=async()=>{facing=facing=="user"?"environment":"user";try{await openCam()}catch(e){cue(L().fail+e.message,"bad")}};
 
 // ---------- result ----------
 function finish(){
  const w=stopCam();if(!w)return;const t=L();
+ const prevBest=Object.fromEntries(EX.map(e=>[e.id,Math.max(0,...prog(e.id).log.map(x=>x.reps))]));
  const per={};
- for(const R of w.done){if(!R.reps)continue;prog(R.ex.id).log.push({d:today(),t:Date.now(),reps:R.reps,good:R.good,target:R.target,level:R.level});
-  const x=per[R.ex.id]??={ex:R.ex,reps:0,good:0,target:0,all:true};x.reps+=R.reps;x.good+=R.good;x.target+=R.target;
-  if(R.reps<R.target||stars(R.good,R.reps,R.target)<3)x.all=false}
- // Log every real attempt: any reps counted, or a minute or more spent (camera may have missed the reps).
- // It counts as today's workout (goal, streak, stops the nudges) only with half the planned reps or more,
- // so standing still and tapping End, or skipping through with Next, is history only.
- const secs=w.t0?Math.round((Date.now()-w.t0)/1000):0;
+ for(const R of w.done){
+  if(!R.reps)continue;
+  prog(R.ex.id).log.push({d:today(),t:Date.now(),reps:R.reps,good:R.good,target:R.target,level:R.level});
+  const x=per[R.ex.id]??={ex:R.ex,reps:0,good:0,target:0,all:true,bestSet:0};
+  x.reps+=R.reps;x.good+=R.good;x.target+=R.target;x.bestSet=Math.max(x.bestSet,R.reps);
+  if(R.reps<R.target||stars(R.good,R.reps,R.target)<3)x.all=false;
+ }
+ const secs=elapsedSecs(w);
  const planned=w.ids.reduce((a,id)=>a+lvl(EXM[id]).reps,0),got=w.done.reduce((a,R)=>a+R.reps,0);
+ const gotGood=w.done.reduce((a,R)=>a+R.good,0);
  const real=w.ids.length>1&&got>=planned/2;
  if(w.t0&&(got||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good,target:x.target}))});
- // Level up when every set of that exercise hit its target with 3 stars.
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
  save();reschedule();
- const full=w.i>=w.ids.length;show("result");
- $("result").innerHTML=`<img class="coach big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="160" height="160"><h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
+ const full=w.i>=w.ids.length,acc=got?Math.round(gotGood/got*100):0;
+ show("result");
+ $("result").innerHTML=`<img class="big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="148" height="148">
+ <h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
  ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
- ${w.t0?`<p class="soft">${clock(Math.round((Date.now()-w.t0)/1000))}</p>`:""}
- ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>`<div><span>${esc(x.ex[S.lang])}</span><span>${x.reps}/${x.target} ${unit(x.ex)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`).join("")}</div>`:""}
- ${ups.length?`<div class="up">${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e)}`).join("<br>")}</div>`:`<p style="margin:16px 0">${t.keep}</p>`}
- <button class="big" id="back">${t.finish}</button>`;
+ <div class="sumgrid">
+   <div class="sumitem"><b>${clock(secs)}</b><span>${t.sumTime}</span></div>
+   <div class="sumitem"><b>${got}</b><span>${t.sumReps}</span></div>
+   <div class="sumitem"><b>${got?acc+"%":"—"}</b><span>${t.sumForm}</span></div>
+ </div>
+ ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>{const isPB=prevBest[x.ex.id]>0&&x.bestSet>prevBest[x.ex.id];return`<div class="erow"><span>${esc(x.ex[S.lang])}${isPB?`<span class="pb">★ ${t.newBest}</span>`:""}</span><span>${x.reps}/${x.target} ${unit(x.ex,x.reps)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`}).join("")}</div>`:""}
+ ${ups.length?`<div class="up">🎉 ${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e,lvl(e).reps)}`).join("<br>")}</div>`:`<p class="soft" style="margin:14px 0">${t.keep}</p>`}
+ <button class="big" id="back" style="margin-top:8px">${t.finish}</button>`;
+ if(ups.length||real)tone("win");
  say(ups.length?t.levelUp:full&&(real||w.ids.length<2)?t.finished:t.short,true);
  $("back").onclick=home;
 }
+
 home();
 syncReminders();
-// Load the pose model while they read the home screen, so the workout starts at once.
 setTimeout(()=>getModel().catch(()=>{}),1200);
 if(!LN)navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>

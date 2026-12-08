@@ -5,8 +5,13 @@ F, OUT = sys.argv[1], sys.argv[2]
 BG = (0xee, 0xf6, 0xf0)
 MOVES = {"march": (["f_march"], 6), "raise": (["f_raise"], 0), "squat": (["f_sq1", "f_sq2"], 53),
          "punch": (["f_punch"], 10), "step": (["f_st1", "f_st2"], 10), "jacks": (["f_jk1", "f_jk2"], 0),
-         "bend": (["f_bend"], 18), "hinge": (["f_bow"], 31), "stand": (["f_bow"], 0)}
+         "bend": (["f_bend"], 18), "hinge": (["f_bow"], 31), "stand": (["f_bow"], 0),
+         "curl": (["f_curl"], 26), "open": (["f_open"], 33), "hamcurl": (["f_hamcurl"], 13), "balance": (["f_balance"], 24),
+         "press": (["f_press"], 28), "cross": (["f_cross"], 14), "sumo": (["f_sumo"], 30), "abduct": (["f_abduct"], 14)}
+only = set(sys.argv[3:])
 for mid, (dirs, key) in MOVES.items():
+    if only and mid not in only:
+        continue
     fs = [f for d in dirs for f in sorted(glob.glob(f"{F}/{d}/*.png"))]
     box = None
     for f in fs[::3]:
@@ -19,7 +24,7 @@ for mid, (dirs, key) in MOVES.items():
     x0, y0 = max(0, min(W - side, cx - side // 2)), max(0, min(W - side, cy - side // 2))
     with tempfile.TemporaryDirectory() as t:
         for i, f in enumerate(fs):
-            os.symlink(f, f"{t}/{i:05d}.png")
+            os.symlink(os.path.abspath(f), f"{t}/{i:05d}.png")
         crop = f"crop={side}:{side}:{x0}:{y0},scale=720:720:flags=lanczos"
         subprocess.run(["nice", "ffmpeg", "-y", "-v", "error", "-threads", "2", "-framerate", "24", "-i", f"{t}/%05d.png",
                         "-vf", crop + ",format=yuv420p", "-c:v", "libx264", "-crf", "27", "-preset", "slow",
