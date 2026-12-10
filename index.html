@@ -365,7 +365,7 @@ const T={
     uppercut:"Drive your fist higher up",open:"Open both arms wider",
     cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
     lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
-    hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Keep going or tap Next"}
+    hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Great job"}
  },
  hi:{
   hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>n?"आज हो गया ✓":"आज अभी बाकी है",
@@ -414,7 +414,7 @@ const T={
     uppercut:"मुक्का और ऊपर मारिए",open:"दोनों बाहें और चौड़ी फैलाएँ",
     cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
     lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
-    hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! चलते रहिए या अगला दबाएँ"}
+    hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! शाबाश"}
  }
 };
 const DAYS={en:["S","M","T","W","T","F","S"],hi:["र","सो","मं","बु","गु","शु","श"]};
@@ -425,13 +425,14 @@ let AR=1;
 const ang=(a,b,c)=>{const v1=[(a.x-b.x)*AR,a.y-b.y],v2=[(c.x-b.x)*AR,c.y-b.y];const d=(v1[0]*v2[0]+v1[1]*v2[1])/(Math.hypot(...v1)*Math.hypot(...v2)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
 const ang3=(a,b,c)=>{const u=[a.x-b.x,a.y-b.y,a.z-b.z],v=[c.x-b.x,c.y-b.y,c.z-b.z];const d=(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(...u)*Math.hypot(...v)||1);return Math.acos(Math.max(-1,Math.min(1,d)))*180/Math.PI};
 const lean=(s,h)=>Math.abs(Math.atan2((s.x-h.x)*AR,h.y-s.y)*180/Math.PI);
-const side=(lm,Ls)=>{const Rs=Ls.map(i=>i+1),v=a=>a.reduce((s,i)=>s+(lm[i].visibility??1),0);return(v(Ls)>=v(Rs)?Ls:Rs).map(i=>lm[i])};
-const ok=p=>(p.visibility??1)>.5&&p.x>-.02&&p.x<1.02&&p.y>-.02&&p.y<1.02;
+const side=(lm,Ls)=>{const Rs=Ls.map(i=>i+1),v=a=>a.reduce((s,i)=>s+(lm[i].visibility??1),0),vL=v(Ls),vR=v(Rs);if(run){if(run.sidePref==null)run.sidePref=vL>=vR?0:1;else if(run.sidePref===0&&vR>vL+.4)run.sidePref=1;else if(run.sidePref===1&&vL>vR+.4)run.sidePref=0;return(run.sidePref===0?Ls:Rs).map(i=>lm[i])}return(vL>=vR?Ls:Rs).map(i=>lm[i])};
+const ok=(p,min=.5)=>(p.visibility??1)>min&&p.x>-.02&&p.x<1.02&&p.y>-.02&&p.y<1.02;
 const vis=(lm,ex)=>ex.need.every(i=>ok(lm[i]))||(ex.sideOn&&ex.need.every(i=>ok(lm[i+1])));
 const both=(lm,w,a,b,c)=>w?Math.min(ang3(w[a],w[b],w[c]),ang3(w[a+1],w[b+1],w[c+1])):Math.min(ang(lm[a],lm[b],lm[c]),ang(lm[a+1],lm[b+1],lm[c+1]));
 const pair=(lm,w,a,b,c)=>w?[ang3(w[a],w[b],w[c]),ang3(w[a+1],w[b+1],w[c+1])]:[ang(lm[a],lm[b],lm[c]),ang(lm[a+1],lm[b+1],lm[c+1])];
 const L2=(en,hi,n)=>[en,hi,n];
 const FULL=[11,12,13,14,15,16,23,24,27,28];
+const UPPER=[11,12,13,14,15,16,23,24];
 const BODY=[11,12,23,24,27,28];
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 
@@ -439,19 +440,19 @@ const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 // alt:true runs independent left/right limb state machines so fast alternating reps never merge.
 // hold:true accumulates seconds in valid posture instead of discrete reps.
 const EX=[
- {id:"march",cat:"cardio",view:"side",sideOn:true,alt:true,need:[11,23,25],en:"March on the spot",hi:"एक जगह मार्च",
+ {id:"march",cat:"cardio",view:"side",sideOn:true,alt:true,need:[11,23,25],altNeed:[[11,23,25],[12,24,26]],en:"March on the spot",hi:"एक जगह मार्च",
   tip:{en:"March in place, lifting each knee up toward hip height.",hi:"एक जगह मार्च करें, घुटना कमर की ओर उठाएँ।"},
   levels:[L2("Steady march","आराम से मार्च",30),L2("March","मार्च",40),L2("March","मार्च",50),L2("Brisk march","तेज़ मार्च",60),L2("Brisk march","तेज़ मार्च",70),L2("Brisk march","तेज़ मार्च",80)],
-  low:true,rest:155,act:145,ideal:130,endCue:"knee",
+  low:true,rest:148,act:130,ideal:115,minMs:180,endCue:"knee",
   metric2:(lm,w)=>pair(lm,w,11,23,25),
   live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
- {id:"raise",cat:"mobility",view:"front",need:FULL,en:"Arm raise",hi:"हाथ ऊपर",
+ {id:"raise",cat:"mobility",view:"front",need:UPPER,en:"Arm raise",hi:"हाथ ऊपर",
   tip:{en:"Raise both arms up overhead, then lower them slowly to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर धीरे नीचे लाएँ।"},
   levels:[L2("Arm raise","हाथ ऊपर",16),L2("Arm raise","हाथ ऊपर",20),L2("Arm raise","हाथ ऊपर",24),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",28),L2("Arm raise","हाथ ऊपर",32),L2("Hold 2 s up","ऊपर 2 सेकंड रुकें",36)],
   low:false,rest:40,act:120,ideal:150,endCue:"higher",
   metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
   live:()=>null},
- {id:"open",cat:"mobility",isNew:true,view:"front",need:FULL,en:"Chest opener",hi:"सीना खोलना",
+ {id:"open",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Chest opener",hi:"सीना खोलना",
   tip:{en:"Bring hands together in front of your chest, then open both arms wide.",hi:"सीने के सामने दोनों हाथ मिलाएँ, फिर दोनों बाहें पूरी चौड़ी फैलाएँ।"},
   levels:[L2("Chest opener","सीना खोलना",16),L2("Chest opener","सीना खोलना",20),L2("Chest opener","सीना खोलना",24),L2("Hold 1 s wide","1 सेकंड फैलाकर रुकें",28),L2("Chest opener","सीना खोलना",32),L2("Chest opener","सीना खोलना",36)],
   low:false,rest:145,act:245,ideal:305,endCue:"open",
@@ -466,7 +467,7 @@ const EX=[
  {id:"wallpush",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,13,15,23,27],en:"Wall push-up",hi:"दीवार पुश-अप",
   tip:{en:"Stand an arm's length from a wall, hands at chest height. Bend elbows to bring chest near the wall, then push back.",hi:"दीवार से एक हाथ की दूरी पर खड़े हों, हाथ सीने की ऊँचाई पर। कोहनी मोड़कर सीना दीवार के पास लाएँ, फिर पीछे धकेलें।"},
   levels:[L2("Close to wall","दीवार के पास",10),L2("Wall push-up","दीवार पुश-अप",14),L2("Wall push-up","दीवार पुश-अप",18),L2("Slow, 3 s in","धीरे, 3 सेकंड में अंदर",22),L2("Feet further back","पैर और पीछे",26),L2("Counter push-up","काउंटर पुश-अप",30)],
-  low:true,rest:150,act:122,ideal:102,endCue:"bend",
+  low:true,rest:152,act:132,ideal:112,endCue:"bend",
   metric:lm=>{const[s,e,w]=side(lm,[11,13,15]);return ang(s,e,w)},
   live:lm=>{const[s,h,a]=side(lm,[11,23,27]);return ang(s,h,a)<145?"straight":null}},
  {id:"step",cat:"cardio",view:"front",need:BODY,en:"Side steps",hi:"साइड स्टेप",
@@ -475,7 +476,7 @@ const EX=[
   low:false,rest:175,act:220,ideal:260,endCue:"wide",
   metric:lm=>{const hw=Math.abs(lm[23].x-lm[24].x);return hw<.03?100:100*Math.abs(lm[27].x-lm[28].x)/hw},
   live:()=>null},
- {id:"uppercut",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Uppercuts",hi:"अपरकट मुक्के",
+ {id:"uppercut",cat:"cardio",isNew:true,view:"front",alt:true,need:UPPER,en:"Uppercuts",hi:"अपरकट मुक्के",
   tip:{en:"Knees soft, fists by your chin. Drive one fist upward in an arc toward eye height, then switch sides.",hi:"घुटने हल्के मुड़े, मुट्ठी ठोड़ी के पास। एक-एक हाथ से नीचे से ऊपर की ओर ज़ोरदार मुक्का मारें।"},
   levels:[L2("Steady uppercuts","आराम से अपरकट",24),L2("Uppercuts","अपरकट मुक्के",32),L2("Uppercuts","अपरकट मुक्के",40),L2("Brisk uppercuts","तेज़ अपरकट",48),L2("Brisk uppercuts","तेज़ अपरकट",56),L2("Brisk uppercuts","तेज़ अपरकट",64)],
   low:false,rest:-5,act:12,ideal:24,endCue:"uppercut",
@@ -488,13 +489,9 @@ const EX=[
   tip:{en:"Stand with feet wide apart, chest up. Bend both knees smoothly into a shallow squat and stand tall.",hi:"पैर चौड़े खोलकर खड़े हों, सीना ऊपर। दोनों घुटने आराम से मोड़कर नीचे जाएँ और सीधे खड़े हों।"},
   levels:[L2("Shallow squat","हल्का नीचे बैठें",12),L2("Wide squat","चौड़ा बैठना",16),L2("Wide squat","चौड़ा बैठना",20),L2("Wide squat","चौड़ा बैठना",24),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",28),L2("Wide squat","चौड़ा बैठना",32)],
   low:true,rest:154,act:132,ideal:114,endCue:"low",
-  metric:(lm,w)=>{
-    const hw=Math.max(.03,Math.abs(lm[23].x-lm[24].x));
-    const wide=Math.abs(lm[27].x-lm[28].x)/hw;
-    return wide<1.25?175:Math.max(...pair(lm,w,23,25,27));
-  },
+  metric:(lm,w)=>Math.max(...pair(lm,w,23,25,27)),
   live:lm=>{const hw=Math.max(.03,Math.abs(lm[23].x-lm[24].x));return Math.abs(lm[27].x-lm[28].x)/hw<1.25?"wide":null}},
- {id:"punch",cat:"cardio",view:"front",alt:true,need:FULL,en:"Punches",hi:"मुक्के",
+ {id:"punch",cat:"cardio",view:"front",alt:true,need:UPPER,en:"Punches",hi:"मुक्के",
   tip:{en:"Fists up by your chin. Punch straight out, one arm then the other.",hi:"मुट्ठी ठोड़ी के पास। एक-एक हाथ से सीधा मुक्का मारें।"},
   levels:[L2("Steady punches","आराम से मुक्के",30),L2("Punches","मुक्के",40),L2("Punches","मुक्के",50),L2("Brisk punches","तेज़ मुक्के",60),L2("Brisk punches","तेज़ मुक्के",70),L2("Brisk punches","तेज़ मुक्के",80)],
   low:false,rest:115,act:140,ideal:155,endCue:"reach",
@@ -515,7 +512,7 @@ const EX=[
  {id:"lunge",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,23,25,27],en:"Step-back lunge",hi:"पीछे लंज",
   tip:{en:"Step one foot back and lower your back knee smoothly, chest tall, then push back up. Switch legs.",hi:"एक पैर पीछे रखें और पीछे वाला घुटना धीरे नीचे लाएँ, सीना सीधा, फिर ऊपर उठें। पैर बदलें।"},
   levels:[L2("Shallow lunge","हल्का लंज",10),L2("Step-back lunge","पीछे लंज",14),L2("Step-back lunge","पीछे लंज",18),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",22),L2("Step-back lunge","पीछे लंज",26),L2("Deep lunge","गहरा लंज",30)],
-  low:true,rest:158,act:132,ideal:112,endCue:"lunge",
+  low:true,rest:146,act:124,ideal:108,endCue:"lunge",
   metric:(lm,w)=>both(lm,w,23,25,27),
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>30?"tall":null}},
  {id:"cross",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Knee to elbow",hi:"घुटना-कोहनी",
@@ -524,11 +521,9 @@ const EX=[
   low:true,rest:62,act:50,ideal:44,endCue:"cross",
   metric2:lm=>{
     const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));
-    const handsUp=Math.max(lm[15].y,lm[16].y)<sY+torso*.45;
-    if(!handsUp)return [80,80];
     return [100*(lm[25].y-lm[23].y)/torso,100*(lm[26].y-lm[24].y)/torso];
   },
-  live:()=>null},
+  live:lm=>{const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));return Math.max(lm[15].y,lm[16].y)>=sY+torso*.45?"cross":null}},
  {id:"abduct",cat:"strength",isNew:true,view:"front",alt:true,need:BODY,en:"Side leg lift",hi:"बगल में पैर उठाना",
   tip:{en:"Stand tall (chair nearby for balance). Lift one straight leg out to the side without leaning, then switch.",hi:"सीधे खड़े रहें (संतुलन के लिए कुर्सी पास रखें)। बिना झुके एक सीधा पैर बगल में उठाएँ, फिर दूसरा।"},
   levels:[L2("Light lift","हल्का उठाएँ",16),L2("Side leg lift","बगल में पैर उठाना",22),L2("Side leg lift","बगल में पैर उठाना",28),L2("Side leg lift","बगल में पैर उठाना",34),L2("Pause 1 s out","1 सेकंड रोकें",40),L2("Side leg lift","बगल में पैर उठाना",46)],
@@ -868,7 +863,7 @@ $("f-import").onchange=async e=>{
  try{
   const o=JSON.parse(await f.text());
   if(!o||typeof o.data!="object"||!Array.isArray(o.sessions))throw 0;
-  S={...S,...o,v:6};
+  S={...S,...o,v:7};
   S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
   S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
   S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
@@ -910,7 +905,7 @@ const TESTVID=new URLSearchParams(location.search).get("video");
 const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;
 // Cap live detection at ~20 fps (48 ms) to cut mobile GPU heat & battery drain without losing rep fidelity.
 const MIN_DET_MS=TESTFPS?1000/TESTFPS:48;
-let lastDet=0;
+let lastDet=0,lastTs=0,detErr=0;
 async function openCam(){
  if(TESTVID){const v=$("vid");v.src=TESTVID;v.muted=true;v.classList.remove("mirror");$("cv").classList.remove("mirror");await v.play();return}
  stream?.getTracks().forEach(t=>t.stop());
@@ -931,8 +926,9 @@ window.onBack=()=>{
  return false;
 };
 
-const mkSub=()=>({state:"rest",smooth:null,ext:0,bad:false,liveN:0,why:null,ms:0});
-const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,holdSec:0,goodSec:0,halfDone:false,lt:0,lost:0,live:false,sub:[mkSub(),mkSub()]}};
+const mkSub=()=>({state:"rest",armed:false,restMs:0,peakMs:0,endMs:0,smooth:null,ext:0,bad:false,liveN:0,why:null,ms:0,lastRep:0});
+const resetSubs=R=>{for(const s of R.sub){s.state="rest";s.armed=false;s.restMs=0;s.peakMs=0;s.endMs=0;s.smooth=null;s.bad=false;s.liveN=0;s.why=null}};
+const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,holdSec:0,goodSec:0,halfDone:false,lt:0,lost:0,live:false,done:false,sidePref:null,sub:[mkSub(),mkSub()]}};
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function showCount(R,pulse=false){
  const el=$("count");
@@ -948,7 +944,7 @@ function elapsedSecs(w){return w.t0?Math.max(0,Math.floor(((w.pausedAt||Date.now
 async function start(ids){
  try{if(S.sound=="all")speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
  const t=L();show("cam");
- const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,seen:new Set,paused:false,pausedAt:0,pauseMs:0};
+ const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,autoT:0,seen:new Set,paused:false,pausedAt:0,pauseMs:0};
  run=mkRun(ids[0]);
  $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
  $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";
@@ -992,20 +988,36 @@ function second(){
 function setPauseIcon(paused){
  $("pauseico").innerHTML=paused?'<polygon points="7,5 19,12 7,19"/>':'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
 }
+function advanceRun(){
+ const w=W;if(!w)return;
+ clearTimeout(w.autoT);w.autoT=0;
+ if(run&&!w.done.includes(run))w.done.push(run);
+ w.i++;
+ if(w.i>=w.ids.length)return finish();
+ run=mkRun(w.ids[w.i]);intro(false);
+}
+function completeRun(){
+ const w=W,R=run;if(!w||!R||!R.live||R.done)return;
+ R.live=false;R.done=true;
+ R.reps=Math.min(R.reps,R.target);R.good=Math.min(R.good,R.reps);
+ showCount(R,true);
+ cue("fin","good");
+ tone("win");say(L().cue.fin,true);
+ clearTimeout(w.autoT);
+ w.autoT=setTimeout(()=>{if(W===w&&run===R&&!w.paused)advanceRun()},1500);
+}
 $("pause").onclick=()=>{
  const w=W;if(!w||!w.t0)return;
  w.paused=!w.paused;
- if(w.paused){w.pausedAt=Date.now();$("pauset").textContent=L().paused;$("pausep").textContent=L().pauseHint;$("pauseov").hidden=false;try{speechSynthesis.cancel()}catch{}}
- else{w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;run.lt=0;$("pauseov").hidden=true}
+ if(w.paused){clearTimeout(w.autoT);w.autoT=0;w.pausedAt=Date.now();$("pauset").textContent=L().paused;$("pausep").textContent=L().pauseHint;$("pauseov").hidden=false;try{speechSynthesis.cancel()}catch{}}
+ else{w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;run.lt=0;resetSubs(run);$("pauseov").hidden=true;if(run.done)return advanceRun()}
  setPauseIcon(w.paused);
 };
 $("next").onclick=()=>{
  const w=W;if(!w||!w.t0)return;
  if(w.paused)$("pause").click();
  if(w.cd)return go();
- w.done.push(run);w.i++;
- if(w.i>=w.ids.length)return finish();
- run=mkRun(w.ids[w.i]);intro(false);
+ advanceRun();
 };
 
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
@@ -1022,42 +1034,54 @@ function tick(g){
  if(!W||g!=loop)return;
  const v=$("vid"),now=performance.now();
  // Efficiency: skip MediaPipe inference when hidden, paused, or during countdown overlay.
- const shouldDetect=!document.hidden&&!W.paused&&!W.cd&&v.readyState>=2&&landmarker&&(now-lastDet>=MIN_DET_MS);
+ const shouldDetect=!document.hidden&&!W.paused&&!W.cd&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0&&landmarker&&(now-lastDet>=MIN_DET_MS);
  if(shouldDetect){
   lastDet=now;AR=v.videoWidth/v.videoHeight;
-  try{const r=landmarker.detectForVideo(v,now);step(r.landmarks?.[0],r.worldLandmarks?.[0])}
+  const ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
+  try{const r=landmarker.detectForVideo(v,ts);detErr=0;step(r.landmarks?.[0],r.worldLandmarks?.[0])}
   catch(e){
-   if(delegate=="GPU"){delegate="CPU";const old=landmarker;landmarker=null;modelP=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
+   if(++detErr>=3&&delegate=="GPU"){detErr=0;delegate="CPU";const old=landmarker;landmarker=null;modelP=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
   }
  }
  const nx=()=>tick(g);v.requestVideoFrameCallback?v.requestVideoFrameCallback(nx):requestAnimationFrame(nx);
 }
 
 function scoreRep(R,bad,why){
+ if(!R.live||R.done)return;
  R.reps++;if(!bad)R.good++;
+ if(R.reps>=R.target){completeRun();return}
  showCount(R,true);
  cue(bad?why:"good",bad?"bad":"good");
- if(R.reps==R.target){tone("win");say(L().cue.fin,true)}
- else{
-  tone(bad?"warn":"rep");
-  say(R.target>20?String(R.reps):R.reps+". "+L().cue[bad?why:"good"],true);
- }
+ tone(bad?"warn":"rep");
+ say(R.target>20?String(R.reps):R.reps+". "+L().cue[bad?why:"good"],true);
 }
 
 function updateSub(R,sub,raw,gap,now,lm){
- const ex=R.ex,k=1-Math.exp(-gap/.08);
+ if(!R.live||R.done||!Number.isFinite(raw))return sub.smooth??0;
+ const ex=R.ex,dt=Math.min(gap,.25),dtMs=dt*1000,k=1-Math.exp(-dt/.08);
  sub.smooth=sub.smooth==null||!gap?raw:sub.smooth+(raw-sub.smooth)*k;
- const m=sub.smooth,past=(a,b)=>ex.low?a<b:a>b;
- if(sub.state=="rest"&&past(m,ex.low?ex.rest-8:ex.rest+8)){sub.state="move";sub.ext=m;sub.bad=false;sub.liveN=0;sub.why=null;sub.ms=now}
- if(sub.state!="move")return m;
+ const m=sub.smooth,past=(a,b)=>ex.low?a<b:a>b,span=Math.abs(ex.act-ex.rest);
+ const enter=ex.low?ex.rest-span*.35:ex.rest+span*.35;
+ const nearAct=ex.low?ex.rest-span*.65:ex.rest+span*.65;
+ const minMs=ex.minMs??(ex.alt?260:400),coolMs=ex.coolMs??(ex.alt?220:350);
+ if(!sub.armed){
+  if(!past(m,enter)){sub.restMs+=dtMs||50;if(sub.restMs>=80)sub.armed=true}else sub.restMs=0;
+  return m;
+ }
+ if(sub.state=="rest"){
+  if(past(m,enter)&&now-sub.lastRep>=coolMs){sub.state="move";sub.ext=m;sub.bad=false;sub.liveN=0;sub.why=null;sub.ms=now;sub.peakMs=0;sub.endMs=0}
+  return m;
+ }
  sub.ext=ex.low?Math.min(sub.ext,m):Math.max(sub.ext,m);
+ if(past(m,ex.act))sub.peakMs+=dtMs||50;
  const f=ex.live(lm);sub.liveN=f?sub.liveN+1:0;
  if(sub.liveN>=5&&!sub.bad){sub.bad=true;sub.why=f;say(cue(f,"bad"))}
- if(!past(ex.rest,m))return m;
- sub.state="rest";
- if(now-sub.ms<280)return m;
- if(!past(sub.ext,ex.act)){tone("warn");say(cue(ex.endCue,"bad"));return m}
+ if(past(ex.rest,m)){sub.endMs+=dtMs||50;if(sub.endMs<60)return m}else{sub.endMs=0;return m}
+ sub.state="rest";sub.endMs=0;
+ if(now-sub.ms<minMs)return m;
+ if(sub.peakMs<60||!past(sub.ext,ex.act)){if(past(sub.ext,nearAct)){tone("warn");say(cue(ex.endCue,"bad"))}return m}
  if(!past(sub.ext,ex.ideal)){sub.bad=true;sub.why??=ex.endCue}
+ sub.lastRep=now;
  scoreRep(R,sub.bad,sub.why);
  return m;
 }
@@ -1069,32 +1093,33 @@ function step(lm,w){
   R.lost++;
   $("stage").classList.toggle("lost",R.lost>=10);
   if(R.lost>=20){
-   for(const s of R.sub){s.smooth=null;if(s.state=="move")s.state="rest"}
+   resetSubs(R);
    if(R.live)say(cue("body"));
   }
   return;
  }
  if(R.lost>=10)$("stage").classList.remove("lost");
- if(R.lost>=20)cue(ex.tip[S.lang]);
+ if(R.lost>=20&&R.live)cue(ex.tip[S.lang]);
  R.lost=0;
- if(!R.live){draw(lm,"#0a8f5a");return}
+ if(!R.live||R.done){draw(lm,"#0a8f5a");return}
 
  // Timed hold mode (e.g. One-leg balance)
  if(ex.hold){
-  const sub=R.sub[0],raw=ex.metric(lm,w),k=1-Math.exp(-gap/.1);
+  const sub=R.sub[0],raw=ex.metric(lm,w),k=1-Math.exp(-dt/.1);
   sub.smooth=sub.smooth==null||!gap?raw:sub.smooth+(raw-sub.smooth)*k;
   const m=sub.smooth,inHold=m>=ex.act,f=ex.live(lm);
   if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),inHold?"h":"r"]);
   draw(lm,inHold?(f?"#d9480f":"#0a8f5a"):"#f4b400");
   if(inHold){
    R.holdSec+=dt;if(m>=ex.ideal&&!f)R.goodSec+=dt;
-   const sec=Math.floor(R.holdSec);R.good=Math.floor(R.goodSec);
+   const sec=Math.min(R.target,Math.floor(R.holdSec));R.good=Math.min(sec,Math.floor(R.goodSec));
    if(sec>R.reps){
-    R.reps=sec;showCount(R,true);
+    R.reps=sec;
+    if(R.reps>=R.target){completeRun();return}
+    showCount(R,true);
     cue(f||"hold",f?"bad":"good");
     const half=Math.floor(R.target/2);
-    if(R.reps==R.target){tone("win");say(L().cue.fin,true)}
-    else if(half>=5&&R.reps==half&&!R.halfDone){R.halfDone=true;tone("rep");say(cue("half","good"),true)}
+    if(half>=5&&R.reps==half&&!R.halfDone){R.halfDone=true;tone("rep");say(cue("half","good"),true)}
     else if(R.reps%5==0){tone("rep");say(String(R.reps),true)}
     else tone("tick");
    }else if(f)cue(f,"bad");
@@ -1102,11 +1127,13 @@ function step(lm,w){
   return;
  }
 
- // Per-limb alternating mode (march, punch, hamcurl)
+ // Per-limb alternating mode (march, punch, uppercut, cross, abduct)
  if(ex.alt){
   const vals=ex.metric2(lm,w);
-  const m0=updateSub(R,R.sub[0],vals[0],gap,now,lm);
-  const m1=updateSub(R,R.sub[1],vals[1],gap,now,lm);
+  const ok0=!ex.altNeed||ex.altNeed[0].every(i=>ok(lm[i],.35));
+  const ok1=!ex.altNeed||ex.altNeed[1].every(i=>ok(lm[i],.35));
+  const m0=ok0?updateSub(R,R.sub[0],vals[0],gap,now,lm):(R.sub[0].smooth??vals[0]);
+  const m1=ok1&&R.live&&!R.done?updateSub(R,R.sub[1],vals[1],gap,now,lm):(R.sub[1].smooth??vals[1]);
   const anyBad=R.sub.some(s=>s.state=="move"&&s.bad);
   if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(ex.low?Math.min(m0,m1):Math.max(m0,m1)),R.sub[0].state[0]+R.sub[1].state[0]]);
   draw(lm,anyBad?"#d9480f":"#0a8f5a");
@@ -1120,14 +1147,14 @@ function step(lm,w){
 }
 
 function stopCam(){
- const w=W;W=null;if(w)clearInterval(w.iv);
+ const w=W;W=null;if(w){clearInterval(w.iv);clearTimeout(w.autoT)}
  stop($("cdv"));
  stream?.getTracks().forEach(t=>t.stop());stream=null;
  try{wl?.release()}catch{}wl=null;
  try{speechSynthesis.cancel()}catch{}
  return w;
 }
-$("quit").onclick=()=>{const w=W;if(!w)return;if(!w.cd&&run.reps>0)w.done.push(run);finish()};
+$("quit").onclick=()=>{const w=W;if(!w)return;clearTimeout(w.autoT);w.autoT=0;if(!w.t0&&!w.done.length){stopCam();home();return}if(!w.cd&&run&&run.reps>0&&!w.done.includes(run))w.done.push(run);finish()};
 $("flip").onclick=async()=>{facing=facing=="user"?"environment":"user";try{await openCam()}catch(e){cue(L().fail+e.message,"bad")}};
 
 // ---------- result ----------
