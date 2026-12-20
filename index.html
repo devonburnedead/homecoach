@@ -13,15 +13,15 @@
 <style>
 :root{
   --bg:#faf5ec;--ink:#14201a;--soft:#506057;--line:#e7dfd2;--card:#ffffff;
-  --go:#0a8f5a;--go2:#066b43;--goink:#086841;--tint:#e6f6ee;--empty:#eee9df;
+  --go:#087b4e;--go2:#066b43;--goink:#086841;--tint:#e6f6ee;--empty:#eee9df;
   --sun:#f4b400;--sun-bg:#fff5d6;--bad:#d9480f;--bad-bg:#fdece4;
-  --sh:0 2px 10px rgba(20,32,26,.05);--sh2:0 8px 24px rgba(10,143,90,.22);
+  --sh:0 2px 10px rgba(20,32,26,.05);--sh2:0 8px 24px rgba(20,32,26,.13);
   --nav-h:68px;
 }
 @media(prefers-color-scheme:dark){
   :root{
     --bg:#0f1411;--ink:#eef3ef;--soft:#a2b0a7;--line:#26312a;--card:#171f1a;
-    --go:#10a367;--go2:#0a7348;--goink:#76dfb0;--tint:#183326;--empty:#222b25;
+    --go:#097b50;--go2:#0a7348;--goink:#76dfb0;--tint:#183326;--empty:#222b25;
     --sun:#f7c325;--sun-bg:#332a10;--bad:#ef6330;--bad-bg:#381c14;
     --sh:0 2px 12px rgba(0,0,0,.28);--sh2:0 8px 24px rgba(0,0,0,.45);
   }
@@ -50,19 +50,26 @@ button:disabled{opacity:.38;pointer-events:none}
 
 /* Hero Today Card */
 .today{background:linear-gradient(145deg,var(--go),var(--go2));color:#fff;border-radius:24px;padding:20px;margin:10px 0 16px;box-shadow:var(--sh2);position:relative;overflow:hidden}
-.today::before{content:"";position:absolute;right:-36px;top:-36px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
 .today-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative}
 .today .status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);padding:3px 11px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:6px}
 .today .what{font-size:28px;font-weight:800;line-height:1.12;margin:2px 0 6px}
 .today .what .sub{display:block;font-size:16px;font-weight:600;opacity:.92;margin-top:2px}
 .coach{width:80px;height:80px;border-radius:20px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);flex:none;object-fit:cover}
 .big-coach{display:block;width:148px;height:148px;margin:16px auto 10px;border-radius:30px;background:#fff;box-shadow:var(--sh)}
-.today .figs{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.today .figs{display:flex;align-items:center;gap:5px;margin:12px 0 0;width:100%;padding:0;min-height:46px;border:0;background:none;text-align:left}
+.figs strong{font-size:16px;margin-left:auto;text-decoration:underline;text-underline-offset:4px}
+#preview{padding:0}
+#preview .head{position:sticky;top:0;background:var(--card);padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;justify-content:space-between}
+#preview h2{margin:0}
+#sequence{padding:0 18px}
+.move{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;font-weight:700;line-height:1.15}
+.move img{width:48px;height:48px;border-radius:12px}
+.move span{flex:1}
+.move small{display:block;font-size:14px;color:var(--soft);font-weight:500;margin-top:4px}
+.move b{font-size:16px;color:var(--goink)}
+#edit-plan{display:block;width:calc(100% - 36px);margin:12px 18px 18px}
 .today .figs img{width:35px;height:35px;border-radius:50%;display:block;background:#eef6f0;border:2px solid rgba(255,255,255,.7);object-fit:cover}
 .today .figs .more{width:35px;height:35px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.65);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
-.goal{display:flex;align-items:center;gap:7px;margin-top:12px;font-size:15px;font-weight:600}
-.goal i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.9);display:inline-grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
-.goal i.on{background:#fff;color:var(--go2)}
 .today .cta{width:100%;min-height:60px;border:0;border-radius:16px;background:#fff;color:#086841;font-size:21px;font-weight:800;margin-top:16px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 
 /* Weekly Checkmark Strip */
@@ -103,7 +110,24 @@ button:disabled{opacity:.38;pointer-events:none}
 
 /* Exercise Cards */
 .ex{display:grid;grid-template-columns:64px 1fr auto auto;gap:4px 10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px 10px 10px 12px;margin:10px 0;box-shadow:var(--sh);transition:opacity .15s,border-color .15s}
-.ex.off{opacity:.58}
+.ex.off{background:transparent;box-shadow:none}
+.ex b,.preset b,.move span{overflow-wrap:anywhere}
+#tab-ex{padding-bottom:76px}
+#planbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(58px + max(8px,env(safe-area-inset-bottom)));z-index:10;display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,560px);padding:10px 16px;background:var(--card);border-top:1px solid var(--line)}
+#planbar .big{min-height:50px;width:auto;padding:6px 18px;font-size:18px}
+#plan-info{text-align:left;background:none;padding:0;border:0;line-height:1.2;font-size:17px;font-weight:800;min-height:48px}
+#plan-info span{display:block;margin-top:3px;font-weight:600;font-size:14px;color:var(--goink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:409px){
+ .ex{grid-template-columns:54px 1fr auto;gap:8px}
+ .ex .how,.ex>div{grid-row:1/3}
+ .ex img{width:54px;height:54px}
+ .ex .play{justify-self:center}
+ .coach{width:64px;height:64px}
+ .today{padding:16px}
+ .today .figs{gap:3px}
+ .preset{padding:10px}
+}
 .ex img{width:64px;height:64px;border-radius:15px;display:block;background:#eef6f0;object-fit:cover}
 .how{border:0;background:none;padding:0;position:relative;border-radius:15px}
 .how::after{content:"?";font-weight:800;position:absolute;right:-3px;bottom:-3px;width:23px;height:23px;border-radius:50%;background:var(--go);color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -119,7 +143,7 @@ button:disabled{opacity:.38;pointer-events:none}
 .lvbar i.on{background:var(--go)}
 .tog{min-height:46px;min-width:58px;border-radius:13px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:800;padding:4px 9px}
 .tog.on{border-color:var(--go);background:var(--tint);color:var(--goink)}
-.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--go);color:#fff;font-size:17px;display:grid;place-items:center;box-shadow:0 3px 8px rgba(10,143,90,.28)}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--go);color:#fff;font-size:17px;display:grid;place-items:center;box-shadow:var(--sh)}
 
 /* Dialog */
 dialog{border:0;border-radius:24px;padding:18px;width:min(92vw,500px);background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -141,7 +165,7 @@ dialog p{font-size:18px;margin:0 0 14px;color:var(--soft)}
 .btn{min-height:48px;padding:8px 15px;border-radius:13px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700}
 .btn.on{border-color:var(--go);background:var(--tint);color:var(--goink);font-weight:800}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.big{width:100%;min-height:60px;border:0;border-radius:16px;background:var(--go);color:#fff;font-size:21px;font-weight:800;box-shadow:0 4px 12px rgba(10,143,90,.25)}
+.big{width:100%;min-height:60px;border:0;border-radius:16px;background:var(--go);color:#fff;font-size:21px;font-weight:800;box-shadow:var(--sh)}
 .setup{background:var(--card);border:2px solid var(--go);border-radius:20px;padding:16px;margin:12px 0 16px;box-shadow:var(--sh)}
 .setup b{font-size:19px;display:block;margin-bottom:4px}
 .setup .big,.setup .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:10px;width:100%}
@@ -150,7 +174,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 
 /* Bottom Navigation */
 .bnav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,calc(50% - 280px)) max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;z-index:20;box-shadow:0 -4px 18px rgba(0,0,0,.06)}
-.bnav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;color:var(--soft);font-size:13px;font-weight:700;padding:4px}
+.bnav button{line-height:1.2;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:14px;color:var(--soft);font-size:13px;font-weight:700;padding:4px}
 .bnav button.on{color:var(--goink);background:var(--tint);font-weight:800}
 .bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 
@@ -168,7 +192,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 #stage>video,#stage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .mirror{transform:scaleX(-1)}
 #progbar{position:absolute;left:0;right:0;top:0;height:6px;background:rgba(255,255,255,.18);z-index:5}
-#progfill{height:100%;width:0%;background:var(--go);transition:width .25s ease,background-color .25s}
+#progfill{height:100%;transform:scaleX(0);transform-origin:left;background:var(--go);transition:transform .25s ease,background-color .25s}
 #progfill.done{background:var(--sun)}
 #hud{position:absolute;left:10px;right:10px;top:max(12px,env(safe-area-inset-top));padding:10px 14px;border-radius:18px;background:rgba(12,18,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:4}
 #name{font-size:21px;font-weight:800;line-height:1.15}
@@ -178,7 +202,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 #count small{font-size:26px;opacity:.82;font-weight:700}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18);color:#7ff5be}100%{transform:scale(1)}}
 .pop{animation:pop .26s ease}
-#cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 16px 16px;text-align:center;background:rgba(8,12,10,.92);text-shadow:0 2px 10px #000;z-index:6}
+#cd{position:absolute;inset:0;display:grid;place-content:safe center;justify-items:center;gap:6px;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 16px 16px;text-align:center;background:rgba(8,12,10,.92);text-shadow:0 2px 10px #000;z-index:6}
 #cd .demo{width:min(100%,460px);height:32vh;border-radius:20px;background:#eef6f0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 #cd .t{font-size:19px;line-height:1.32;max-width:480px;opacity:.92}
 #cd .n{font-size:66px;font-weight:800;line-height:1;color:#7ff5be}
@@ -188,7 +212,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 #pauseov b{font-size:34px;display:block;margin-bottom:8px}
 #cue{position:absolute;left:12px;right:12px;bottom:12px;min-height:82px;padding:16px 18px;border-radius:18px;font:800 26px/1.2 Mukta,system-ui,sans-serif;text-align:center;background:rgba(20,28,24,.88);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:4;transition:background-color .2s}
 #cue.good{background:var(--go)}
-#cue.bad{background:var(--bad)}
+#cue.bad{background:#b43a0c}
 #bar{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#0a0d0b}
 #bar button{min-height:62px;border-radius:14px;border:0;font-size:19px;font-weight:800}
 #flip,#pause{width:58px;flex:none;background:#232a26;color:#fff;display:grid;place-items:center}
@@ -207,6 +231,33 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 .up{background:var(--sun);color:#14201a;border-radius:18px;padding:16px;margin:14px 0;font-size:19px;font-weight:800;text-align:left;box-shadow:var(--sh)}
 .pb{display:inline-block;background:var(--sun-bg);color:#8a5d00;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:6px}
 @media(prefers-color-scheme:dark){.pb{color:var(--sun)}}
+@media(max-height:680px){
+ #cd .demo{height:24vh}
+ #cd .t,#cd .h{font-size:16px}
+ #cd .x{font-size:21px}
+ #cd .n{font-size:42px}
+ #cd{gap:4px}
+}
+@media(max-width:390px){
+ #count{font-size:54px}
+ #count small{font-size:20px}
+ #bar{padding-inline:8px;gap:6px}
+ #bar button{font-size:16px;padding-inline:4px}
+ #pause,#flip{width:48px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #cd{grid-template-columns:32% 1fr;grid-template-rows:auto auto auto auto auto;column-gap:12px}
+ #cd .demo{grid-column:1;grid-row:1/6;height:min(56vh,230px);align-self:center}
+ #cd .h,#cd .t,#cd .x,#cd .n{grid-column:2}
+ #cue{min-height:44px;padding:8px;font-size:18px}
+ #hud{top:8px;left:6px;right:auto;width:24%;padding:8px;gap:4px;align-items:start;flex-direction:column}
+ #name{font-size:16px}
+ #time,#count small{font-size:18px}
+ #count{font-size:38px}
+ #cue{left:auto;right:6px;width:24%}
+ #bar button{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -240,6 +291,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
     <p id="allcap" class="soft" style="margin-bottom:8px"></p>
     <div id="cats" class="chips"></div>
     <div id="list"></div>
+    <div id="planbar"><button id="plan-info" aria-live="polite"></button><button class="big" id="start-plan"></button></div>
   </section>
 
   <!-- TAB 3: HISTORY & SETTINGS -->
@@ -283,7 +335,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
   </button>
 </nav>
 
-<dialog id="howd"><div id="howv" class="demo"></div><b id="howt"></b><p id="howp"></p><button class="big" id="howok"></button></dialog>
+<dialog id="preview" aria-labelledby="plan-title">
+  <div class="head"><h2 id="plan-title"></h2><button class="btn" id="close-plan"></button></div>
+  <div id="sequence"></div><button class="btn" id="edit-plan"></button>
+</dialog>
+<dialog id="howd" aria-labelledby="howt"><div id="howv" class="demo"></div><b id="howt"></b><p id="howp"></p><button class="big" id="howok"></button></dialog>
 
 <div id="place" class="wrap nonav place" hidden></div>
 
@@ -319,101 +375,93 @@ const KEY="homecoach2",GOAL=1; // GOAL: workouts a day. Each parent has the app 
 // ---------- words (UI + voice) ----------
 const T={
  en:{
-  hello:"Namaste",today:"Today's workout",todayN:n=>n?"Done today ✓":"Not done yet today",
-  nWeek:"this week",streak:"day streak",bestStreak:"best streak",totReps:"total reps",
-  practice:"Practice",min:(n,k,r)=>`About ${n} min<span class="sub">${k} different exercises${r>1?` · ${r} rounds`:" · no repeats"}</span>`,
+  hello:"Namaste",today:"Today's workout",
+  nWeek:"last 7 days",streak:"day streak",bestStreak:"best streak",totReps:"total reps",
+  practice:"Practice",
   start:"Start workout",doneToday:"Today's workout is done!",again:"Start another workout",
   prog:"Your progress",chart:"Last 14 days · tap any day",
   dayStat:(d,w,r,m)=>`<b>${d}</b> · ${w?`${w} workout${w>1?"s":""}${r?`, ${r} reps`:""}${m?`, ${m} min`:""}`:"Rest day"}`,
-  presets:"Quick routines",
+  presets:"Choose a routine",custom:"My routine",preview:"View plan",edit:"Change routine",close:"Close",demo:"Watch demo",startPlan:"Start",selected:"Selected",
+  duration:(n,k)=>`${k} ${k==1?"move":"moves"} · ~${n} min`,lastMove:"Add another move first.",
   all:"All exercises",allcap:"Tap a picture for the video. In/Out picks your routine. ▶ practises one.",
   inW:"In",outW:"Out",level:"Lv",reps:"reps",secs:"s",best:"best",newTag:"New",
   nav:{today:"Today",ex:"Exercises",hist:"History"},
   cat:{all:"All",cardio:"Cardio",strength:"Strength",mobility:"Mobility",balance:"Balance"},
-  preset:[
-    {id:"daily",name:"Daily Mix",sub:"12 unique · ~16 min",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"],rounds:1},
-    {id:"full",name:"Full 16",sub:"All 16 · ~21 min",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","jacks","bend","lunge","cross","abduct","hinge","balance"],rounds:1},
-    {id:"quick",name:"Quick 8",sub:"8 unique · ~10 min",ids:["march","open","squat","wallpush","uppercut","jacks","cross","balance"],rounds:1},
-    {id:"strong",name:"Strength & Legs",sub:"8 unique · ~11 min",ids:["squat","sumo","wallpush","lunge","abduct","hinge","cross","balance"],rounds:1}
-  ],
   hist:"Workout history",noHist:"No workouts yet. Tap Start on the Today tab.",
   set:"⚙ Settings",rounds:"Rounds per workout",sound:"Voice & sounds",
   sounds:{all:"Voice + Chimes",chime:"Chimes only",off:"Quiet"},
   lang:"Language & voice",novoice:"No Hindi voice on this phone. Install it in Settings → Text-to-speech.",
-  backup:"Backup your progress",exp:"Save backup",imp:"Restore backup",
+  replace:"Replace this phone’s progress with the backup?",backup:"Backup your progress",exp:"Save backup",imp:"Restore backup",
   expOk:"Backup file saved.",impOk:"Progress restored!",impBad:"Could not read that backup file.",
   safety:"Stop if anything hurts or you feel dizzy. Video never leaves this phone.",
+  retry:"Try again",denied:"Allow camera access in Settings, then try again.",pause:"Pause",resume:"Resume",flip:"Switch camera",skip:"Skip",
   ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",
   paused:"Paused",pauseHint:"Take a breather. Tap ▶ below to continue.",
   loading:"Getting ready…",fail:"Camera did not start: ",
   place:"Prop the phone on the floor against a wall and stand 3 big steps back so your whole body shows. Keep a chair nearby.",
   steps:"3 big steps",upNext:"Up next",stepOf:(i,n)=>`${i} of ${n}`,
-  view:{side:"Turn side-on to the phone",front:"Face the phone",floor:"On the floor, side-on"},
+  view:{angle:"Turn slightly sideways so both feet show",side:"Turn side-on to the phone",front:"Face the phone",floor:"On the floor, side-on"},
   finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",
   keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",
-  sumTime:"time",sumReps:"reps / s",sumForm:"good form",newBest:"New best!",
+  sumTime:"time",sumReps:"of plan",sumForm:"good form",newBest:"New best!",
   setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until today's workout is done, a bit crosser each time.",
   remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",
   test:"Send test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",
   blockedH:"Notifications are blocked",blockedP:"Tap below, then switch on notifications for Home Coach.",
   openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",
-  gotIt:"Got it",notCounted:(g,n)=>`Not counted as today's workout yet: ${g} of ${n} reps needed.`,
-  cue:{low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",
+  gotIt:"Got it",notCounted:p=>`You completed ${p}% of the plan. Reach 50% to count toward today.`,partial:"Workout logged",practiceDone:"Practice complete",
+  cue:{shoulder:"Arms level with shoulders",longArms:"Straighten both arms",heel:"Lift your heel behind you",low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",
     higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",
     reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",
     hinge:"Bend forward more",situp:"Come up higher",wall:"Sit lower, thighs flat",
     uppercut:"Drive your fist higher up",open:"Open both arms wider",
     cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
-    lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
+    firstLeg:"Finish the first leg before switching",lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
     hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Great job"}
  },
  hi:{
-  hello:"नमस्ते",today:"आज का व्यायाम",todayN:n=>n?"आज हो गया ✓":"आज अभी बाकी है",
-  nWeek:"इस हफ़्ते",streak:"दिन लगातार",bestStreak:"सबसे लंबी लड़ी",totReps:"कुल बार",
-  practice:"अभ्यास",min:(n,k,r)=>`करीब ${n} मिनट<span class="sub">${k} अलग व्यायाम${r>1?` · ${r} राउंड`:" · कोई दोहराव नहीं"}</span>`,
+  hello:"नमस्ते",today:"आज का व्यायाम",
+  nWeek:"पिछले 7 दिन",streak:"दिन लगातार",bestStreak:"सबसे लंबी लड़ी",totReps:"कुल बार",
+  practice:"अभ्यास",
   start:"व्यायाम शुरू करें",doneToday:"आज का व्यायाम पूरा!",again:"एक और व्यायाम शुरू करें",
   prog:"आपकी प्रगति",chart:"पिछले 14 दिन · किसी दिन पर दबाएँ",
   dayStat:(d,w,r,m)=>`<b>${d}</b> · ${w?`${w} व्यायाम${r?`, ${r} बार`:""}${m?`, ${m} मिनट`:""}`:"आराम का दिन"}`,
-  presets:"तैयार रूटीन",
+  presets:"रूटीन चुनें",custom:"मेरा रूटीन",preview:"सूची देखें",edit:"रूटीन बदलें",close:"बंद करें",demo:"वीडियो देखें",startPlan:"शुरू करें",selected:"चुने हुए",
+  duration:(n,k)=>`${k} व्यायाम · ~${n} मिनट`,lastMove:"पहले दूसरा व्यायाम जोड़ें।",
   all:"सभी व्यायाम",allcap:"वीडियो देखने के लिए तस्वीर दबाएँ। अंदर/बाहर से रूटीन चुनें। ▶ से अकेले अभ्यास।",
   inW:"अंदर",outW:"बाहर",level:"लेवल",reps:"बार",secs:"सेकंड",best:"बेस्ट",newTag:"नया",
   nav:{today:"आज",ex:"व्यायाम",hist:"इतिहास"},
   cat:{all:"सभी",cardio:"कार्डियो",strength:"ताक़त",mobility:"लचीलापन",balance:"संतुलन"},
-  preset:[
-    {id:"daily",name:"रोज़ का मिश्रण",sub:"12 अलग · ~16 मिनट",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"],rounds:1},
-    {id:"full",name:"पूरे 16",sub:"सभी 16 · ~21 मिनट",ids:["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","jacks","bend","lunge","cross","abduct","hinge","balance"],rounds:1},
-    {id:"quick",name:"झटपट 8",sub:"8 अलग · ~10 मिनट",ids:["march","open","squat","wallpush","uppercut","jacks","cross","balance"],rounds:1},
-    {id:"strong",name:"ताक़त और पैर",sub:"8 अलग · ~11 मिनट",ids:["squat","sumo","wallpush","lunge","abduct","hinge","cross","balance"],rounds:1}
-  ],
   hist:"व्यायाम का इतिहास",noHist:"अभी कोई व्यायाम नहीं। 'आज' टैब से शुरू करें।",
   set:"⚙ सेटिंग",rounds:"कितने राउंड",sound:"आवाज़ और घंटी",
   sounds:{all:"आवाज़ + घंटी",chime:"सिर्फ़ घंटी",off:"शांत"},
   lang:"भाषा और आवाज़",novoice:"इस फ़ोन में हिंदी आवाज़ नहीं है। सेटिंग → Text-to-speech में डालें।",
-  backup:"प्रगति सुरक्षित रखें",exp:"बैकअप सेव करें",imp:"बैकअप वापस लाएँ",
+  replace:"इस फ़ोन की प्रगति को बैकअप से बदलें?",backup:"प्रगति सुरक्षित रखें",exp:"बैकअप सेव करें",imp:"बैकअप वापस लाएँ",
   expOk:"बैकअप फ़ाइल सेव हो गई।",impOk:"प्रगति वापस आ गई!",impBad:"बैकअप फ़ाइल नहीं पढ़ी जा सकी।",
   safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",
+  retry:"फिर कोशिश करें",denied:"सेटिंग में कैमरे की अनुमति दें और फिर कोशिश करें।",pause:"रोकें",resume:"जारी रखें",flip:"कैमरा बदलें",skip:"छोड़ें",
   ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",
   paused:"रुका हुआ",pauseHint:"थोड़ा आराम करें। जारी रखने के लिए ▶ दबाएँ।",
   loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",
   place:"फ़ोन को दीवार के सहारे ज़मीन पर रखें और 3 बड़े कदम पीछे खड़े हों ताकि पूरा शरीर दिखे। पास में कुर्सी रखें।",
   steps:"3 बड़े कदम",upNext:"अगला",stepOf:(i,n)=>`${n} में से ${i}`,
-  view:{side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, बगल से"},
+  view:{angle:"थोड़ा तिरछे खड़े हों ताकि दोनों पैर दिखें",side:"फ़ोन की ओर बगल से खड़े हों",front:"फ़ोन की ओर मुँह करें",floor:"ज़मीन पर, बगल से"},
   finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",
   keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",
-  sumTime:"समय",sumReps:"बार / से.",sumForm:"सही मुद्रा",newBest:"नया रिकॉर्ड!",
+  sumTime:"समय",sumReps:"रूटीन पूरा",sumForm:"सही मुद्रा",newBest:"नया रिकॉर्ड!",
   setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",
   remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",
   test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",
   blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"नीचे दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",
   openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",
-  gotIt:"समझ गया",notCounted:(g,n)=>`अभी आज का व्यायाम नहीं गिना गया: ${n} में से ${g} बार हुए।`,
-  cue:{low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",
+  gotIt:"समझ गया",notCounted:p=>`रूटीन का ${p}% हुआ। आज के लक्ष्य में गिनने के लिए 50% पूरा करें।`,partial:"व्यायाम दर्ज हुआ",practiceDone:"अभ्यास पूरा हुआ",
+  cue:{shoulder:"बाहें कंधों की ऊँचाई पर रखें",longArms:"दोनों बाहें सीधी रखें",heel:"एड़ी पीछे उठाएँ",low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",
     higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",
     reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",
     hinge:"और आगे झुकिए",situp:"और ऊपर आइए",wall:"और नीचे, जांघें सीधी",
     uppercut:"मुक्का और ऊपर मारिए",open:"दोनों बाहें और चौड़ी फैलाएँ",
     cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
-    lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
+    firstLeg:"पहले उसी पैर से समय पूरा करें",lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
     hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! शाबाश"}
  }
 };
@@ -436,7 +484,14 @@ const UPPER=[11,12,13,14,15,16,23,24];
 const BODY=[11,12,23,24,27,28];
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 
-// ---------- exercises (16 standing, moderate-effort, anti-cheat moves) ----------
+// ---------- standing exercises ----------
+const targets=(en,hi,...counts)=>counts.map(n=>L2(en,hi,n));
+const armAngles=lm=>[ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])];
+const torso=lm=>Math.max(.08,mid(lm[23],lm[24]).y-mid(lm[11],lm[12]).y);
+const stance=lm=>Math.abs(lm[27].x-lm[28].x)/Math.max(.03,Math.abs(lm[23].x-lm[24].x));
+const straightArms=lm=>Math.min(...pair(lm,null,11,13,15))>140;
+const shoulders=lm=>Math.max(...armAngles(lm).map(a=>Math.abs(90-a)));
+const BOTH_LEGS=[...BODY,25,26];
 // alt:true runs independent left/right limb state machines so fast alternating reps never merge.
 // hold:true accumulates seconds in valid posture instead of discrete reps.
 const EX=[
@@ -450,9 +505,9 @@ const EX=[
   tip:{en:"Raise both arms up overhead, then lower them slowly to your sides.",hi:"दोनों हाथ सिर के ऊपर उठाएँ, फिर धीरे नीचे लाएँ।"},
   levels:[L2("Arm raise","हाथ ऊपर",16),L2("Arm raise","हाथ ऊपर",20),L2("Arm raise","हाथ ऊपर",24),L2("Slow, 3 s up","धीरे, 3 सेकंड में ऊपर",28),L2("Arm raise","हाथ ऊपर",32),L2("Hold 2 s up","ऊपर 2 सेकंड रुकें",36)],
   low:false,rest:40,act:120,ideal:150,endCue:"higher",
-  metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
+  metric:lm=>Math.min(...armAngles(lm)),
   live:()=>null},
- {id:"open",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Chest opener",hi:"सीना खोलना",
+ {id:"open",cat:"mobility",view:"front",need:UPPER,en:"Chest opener",hi:"सीना खोलना",
   tip:{en:"Bring hands together in front of your chest, then open both arms wide.",hi:"सीने के सामने दोनों हाथ मिलाएँ, फिर दोनों बाहें पूरी चौड़ी फैलाएँ।"},
   levels:[L2("Chest opener","सीना खोलना",16),L2("Chest opener","सीना खोलना",20),L2("Chest opener","सीना खोलना",24),L2("Hold 1 s wide","1 सेकंड फैलाकर रुकें",28),L2("Chest opener","सीना खोलना",32),L2("Chest opener","सीना खोलना",36)],
   low:false,rest:145,act:245,ideal:305,endCue:"open",
@@ -464,28 +519,28 @@ const EX=[
   low:true,rest:155,act:130,ideal:110,endCue:"low",
   metric:lm=>{const[h,k,a]=side(lm,[23,25,27]);return ang(h,k,a)},
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>65?"chest":null}},
- {id:"wallpush",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,13,15,23,27],en:"Wall push-up",hi:"दीवार पुश-अप",
-  tip:{en:"Stand an arm's length from a wall, hands at chest height. Bend elbows to bring chest near the wall, then push back.",hi:"दीवार से एक हाथ की दूरी पर खड़े हों, हाथ सीने की ऊँचाई पर। कोहनी मोड़कर सीना दीवार के पास लाएँ, फिर पीछे धकेलें।"},
-  levels:[L2("Close to wall","दीवार के पास",10),L2("Wall push-up","दीवार पुश-अप",14),L2("Wall push-up","दीवार पुश-अप",18),L2("Slow, 3 s in","धीरे, 3 सेकंड में अंदर",22),L2("Feet further back","पैर और पीछे",26),L2("Counter push-up","काउंटर पुश-अप",30)],
-  low:true,rest:152,act:132,ideal:112,endCue:"bend",
-  metric:lm=>{const[s,e,w]=side(lm,[11,13,15]);return ang(s,e,w)},
-  live:lm=>{const[s,h,a]=side(lm,[11,23,27]);return ang(s,h,a)<145?"straight":null}},
+ {id:"lateral",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Side arm raises",hi:"बाहें बगल में उठाना",
+  tip:{en:"Start with arms down. Raise both arms out to shoulder height, pause, then lower slowly.",hi:"दोनों हाथ नीचे रखें। बगल से कंधों तक उठाएँ, थोड़ा रुकें और धीरे नीचे लाएँ।"},
+  levels:targets("Side arm raises","बाहें बगल में उठाना",8,10,12,14,16,18),
+  low:false,rest:25,act:70,ideal:80,endCue:"shoulder",
+  metric:lm=>Math.min(...armAngles(lm)),
+  live:lm=>!straightArms(lm)?"longArms":Math.max(...armAngles(lm))>110?"shoulder":null},
  {id:"step",cat:"cardio",view:"front",need:BODY,en:"Side steps",hi:"साइड स्टेप",
   tip:{en:"Step one foot out to the side and back, then the other. Swing your arms.",hi:"एक पैर बगल में रखें और वापस लाएँ, फिर दूसरा। हाथ भी चलाएँ।"},
   levels:[L2("Side steps","साइड स्टेप",24),L2("Side steps","साइड स्टेप",30),L2("Side steps","साइड स्टेप",36),L2("Brisk side steps","तेज़ साइड स्टेप",44),L2("Brisk side steps","तेज़ साइड स्टेप",52),L2("Brisk side steps","तेज़ साइड स्टेप",60)],
   low:false,rest:175,act:220,ideal:260,endCue:"wide",
   metric:lm=>{const hw=Math.abs(lm[23].x-lm[24].x);return hw<.03?100:100*Math.abs(lm[27].x-lm[28].x)/hw},
   live:()=>null},
- {id:"uppercut",cat:"cardio",isNew:true,view:"front",alt:true,need:UPPER,en:"Uppercuts",hi:"अपरकट मुक्के",
-  tip:{en:"Knees soft, fists by your chin. Drive one fist upward in an arc toward eye height, then switch sides.",hi:"घुटने हल्के मुड़े, मुट्ठी ठोड़ी के पास। एक-एक हाथ से नीचे से ऊपर की ओर ज़ोरदार मुक्का मारें।"},
+ {id:"uppercut",cat:"cardio",view:"front",alt:true,need:[11,12,23,24],altNeed:[[13,15],[14,16]],en:"Uppercuts",hi:"अपरकट मुक्के",
+  tip:{en:"Start with fists at shoulder height. Punch up to eye level, then return to your shoulder and switch.",hi:"मुट्ठियाँ कंधों के पास रखें। एक मुट्ठी आँखों तक ऊपर उठाएँ। कंधे तक वापस लाएँ और हाथ बदलें।"},
   levels:[L2("Steady uppercuts","आराम से अपरकट",24),L2("Uppercuts","अपरकट मुक्के",32),L2("Uppercuts","अपरकट मुक्के",40),L2("Brisk uppercuts","तेज़ अपरकट",48),L2("Brisk uppercuts","तेज़ अपरकट",56),L2("Brisk uppercuts","तेज़ अपरकट",64)],
-  low:false,rest:-5,act:12,ideal:24,endCue:"uppercut",
+  low:false,rest:16,act:35,ideal:48,endCue:"uppercut",
   metric2:lm=>{
-    const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));
-    return [100*(lm[11].y-lm[15].y)/torso,100*(lm[12].y-lm[16].y)/torso];
+    const scale=100/torso(lm);
+    return [0,1].map(i=>Math.min(scale*(lm[11+i].y-lm[15+i].y),65+scale*(lm[11+i].y-lm[13+i].y)));
   },
   live:()=>null},
- {id:"sumo",cat:"strength",isNew:true,view:"front",need:FULL,en:"Wide squat",hi:"चौड़ा बैठना",
+ {id:"sumo",cat:"strength",view:"front",need:BOTH_LEGS,en:"Wide squat",hi:"चौड़ा बैठना",
   tip:{en:"Stand with feet wide apart, chest up. Bend both knees smoothly into a shallow squat and stand tall.",hi:"पैर चौड़े खोलकर खड़े हों, सीना ऊपर। दोनों घुटने आराम से मोड़कर नीचे जाएँ और सीधे खड़े हों।"},
   levels:[L2("Shallow squat","हल्का नीचे बैठें",12),L2("Wide squat","चौड़ा बैठना",16),L2("Wide squat","चौड़ा बैठना",20),L2("Wide squat","चौड़ा बैठना",24),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",28),L2("Wide squat","चौड़ा बैठना",32)],
   low:true,rest:154,act:132,ideal:114,endCue:"low",
@@ -500,8 +555,8 @@ const EX=[
  {id:"jacks",cat:"cardio",view:"front",need:FULL,en:"Step jacks",hi:"स्टेप जैक",
   tip:{en:"No jumping: step one foot out as both arms go up overhead, then back.",hi:"बिना कूदे: एक पैर बगल में, दोनों हाथ सिर के ऊपर, फिर वापस।"},
   levels:[L2("Step jacks","स्टेप जैक",20),L2("Step jacks","स्टेप जैक",26),L2("Step jacks","स्टेप जैक",32),L2("Brisk step jacks","तेज़ स्टेप जैक",38),L2("Brisk step jacks","तेज़ स्टेप जैक",44),L2("Brisk step jacks","तेज़ स्टेप जैक",50)],
-  low:false,rest:50,act:120,ideal:140,endCue:"higher",
-  metric:lm=>Math.min(ang(lm[23],lm[11],lm[15]),ang(lm[24],lm[12],lm[16])),
+  low:false,rest:50,act:120,ideal:140,endCue:"higher",atRest:lm=>stance(lm)<1.75,peak:lm=>stance(lm)>=1.8?"":"wide",
+  metric:lm=>Math.min(...armAngles(lm)),
   live:()=>null},
  {id:"bend",cat:"mobility",view:"front",need:BODY,en:"Side bend",hi:"बगल में झुकना",
   tip:{en:"Feet apart, hands up. Lean slowly to one side and stand tall, then the other side.",hi:"पैर खुले, हाथ ऊपर। धीरे एक तरफ़ झुकें और सीधे हों, फिर दूसरी ओर।"},
@@ -509,13 +564,13 @@ const EX=[
   low:false,rest:7,act:16,ideal:22,endCue:"side",
   metric:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24])),
   live:()=>null},
- {id:"lunge",cat:"strength",isNew:true,view:"side",sideOn:true,need:[11,23,25,27],en:"Step-back lunge",hi:"पीछे लंज",
+ {id:"lunge",cat:"strength",view:"side",sideOn:true,need:[11,23,25,27],en:"Step-back lunge",hi:"पीछे लंज",
   tip:{en:"Step one foot back and lower your back knee smoothly, chest tall, then push back up. Switch legs.",hi:"एक पैर पीछे रखें और पीछे वाला घुटना धीरे नीचे लाएँ, सीना सीधा, फिर ऊपर उठें। पैर बदलें।"},
   levels:[L2("Shallow lunge","हल्का लंज",10),L2("Step-back lunge","पीछे लंज",14),L2("Step-back lunge","पीछे लंज",18),L2("Slow, 3 s down","धीरे, 3 सेकंड में नीचे",22),L2("Step-back lunge","पीछे लंज",26),L2("Deep lunge","गहरा लंज",30)],
   low:true,rest:146,act:124,ideal:108,endCue:"lunge",
   metric:(lm,w)=>both(lm,w,23,25,27),
   live:lm=>{const[s,h]=side(lm,[11,23]);return lean(s,h)>30?"tall":null}},
- {id:"cross",cat:"cardio",isNew:true,view:"front",alt:true,need:FULL,en:"Knee to elbow",hi:"घुटना-कोहनी",
+ {id:"cross",cat:"cardio",view:"front",alt:true,need:[...UPPER,25,26],en:"Knee to elbow",hi:"घुटना-कोहनी",
   tip:{en:"Hands by your ears. Lift one knee high and twist the opposite elbow toward it. Alternate sides.",hi:"हाथ कानों के पास। एक घुटना ऊपर उठाएँ और दूसरी कोहनी उसके पास लाएँ। बारी-बारी करें।"},
   levels:[L2("Steady pace","आराम से करें",20),L2("Knee to elbow","घुटना-कोहनी",26),L2("Knee to elbow","घुटना-कोहनी",32),L2("Brisk pace","तेज़ गति",38),L2("Brisk pace","तेज़ गति",44),L2("Brisk pace","तेज़ गति",50)],
   low:true,rest:62,act:50,ideal:44,endCue:"cross",
@@ -524,7 +579,7 @@ const EX=[
     return [100*(lm[25].y-lm[23].y)/torso,100*(lm[26].y-lm[24].y)/torso];
   },
   live:lm=>{const sY=mid(lm[11],lm[12]).y,hY=mid(lm[23],lm[24]).y,torso=Math.max(.08,Math.abs(hY-sY));return Math.max(lm[15].y,lm[16].y)>=sY+torso*.45?"cross":null}},
- {id:"abduct",cat:"strength",isNew:true,view:"front",alt:true,need:BODY,en:"Side leg lift",hi:"बगल में पैर उठाना",
+ {id:"abduct",cat:"strength",view:"front",alt:true,need:BODY,en:"Side leg lift",hi:"बगल में पैर उठाना",
   tip:{en:"Stand tall (chair nearby for balance). Lift one straight leg out to the side without leaning, then switch.",hi:"सीधे खड़े रहें (संतुलन के लिए कुर्सी पास रखें)। बिना झुके एक सीधा पैर बगल में उठाएँ, फिर दूसरा।"},
   levels:[L2("Light lift","हल्का उठाएँ",16),L2("Side leg lift","बगल में पैर उठाना",22),L2("Side leg lift","बगल में पैर उठाना",28),L2("Side leg lift","बगल में पैर उठाना",34),L2("Pause 1 s out","1 सेकंड रोकें",40),L2("Side leg lift","बगल में पैर उठाना",46)],
   low:false,rest:12,act:22,ideal:30,endCue:"legout",
@@ -536,21 +591,63 @@ const EX=[
   low:true,rest:160,act:140,ideal:120,endCue:"hinge",
   metric:lm=>{const[s,h,k]=side(lm,[11,23,25]);return ang(s,h,k)},
   live:()=>null},
- {id:"balance",cat:"balance",isNew:true,hold:true,view:"front",need:BODY,en:"One-leg balance",hi:"एक पैर पर संतुलन",
+ {id:"press",cat:"strength",isNew:true,view:"front",need:UPPER,en:"Overhead reach",hi:"ऊपर की ओर खिंचाव",
+  tip:{en:"Bend both elbows like a goalpost. Reach up with empty hands, then return to the goalpost.",hi:"कोहनियाँ मोड़कर दोनों हाथ सिर के पास रखें। खाली हाथ सीधे ऊपर उठाएँ और फिर वापस लाएँ।"},
+  levels:targets("Overhead reach","ऊपर की ओर खिंचाव",8,10,12,14,16,18),
+  low:false,rest:115,act:143,ideal:155,endCue:"higher",
+  metric:lm=>Math.min(...pair(lm,null,11,13,15),...armAngles(lm)),
+  live:()=>null},
+ {id:"hamcurl",cat:"strength",isNew:true,view:"angle",alt:true,need:[11,12,23,24,27,28],altNeed:[[25],[26]],en:"Standing heel curls",hi:"एड़ी पीछे उठाना",
+  tip:{en:"Stand by a chair for support. Keep knees together. Bend one knee to lift the heel behind you, lower it and switch.",hi:"सहारे के लिए कुर्सी पास रखें। घुटने साथ रखें। एक एड़ी पीछे उठाएँ, नीचे रखें और पैर बदलें।"},
+  levels:targets("Standing heel curls","एड़ी पीछे उठाना",12,16,20,24,28,32),
+  low:true,rest:155,act:125,ideal:105,endCue:"heel",
+  metric2:(lm,w)=>pair(lm,w,23,25,27).map((a,i)=>{
+   // A bent knee alone also describes a squat. The curling heel has to rise.
+   const lift=(lm[28-i].y-lm[27+i].y)/torso(lm);
+   return Math.max(a,180-180*Math.max(0,lift));
+  }),
+  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"thold",cat:"strength",isNew:true,view:"front",need:UPPER,hold:true,en:"T hold",hi:"बाहें फैलाकर रुकना",
+  tip:{en:"Hold both arms out at shoulder height like a T. Keep your shoulders relaxed and breathe normally.",hi:"दोनों बाहें कंधों की ऊँचाई पर बगल में फैलाकर रोकें। कंधे ढीले रखें और साँस लेते रहें।"},
+  levels:targets("T hold","बाहें फैलाकर रुकना",10,15,20,25,30,35),
+  rest:65,act:72,ideal:80,endCue:"shoulder",
+  metric:lm=>straightArms(lm)?90-shoulders(lm):0,
+  live:()=>null},
+ {id:"balance",cat:"balance",switchSides:true,hold:true,view:"front",need:BODY,en:"One-leg balance",hi:"एक पैर पर संतुलन",
   tip:{en:"Keep a chair nearby. Lift one foot off the floor and hold steady. Switch legs halfway.",hi:"पास में कुर्सी रखें। एक पैर ज़मीन से थोड़ा उठाएँ और रुकें। आधे समय में पैर बदलें।"},
   levels:[L2("Hand on chair","कुर्सी पकड़कर",20),L2("Light touch","हल्का सहारा",30),L2("No hands","बिना सहारे",40),L2("No hands","बिना सहारे",50),L2("Arms out","बाहें फैलाकर",60),L2("Steady hold","पूरा संतुलन",75)],
   low:false,rest:10,act:16,ideal:22,endCue:"lift",
-  metric:(lm,w)=>{
-    const torso=Math.max(.08,Math.abs(mid(lm[11],lm[12]).y-mid(lm[23],lm[24]).y));
-    const lift=100*Math.abs(lm[27].y-lm[28].y)/torso;
-    const bend=Math.max(0,165-Math.min(both(lm,w,11,23,25),both(lm,w,23,25,27)));
-    return Math.max(lift,bend);
-  },
+  metric:lm=>100*Math.abs(lm[27].y-lm[28].y)/torso(lm),
   live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null}
 ];
-const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["situp","Sit-up","सिट-अप"],["press","Overhead press","ऊपर धकेलना"],["curl","Arm curls","बाहें मोड़ना"],["hamcurl","Standing leg curls","पीछे पैर मोड़ना"]];
+const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["situp","Sit-up","सिट-अप"],["curl","Arm curls","बाहें मोड़ना"],["wallpush","Wall push-up","दीवार पुश-अप"]];
 const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:!!h,old:1}]),...EX.map(e=>[e.id,e])]);
-const DEFAULT_ON=["march","raise","open","squat","wallpush","step","uppercut","sumo","punch","bend","cross","balance"];
+const routines=[
+ {id:"daily",en:"Daily Mix",hi:"रोज़ का मिश्रण",ids:["march","raise","open","squat","step","uppercut","sumo","punch","bend","cross","abduct","balance"]},
+ {id:"short",en:"Short break",hi:"छोटा ब्रेक",ids:["step","lateral","punch","open"]},
+ {id:"quick",en:"Quick 8",hi:"झटपट 8",ids:["march","open","squat","step","uppercut","jacks","cross","balance"]},
+ {id:"strong",en:"Strength & legs",hi:"ताक़त और पैर",ids:["squat","hamcurl","hinge","lunge","sumo","abduct","cross","balance"]},
+ {id:"arms",en:"Arms & shoulders",hi:"हाथ और कंधे",ids:["open","lateral","punch","press","uppercut","thold"]},
+ {id:"cardio",en:"Cardio mix",hi:"कार्डियो",ids:["march","step","punch","jacks","uppercut","cross"]},
+ {id:"steady",en:"Steady feet",hi:"कदम और संतुलन",ids:["step","hamcurl","abduct","balance"]},
+ {id:"mobility",en:"Stretch & move",hi:"हल्का व्यायाम",ids:["lateral","open","bend","raise","hinge"]},
+ {id:"front",en:"Face the phone",hi:"फ़ोन के सामने",ids:["step","open","sumo","punch","abduct","uppercut","jacks","bend","thold"]},
+ {id:"full",en:"Full circuit",hi:"सभी व्यायाम",ids:EX.map(e=>e.id)}
+];
+const DEFAULT_ON=routines[0].ids;
+function selectedMoves(ids){
+ const clean=[...new Set(Array.isArray(ids)?ids:[])].filter(id=>EX.some(e=>e.id===id));
+ // Upgrade exact legacy presets only. Keep custom selections and their order.
+ if(Array.isArray(ids)&&ids.includes("wallpush")){
+  const previous={daily:"abduct",quick:"step",strong:"hamcurl"};
+  for(const r of routines){
+   const legacy=r.id==="full"?r.ids.filter(id=>!["lateral","thold","press","hamcurl"].includes(id)):
+    previous[r.id]?r.ids.filter(id=>id!==previous[r.id]):null;
+   if(legacy&&legacy.length===clean.length&&legacy.every(id=>clean.includes(id)))return [...r.ids];
+  }
+ }
+ return clean.length?clean:[...DEFAULT_ON];
+}
 
 // ---------- storage ----------
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
@@ -560,11 +657,19 @@ if(!S){
   for(const[id,q]of Object.entries(o.data||{})){const p=S.data[id]??={level:0,log:[]};p.level=Math.max(p.level,q.level||0);p.log.push(...(q.log||[]))}}catch{}}
 }
 if(!S){try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}}
-if(!S||typeof S.data!="object"||!S.data||!T[S.lang])S={lang:S?.lang in T?S.lang:"en",data:{}};
-if((S.v??0)<7){S.on=[...DEFAULT_ON];S.rounds=1} // v7: 100% bodyweight lineup (wall push-up, uppercuts, step-back lunge)
-S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
-S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
-S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
+function normalize(o){
+ o.lang=o.lang==="hi"?"hi":"en";
+ o.on=selectedMoves(o.on);
+ o.rounds=[1,2,3].includes(o.rounds)?o.rounds:1;
+ o.sound=["all","chime","off"].includes(o.sound)?o.sound:"all";
+ for(const e of EX){
+  const p=o.data[e.id];
+  if(p)p.level=Number.isInteger(p.level)?Math.max(0,Math.min(e.levels.length-1,p.level)):0;
+ }
+ return o;
+}
+if(!S||!S.data||typeof S.data!=="object"||Array.isArray(S.data))S={lang:S?.lang,data:{}};
+normalize(S);
 S.sessions??=[];
 if((S.v??0)<3){
  const logs=Object.entries(S.data).flatMap(([id,p])=>p.log.map(l=>({...l,id}))),row=l=>(l.used=1,{id:l.id,reps:l.reps,good:l.good,target:l.target});
@@ -572,7 +677,7 @@ if((S.v??0)<3){
  const byDay={};for(const l of logs)if(!l.used)(byDay[l.d]??=[]).push(l);
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
 }
-S.v=7;
+S.v=8;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 navigator.storage?.persist?.().catch(()=>{});
 save();
@@ -596,7 +701,12 @@ const prog=id=>S.data[id]??={level:0,log:[]};
 const lvl=e=>{const p=prog(e.id),x=e.levels[Math.min(p.level,e.levels.length-1)];return{name:S.lang=="hi"?x[1]:x[0],reps:x[2],n:p.level+1,max:e.levels.length}};
 const unit=(e,n)=>e.hold?L().secs:n==1&&S.lang=="en"?"rep":L().reps;
 const stars=(g,r,t=0)=>!r?0:(g/=Math.max(r,t))>=.8?3:g>=.5?2:1;
-const plan=()=>[...Array(S.rounds)].flatMap(()=>EX.filter(e=>S.on.includes(e.id)).map(e=>e.id));
+const plan=()=>Array.from({length:S.rounds},()=>S.on).flat();
+function minutes(ids,rounds=1){
+ const pace={march:1.1,step:1.5,uppercut:1.2,punch:1.2,cross:1.8,jacks:2,hamcurl:1.8,abduct:2};
+ const active=ids.reduce((sum,id)=>sum+lvl(EXM[id]).reps*(EXM[id].hold?1:pace[id]??3),0);
+ return Math.max(1,Math.round((active*rounds+ids.length*(14+9*(rounds-1))+3)/60));
+}
 
 // ---------- voice + Web Audio chimes ----------
 let hv=null;const loadVoices=()=>{try{hv=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith("hi"))||null}catch{}};
@@ -635,12 +745,12 @@ function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").classN
 const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null,CO=window.Capacitor?.Plugins?.Coach;
 const SLOTS=[9,11,13,15,17,19,21];
 const NAG=[
- ["gentle",1,"Good morning!","Today's workout is only about 15 minutes. Shall we start?","सुप्रभात!","आज का व्यायाम बस 15 मिनट का है। चलिए शुरू करें?"],
- ["gentle",1,"The coach is waiting","No workout yet today. Find 15 minutes.","कोच इंतज़ार कर रहा है","आज अभी तक व्यायाम नहीं हुआ। 15 मिनट निकालिए।"],
+ ["gentle",1,"Good morning!","Your routine is ready. Shall we start?","सुप्रभात!","आज का रूटीन तैयार है। चलिए शुरू करें?"],
+ ["gentle",1,"The coach is waiting","Try the Short break routine today.","कोच इंतज़ार कर रहा है","आज छोटा ब्रेक रूटीन आज़माएँ।"],
  ["firm",2,"Hmm… workout?","It's afternoon. Before lunch or after, but today.","हम्म… व्यायाम?","दोपहर हो गई। खाने से पहले या बाद में, पर आज ज़रूर।"],
  ["firm",2,"Still nothing?","I'm counting. Workouts today: 0. Not good.","अभी भी नहीं?","मैं गिन रहा हूँ। आज 0 व्यायाम। ये ठीक नहीं है।"],
  ["angry",3,"That's enough","Pick up the phone and start the workout. Now.","बस, बहुत हो गया","फ़ोन उठाइए, व्यायाम शुरू कीजिए। अभी।"],
- ["angry",4,"The coach is angry","The whole day is gone. No excuses, just 15 minutes.","कोच नाराज़ है","पूरा दिन निकल गया। बहाने नहीं, सिर्फ़ 15 मिनट।"],
+ ["angry",4,"The coach is angry","The whole day is gone. Make time for a few moves.","कोच नाराज़ है","पूरा दिन निकल गया। थोड़ा समय व्यायाम के लिए निकालें।"],
  ["angry",4,"Last chance","The day is almost over. Work out now, or I'll be back tomorrow.","आख़िरी मौका","आज का दिन ख़त्म होने वाला है। अभी व्यायाम कीजिए, वरना कल फिर याद दिलाऊँगा।"]
 ];
 const BROKE=["sad",5,"Your streak broke",n=>`No workout yesterday, and your ${n}-day streak is gone. That's OK, let's start again today.`,"लड़ी टूट गई",n=>`कल व्यायाम नहीं हुआ और ${n} दिन की लड़ी टूट गई। कोई बात नहीं, आज से फिर शुरू करते हैं।`];
@@ -711,19 +821,46 @@ function show(id){
 function setTab(tab){
  activeTab=tab;
  for(const k of["today","ex","hist"])$("tab-"+k).hidden=k!=tab;
- $("bnav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab==tab));
+ $("bnav").querySelectorAll("button").forEach(b=>{
+  b.classList.toggle("on",b.dataset.tab==tab);
+  b.setAttribute("aria-current",b.dataset.tab==tab?"page":"false");
+ });
  scrollTo(0,0);
 }
 $("bnav").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)setTab(b.dataset.tab)};
 
 function renderTodayCard(){
- const t=L(),p=plan(),n=S.sessions.filter(s=>s.d==today()&&counted(s)).length;
+ const t=L(),n=S.sessions.filter(s=>s.d==today()&&counted(s)).length;
  const h=new Date().getHours(),mood=n?1:h<13?1:h<17?2:h<19?3:4;
- const estMin=Math.max(1,Math.round(p.length*80/60));
- const uniq=[...new Set(p)],shown=uniq.length>8?uniq.slice(0,7):uniq,extra=uniq.length-shown.length;
- $("today").innerHTML=`<div class="today-top"><div><div class="status">${n>=GOAL?"✓ "+t.doneToday:t.today}</div><div class="what">${t.min(estMin,S.on.length,S.rounds)}</div></div><img class="coach" src="mascot/${mood}.png" alt="" width="80" height="80"></div><div class="figs">${shown.map(fig).join("")}${extra>0?`<span class="more">+${extra}</span>`:""}</div><div class="goal">${[...Array(Math.max(GOAL,n))].map((_,i)=>`<i class="${i<n?"on":""}">${i<n?"✓":""}</i>`).join("")}<span>${t.todayN(n)}</span></div><button class="cta" id="go">${n?t.again:t.start}</button>`;
+ const practice=S.on.length===1&&S.rounds===1;
+ const name=practice?t.practice:routines.find(samePreset)?.[S.lang]??t.custom;
+ const description=t.duration(minutes(S.on,S.rounds),S.on.length)+(S.rounds>1?" · ×"+S.rounds:"");
+ const shown=S.on.slice(0,3),extra=S.on.length-shown.length;
+ $("today").innerHTML=`<div class="today-top"><div><div class="status">${n>=GOAL?"✓ "+t.doneToday:t.today}</div><div class="what">${name}<span class="sub">${description}</span></div></div><img class="coach" src="mascot/${mood}.png" alt="" width="80" height="80"></div>
+ <button class="figs" id="view-plan">${shown.map(fig).join("")}${extra?`<span class="more">+${extra}</span>`:""}<strong>${t.preview}</strong></button>
+ <button class="cta" id="go">${practice?t.practice:n?t.again:t.start}</button>`;
+ $("view-plan").onclick=previewPlan;
+ $("plan-info").innerHTML=`${name}<span>${description}</span>`;
+ $("start-plan").textContent=practice?t.practice:t.startPlan;
  $("go").onclick=()=>{unlockAudio();place(plan())};
 }
+
+function previewPlan(){
+ const t=L();
+ $("plan-title").textContent=(routines.find(samePreset)?.[S.lang]??t.custom)+(S.rounds>1?" ×"+S.rounds:"");
+ $("close-plan").textContent=t.close;
+ $("edit-plan").textContent=t.edit;
+ $("sequence").innerHTML=S.on.map(id=>{
+  const e=EXM[id],n=lvl(e).reps;
+  return `<button class="move" data-h="${id}">${fig(id)}<span>${e[S.lang]}<small>${t.view[e.view]}</small></span><b>${n} ${unit(e,n)}</b></button>`;
+ }).join("");
+ $("preview").showModal();$("preview").scrollTop=0;
+}
+$("plan-info").onclick=previewPlan;
+$("close-plan").onclick=()=>$("preview").close();
+$("edit-plan").onclick=()=>{$("preview").close();setTab("ex")};
+$("sequence").onclick=e=>{const b=e.target.closest("[data-h]");if(b)howTo(b.dataset.h)};
+$("start-plan").onclick=()=>{unlockAudio();place(plan())};
 
 function renderProgress(){
  const t=L(),loc=S.lang=="hi"?"hi-IN":"en-IN";
@@ -732,7 +869,7 @@ function renderProgress(){
   const b=byDay[s.d]??={w:0,reps:0,secs:0};
   if(counted(s))b.w++;
   b.secs+=s.secs||0;
-  for(const r of s.ex||[])b.reps+=r.reps||0;
+  for(const r of s.ex||[])if(!EXM[r.id]?.hold)b.reps+=r.reps||0;
  }
  const nOn=d=>byDay[d]?.w||0;
  $("h-prog").textContent=t.prog;
@@ -740,7 +877,7 @@ function renderProgress(){
  const wk=[...Array(7)].map((_,i)=>{const ms=Date.now()-(6-i)*DAY,d=ymd(ms);return{d,dn:new Date(ms).getDay(),done:nOn(d)>=GOAL,now:i==6}});
  $("week").innerHTML=wk.map(x=>`<div class="wday ${x.now?"now":""}"><span>${DAYS[S.lang][x.dn]}</span><div class="wdot ${x.done?"done":""}">${x.done?"✓":""}</div></div>`).join("");
  // 4 stats
- const totReps=S.sessions.reduce((a,s)=>a+(s.ex||[]).reduce((b,r)=>b+(r.reps||0),0),0);
+ const totReps=Object.values(byDay).reduce((a,b)=>a+b.reps,0);
  const wkCount=wk.reduce((a,x)=>a+nOn(x.d),0);
  $("stats").innerHTML=[
   [`${streakNow()} 🔥`,t.streak],
@@ -759,27 +896,31 @@ function renderProgress(){
    const pick=last14.find(x=>x.d==selDay)||last14[13];
    const label=new Date(pick.ms).toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"});
    const inf=pick.info;
-   $("chartinfo").innerHTML=`<span>${t.dayStat(label,inf?.w||0,inf?.reps||0,Math.round((inf?.secs||0)/60))}</span><span class="soft">${t.chart}</span>`;
+   $("chartinfo").innerHTML=`<span>${inf&&!inf.w?`<b>${label}</b> · ${t.practice}`:t.dayStat(label,inf?.w||0,inf?.reps||0,Math.round((inf?.secs||0)/60))}</span><span class="soft">${t.chart}</span>`;
   };
   drawChart();
   $("chart").onclick=e=>{const b=e.target.closest("[data-d]");if(b){selDay=b.dataset.d;drawChart()}};
  }
 }
 
-function samePreset(pr){return S.rounds==pr.rounds&&S.on.length==pr.ids.length&&pr.ids.every(id=>S.on.includes(id))}
+function samePreset(pr){return S.on.length===pr.ids.length&&pr.ids.every((id,i)=>S.on[i]===id)}
+function renderPresets(){
+ const t=L();
+ $("presets").innerHTML=routines.map(pr=>`<button class="preset ${samePreset(pr)?"on":""}" aria-pressed="${samePreset(pr)}" data-pr="${pr.id}"><b>${pr[S.lang]}</b><span>${t.duration(minutes(pr.ids,S.rounds),pr.ids.length)}</span></button>`).join("");
+}
 function renderExercises(){
  const t=L();
  $("h-presets").textContent=t.presets;
- $("presets").innerHTML=t.preset.map(pr=>`<button class="preset ${samePreset(pr)?"on":""}" data-pr="${pr.id}"><b>${esc(pr.name)}</b><span>${esc(pr.sub)}</span></button>`).join("");
+ renderPresets();
  $("h-all").textContent=`${t.all} (${EX.length})`;
  $("allcap").textContent=t.allcap;
  const cats=["all","cardio","strength","mobility","balance"];
- $("cats").innerHTML=cats.map(c=>{const cnt=c=="all"?EX.length:EX.filter(e=>e.cat==c).length;return`<button class="chip ${activeCat==c?"on":""}" data-cat="${c}">${esc(t.cat[c])} · ${cnt}</button>`}).join("");
+ $("cats").innerHTML=cats.map(c=>{const cnt=c=="all"?EX.length:EX.filter(e=>e.cat==c).length;return`<button class="chip ${activeCat==c?"on":""}" aria-pressed="${activeCat===c}" data-cat="${c}">${esc(t.cat[c])} · ${cnt}</button>`}).join("");
  const shown=activeCat=="all"?EX:EX.filter(e=>e.cat==activeCat);
  $("list").innerHTML=shown.map(e=>{
   const l=lvl(e),on=S.on.includes(e.id),best=Math.max(0,...prog(e.id).log.map(x=>x.reps));
   const bars=[...Array(l.max)].map((_,i)=>`<i class="${i<l.n?"on":""}"></i>`).join("");
-  return `<div class="ex ${on?"":"off"}" data-card="${e.id}"><button class="how" data-h="${e.id}" aria-label="${esc(e[S.lang])}">${fig(e.id)}</button><div><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e,l.reps)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><div class="meta"><span class="pill">${t.level} ${l.n}</span><span class="lvbar" aria-hidden="true">${bars}</span><span class="pill cat">${esc(t.cat[e.cat])}</span>${e.isNew&&!best?`<span class="pill new">${t.newTag}</span>`:""}${best?`<span class="soft" style="margin:0">${t.best} ${best}</span>`:""}</div></div><button class="tog ${on?"on":""}" data-t="${e.id}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${esc(e[S.lang])}">▶</button></div>`;
+  return `<div class="ex ${on?"":"off"}" data-card="${e.id}"><button class="how" data-h="${e.id}" aria-label="${t.demo} · ${esc(e[S.lang])}">${fig(e.id)}</button><div><b>${esc(e[S.lang])}</b><span class="soft">${l.reps} ${unit(e,l.reps)}${l.name==e[S.lang]?"":" · "+esc(l.name)}</span><div class="meta"><span class="pill">${t.level} ${l.n}</span><span class="lvbar" aria-hidden="true">${bars}</span><span class="pill cat">${esc(t.cat[e.cat])}</span>${e.isNew&&!best?`<span class="pill new">${t.newTag}</span>`:""}${best?`<span class="soft" style="margin:0">${t.best} ${best}</span>`:""}</div></div><button class="tog ${on?"on":""}" data-t="${e.id}" aria-pressed="${on}" aria-label="${t.selected} · ${esc(e[S.lang])}">${on?"✓ "+t.inW:t.outW}</button><button class="play" data-e="${e.id}" aria-label="${t.practice} · ${esc(e[S.lang])}">▶</button></div>`;
  }).join("");
 }
 
@@ -812,12 +953,13 @@ function renderSettings(){
  $("safety").textContent=t.safety;
 }
 
+const dateLabel=()=>new Date().toLocaleDateString(S.lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long"});
 function home(){
  show("home");
- const t=L(),loc=S.lang=="hi"?"hi-IN":"en-IN";
+ const t=L();
  document.documentElement.lang=S.lang;
  $("hello").textContent=t.hello;
- $("todaydate").textContent=new Date().toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long"});
+ $("todaydate").textContent=dateLabel();
  $("nav-today").textContent=t.nav.today;$("nav-ex").textContent=t.nav.ex;$("nav-hist").textContent=t.nav.hist;
  renderTodayCard();setup();renderProgress();renderExercises();renderHistory();renderSettings();
  setTab(activeTab);
@@ -831,8 +973,8 @@ $("sound").onclick=e=>{const b=e.target.closest("[data-snd]");if(b){S.sound=b.da
 $("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){activeCat=b.dataset.cat;renderExercises()}};
 $("presets").onclick=e=>{
  const b=e.target.closest("[data-pr]");if(!b)return;
- const pr=L().preset.find(x=>x.id==b.dataset.pr);if(!pr)return;
- S.on=[...pr.ids];S.rounds=pr.rounds;save();tone("rep");
+ const pr=routines.find(x=>x.id==b.dataset.pr);if(!pr)return;
+ S.on=[...pr.ids];activeCat="all";save();tone("rep");
  renderTodayCard();renderExercises();renderSettings();
 };
 // Surgical In/Out toggle: no full list rebuild or scroll flicker!
@@ -841,12 +983,12 @@ $("list").onclick=e=>{
  const p=e.target.closest("[data-e]");if(p){unlockAudio();return place([p.dataset.e])}
  const b=e.target.closest("[data-t]");if(!b)return;
  const id=b.dataset.t,t=L();
- if(S.on.includes(id)){if(S.on.length<=1)return;S.on=S.on.filter(x=>x!=id)}else S.on.push(id);
+ if(S.on.includes(id)){if(S.on.length<=1){$("plan-info").querySelector("span").textContent=t.lastMove;return}S.on=S.on.filter(x=>x!=id)}else S.on.push(id);
  save();
  const on=S.on.includes(id);
  b.classList.toggle("on",on);b.textContent=on?"✓ "+t.inW:t.outW;
  b.closest(".ex")?.classList.toggle("off",!on);
- $("presets").querySelectorAll("[data-pr]").forEach(el=>{const pr=t.preset.find(x=>x.id==el.dataset.pr);if(pr)el.classList.toggle("on",samePreset(pr))});
+ b.setAttribute("aria-pressed",on);renderPresets();
  renderTodayCard();
 };
 
@@ -862,12 +1004,18 @@ $("f-import").onchange=async e=>{
  const f=e.target.files?.[0];e.target.value="";if(!f)return;
  try{
   const o=JSON.parse(await f.text());
-  if(!o||typeof o.data!="object"||!Array.isArray(o.sessions))throw 0;
-  S={...S,...o,v:7};
-  S.on=(S.on||DEFAULT_ON).filter(id=>EXM[id]&&!EXM[id].old);if(!S.on.length)S.on=[...DEFAULT_ON];
-  S.rounds=[1,2,3].includes(S.rounds)?S.rounds:1;
-  S.sound=["all","chime","off"].includes(S.sound)?S.sound:"all";
-  save();home();reschedule();$("backup-msg").textContent=L().impOk;
+  const validRow=r=>r&&Number.isSafeInteger(r.reps)&&r.reps>=0&&
+   [r.target,r.good].every(n=>n==null||Number.isSafeInteger(n)&&n>=0);
+  if(!o?.data||typeof o.data!=="object"||Array.isArray(o.data)||!Array.isArray(o.sessions)||
+   !Object.hasOwn(T,o.lang)||!Array.isArray(o.on)||
+   !Object.values(o.data).every(p=>Array.isArray(p?.log)&&p.log.every(validRow))||
+   !o.sessions.every(x=>x&&typeof x.d==="string"&&Number.isFinite(Date.parse(x.d))&&
+    Number.isFinite(x.t)&&Array.isArray(x.ex)&&x.ex.every(r=>validRow(r)&&typeof r.id==="string")))throw 0;
+  const restored=normalize({...o,remind:S.remind,v:8});
+  if(!confirm(L().replace))return;
+  localStorage.setItem(KEY,JSON.stringify(restored));
+  S=restored;home();reschedule();$("backup-msg").textContent=L().impOk;
+  $("backup-msg").scrollIntoView({block:"center"});
  }catch{$("backup-msg").textContent=L().impBad}
 };
 
@@ -883,7 +1031,7 @@ $("howd").onclose=()=>{stop($("howv"));try{speechSynthesis.cancel()}catch{}};
 // ---------- placement guide ----------
 function place(ids){
  const t=L(),ex=EXM[ids[0]];show("place");
- $("place").innerHTML=`<h1 style="margin:6px 0 10px">${ids.length>1?t.today:esc(ex[S.lang])}</h1>
+ $("place").innerHTML=`<h1 style="margin:6px 0 10px">${ids.length>1?(routines.find(samePreset)?.[S.lang]??t.custom):esc(ex[S.lang])}</h1>
  <svg viewBox="0 0 320 170" class="fig" aria-hidden="true"><path class="prop" d="M14 8V156H312"/><rect x="18" y="118" width="16" height="34" rx="3" transform="rotate(-14 26 152)" style="stroke:var(--ink);stroke-width:3"/><path d="M50 146H196" style="stroke:var(--soft);stroke-dasharray:3 12;stroke-width:4"/><text x="123" y="134" text-anchor="middle" style="fill:var(--soft);stroke:none;font:600 17px Mukta,sans-serif">${t.steps}</text><image href="demo/stand.jpg" x="184" y="22" width="132" height="132" style="clip-path:inset(0 round 16px)"/></svg>
  <p>${t.place}</p><button class="big" id="ready">${t.ready}</button><p style="margin-top:12px"><button class="btn" id="pback" style="width:100%">${t.back}</button></p>`;
  $("ready").onclick=e=>{e.target.disabled=true;unlockAudio();start(ids)};$("pback").onclick=home;
@@ -906,20 +1054,33 @@ const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;
 // Cap live detection at ~20 fps (48 ms) to cut mobile GPU heat & battery drain without losing rep fidelity.
 const MIN_DET_MS=TESTFPS?1000/TESTFPS:48;
 let lastDet=0,lastTs=0,detErr=0;
-async function openCam(){
+async function openCam(owner){
  if(TESTVID){const v=$("vid");v.src=TESTVID;v.muted=true;v.classList.remove("mirror");$("cv").classList.remove("mirror");await v.play();return}
  stream?.getTracks().forEach(t=>t.stop());
- stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}},audio:false});
+ const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}},audio:false});
+ if(W!==owner||owner.failed){next.getTracks().forEach(track=>track.stop());return}
+ stream=next;
  const v=$("vid");v.srcObject=stream;await v.play();
  v.classList.toggle("mirror",facing=="user");$("cv").classList.toggle("mirror",facing=="user");
 }
-async function wake(){try{wl=await navigator.wakeLock?.request("screen")}catch{wl=null}}
+async function wake(){
+ const owner=W;
+ try{
+  const lock=await navigator.wakeLock?.request("screen");
+  if(owner===W)wl=lock;else lock?.release();
+ }catch{}
+}
 document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState=="visible"&&!W)syncReminders();
- if(W&&document.visibilityState=="visible"){wake();$("vid").play().catch(()=>{})}
+ if(document.hidden){
+  if(W?.t0&&!W.paused&&!W.failed)$("pause").click();
+ }else if(!W){
+  syncReminders();
+  if(!$("home").hidden){renderTodayCard();renderProgress();$("todaydate").textContent=dateLabel()}
+ }else if(W.t0){wake();$("vid").play().catch(()=>{})}
 });
 window.onBack=()=>{
  if($("howd").open){$("howd").close();return true}
+ if($("preview").open){$("preview").close();return true}
  if(W){$("quit").click();return true}
  if($("home").hidden){home();return true}
  if(activeTab!="today"){setTab("today");return true}
@@ -935,12 +1096,35 @@ function showCount(R,pulse=false){
  el.innerHTML=`${R.reps}<small>/${R.target}${R.ex.hold?" "+L().secs:""}</small>`;
  if(pulse){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")}
  const pct=Math.min(100,Math.round(R.reps/Math.max(1,R.target)*100));
- $("progfill").style.width=pct+"%";
+ $("progfill").style.transform=`scaleX(${pct/100})`;
  $("progfill").classList.toggle("done",R.reps>=R.target);
  $("next").classList.toggle("ready",!W?.cd&&R.reps>=R.target);
 }
 function elapsedSecs(w){return w.t0?Math.max(0,Math.floor(((w.pausedAt||Date.now())-w.t0-w.pauseMs)/1000)):0}
 
+function releaseCamera(){
+ stream?.getTracks().forEach(track=>track.stop());stream=null;
+ const v=$("vid");v.pause();v.srcObject=null;v.removeAttribute("src");v.load();
+}
+function cameraError(w,err){
+ if(W!==w)return;
+ w.failed=true;releaseCamera();
+ $("cue").hidden=false;
+ cue(err.name==="NotAllowedError"?L().denied:L().fail+err.message,"bad");
+ $("flip").disabled=$("pause").disabled=true;
+ $("next").textContent=L().retry;$("next").disabled=false;
+}
+async function retryCamera(w){
+ w.failed=false;$("next").disabled=true;cue(L().loading);
+ try{await openCam(w)}catch(err){return cameraError(w,err)}
+ if(W!==w)return;
+ w.flipping=false;
+ w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;
+ setPauseIcon(false);
+ w.iv=setInterval(second,1000);
+ if(run.done)return advanceRun();
+ intro(false);
+}
 async function start(ids){
  try{if(S.sound=="all")speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
  const t=L();show("cam");
@@ -948,15 +1132,17 @@ async function start(ids){
  run=mkRun(ids[0]);
  $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
  $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";
- $("progfill").style.width="0%";$("progfill").classList.remove("done");$("next").classList.remove("ready");
+ $("progfill").style.transform="scaleX(0)";$("progfill").classList.remove("done");$("next").classList.remove("ready");
  $("stage").classList.remove("lost");$("pauseov").hidden=true;$("cd").hidden=true;$("cue").hidden=false;
  setPauseIcon(false);cue(t.loading);
- $("next").disabled=true;const t0=performance.now();
- try{await Promise.all([getModel(),openCam()])}catch(err){if(W===w)cue(t.fail+err.message,"bad");return}
- console.info("ready-ms",Math.round(performance.now()-t0));$("next").disabled=false;
- if(W!==w){stream?.getTracks().forEach(x=>x.stop());stream=null;return}
+ $("flip").setAttribute("aria-label",t.flip);
+ $("flip").disabled=$("pause").disabled=$("next").disabled=true;
+ try{await Promise.all([getModel(),openCam(w)])}catch(err){return cameraError(w,err)}
+ if(W!==w)return;
+ $("flip").disabled=$("pause").disabled=$("next").disabled=false;
  w.t0=Date.now();wake();tick(++loop);intro(true);
  w.iv=setInterval(second,1000);
+ if(document.hidden)$("pause").click();
 }
 function intro(first){
  const t=L(),w=W,ex=run.ex,l=lvl(ex);
@@ -974,11 +1160,11 @@ function intro(first){
 function go(){
  const w=W,t=L();w.cd=0;$("cd").hidden=true;stop($("cdv"));$("cd").innerHTML="";
  $("cue").hidden=false;run.live=true;run.lt=0;
- $("next").textContent=w.i==w.ids.length-1?t.last:t.next;
+ $("next").textContent=t.skip;
  tone("rep");say(cue("go"),true);
 }
 function second(){
- const w=W;if(!w||w.paused)return;
+ const w=W;if(!w||w.paused||w.flipping||w.failed)return;
  $("time").textContent=clock(elapsedSecs(w));
  if(!w.cd)return;
  w.cd--;if($("cdn"))$("cdn").textContent=w.cd;
@@ -986,6 +1172,9 @@ function second(){
  if(!w.cd)go();
 }
 function setPauseIcon(paused){
+ $("pause").setAttribute("aria-label",paused?L().resume:L().pause);
+ $("next").disabled=paused;
+ $("flip").disabled=paused||!!W?.flipping;
  $("pauseico").innerHTML=paused?'<polygon points="7,5 19,12 7,19"/>':'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
 }
 function advanceRun(){
@@ -999,6 +1188,7 @@ function advanceRun(){
 function completeRun(){
  const w=W,R=run;if(!w||!R||!R.live||R.done)return;
  R.live=false;R.done=true;
+ $("next").textContent=w.i===w.ids.length-1?L().last:L().next;
  R.reps=Math.min(R.reps,R.target);R.good=Math.min(R.good,R.reps);
  showCount(R,true);
  cue("fin","good");
@@ -1007,15 +1197,20 @@ function completeRun(){
  w.autoT=setTimeout(()=>{if(W===w&&run===R&&!w.paused)advanceRun()},1500);
 }
 $("pause").onclick=()=>{
- const w=W;if(!w||!w.t0)return;
+ const w=W;if(!w||!w.t0||w.failed)return;
  w.paused=!w.paused;
  if(w.paused){clearTimeout(w.autoT);w.autoT=0;w.pausedAt=Date.now();$("pauset").textContent=L().paused;$("pausep").textContent=L().pauseHint;$("pauseov").hidden=false;try{speechSynthesis.cancel()}catch{}}
- else{w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;run.lt=0;resetSubs(run);$("pauseov").hidden=true;if(run.done)return advanceRun()}
+ else{w.pauseMs+=Date.now()-w.pausedAt;w.pausedAt=0;run.lt=0;resetSubs(run);$("pauseov").hidden=true;}
  setPauseIcon(w.paused);
+ if(run.done&&!w.paused)return advanceRun();
 };
 $("next").onclick=()=>{
- const w=W;if(!w||!w.t0)return;
- if(w.paused)$("pause").click();
+ const w=W;if(!w||w.paused||(w.flipping&&!w.failed))return;
+ if(w.failed){
+  if(!w.t0){stopCam();return start(w.ids)}
+  return retryCamera(w);
+ }
+ if(!w.t0)return;
  if(w.cd)return go();
  advanceRun();
 };
@@ -1034,7 +1229,7 @@ function tick(g){
  if(!W||g!=loop)return;
  const v=$("vid"),now=performance.now();
  // Efficiency: skip MediaPipe inference when hidden, paused, or during countdown overlay.
- const shouldDetect=!document.hidden&&!W.paused&&!W.cd&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0&&landmarker&&(now-lastDet>=MIN_DET_MS);
+ const shouldDetect=!document.hidden&&!W.paused&&!W.flipping&&!W.cd&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0&&landmarker&&(now-lastDet>=MIN_DET_MS);
  if(shouldDetect){
   lastDet=now;AR=v.videoWidth/v.videoHeight;
   const ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
@@ -1065,7 +1260,7 @@ function updateSub(R,sub,raw,gap,now,lm){
  const nearAct=ex.low?ex.rest-span*.65:ex.rest+span*.65;
  const minMs=ex.minMs??(ex.alt?260:400),coolMs=ex.coolMs??(ex.alt?220:350);
  if(!sub.armed){
-  if(!past(m,enter)){sub.restMs+=dtMs||50;if(sub.restMs>=80)sub.armed=true}else sub.restMs=0;
+  if(!past(m,enter)&&(!ex.atRest||ex.atRest(lm))){sub.restMs+=dtMs||50;if(sub.restMs>=80)sub.armed=true}else sub.restMs=0;
   return m;
  }
  if(sub.state=="rest"){
@@ -1073,13 +1268,20 @@ function updateSub(R,sub,raw,gap,now,lm){
   return m;
  }
  sub.ext=ex.low?Math.min(sub.ext,m):Math.max(sub.ext,m);
- if(past(m,ex.act))sub.peakMs+=dtMs||50;
+ if(past(m,ex.act)){
+  const miss=ex.peak?.(lm);
+  if(miss){if(!sub.peakMs)cue(miss,"bad")}
+  else sub.peakMs+=dtMs||50;
+ }
  const f=ex.live(lm);sub.liveN=f?sub.liveN+1:0;
  if(sub.liveN>=5&&!sub.bad){sub.bad=true;sub.why=f;say(cue(f,"bad"))}
- if(past(ex.rest,m)){sub.endMs+=dtMs||50;if(sub.endMs<60)return m}else{sub.endMs=0;return m}
+ if(past(ex.rest,m)&&(!ex.atRest||ex.atRest(lm))){sub.endMs+=dtMs||50;if(sub.endMs<60)return m}else{sub.endMs=0;return m}
  sub.state="rest";sub.endMs=0;
  if(now-sub.ms<minMs)return m;
- if(sub.peakMs<60||!past(sub.ext,ex.act)){if(past(sub.ext,nearAct)){tone("warn");say(cue(ex.endCue,"bad"))}return m}
+ if(sub.peakMs<60||!past(sub.ext,ex.act)){
+  if(past(sub.ext,nearAct)){tone("warn");say(cue(past(sub.ext,ex.act)&&ex.peak?"wide":ex.endCue,"bad"))}
+  return m;
+ }
  if(!past(sub.ext,ex.ideal)){sub.bad=true;sub.why??=ex.endCue}
  sub.lastRep=now;
  scoreRep(R,sub.bad,sub.why);
@@ -1088,12 +1290,13 @@ function updateSub(R,sub,raw,gap,now,lm){
 
 function step(lm,w){
  const R=run,ex=R.ex,now=performance.now(),gap=R.lt?(now-R.lt)/1000:0,dt=Math.min(gap,.25);R.lt=now;
+ if(gap>.6)resetSubs(R);
  if(!lm||!vis(lm,ex)){
   draw(lm,"#888");
   R.lost++;
   $("stage").classList.toggle("lost",R.lost>=10);
+  if(R.lost===3)resetSubs(R);
   if(R.lost>=20){
-   resetSubs(R);
    if(R.live)say(cue("body"));
   }
   return;
@@ -1107,23 +1310,28 @@ function step(lm,w){
  if(ex.hold){
   const sub=R.sub[0],raw=ex.metric(lm,w),k=1-Math.exp(-dt/.1);
   sub.smooth=sub.smooth==null||!gap?raw:sub.smooth+(raw-sub.smooth)*k;
-  const m=sub.smooth,inHold=m>=ex.act,f=ex.live(lm);
+  const m=sub.smooth,f=ex.live(lm),half=Math.floor(R.target/2);
+  const foot=ex.switchSides&&lm[27].y<lm[28].y?0:1;
+  const switchNow=ex.switchSides&&R.firstFoot!=null&&
+   (R.halfDone?foot===R.firstFoot:foot!==R.firstFoot);
+  const inHold=m>=ex.act&&raw>=ex.act&&!switchNow;
   if(TESTVID)(window.__trace??=[]).push([+$("vid").currentTime.toFixed(2),Math.round(m),inHold?"h":"r"]);
   draw(lm,inHold?(f?"#d9480f":"#0a8f5a"):"#f4b400");
   if(inHold){
-   R.holdSec+=dt;if(m>=ex.ideal&&!f)R.goodSec+=dt;
+   if(ex.switchSides)R.firstFoot??=foot;
+   const credit=gap>.6?0:dt;
+   R.holdSec+=credit;if(m>=ex.ideal&&!f)R.goodSec+=credit;
    const sec=Math.min(R.target,Math.floor(R.holdSec));R.good=Math.min(sec,Math.floor(R.goodSec));
    if(sec>R.reps){
     R.reps=sec;
     if(R.reps>=R.target){completeRun();return}
     showCount(R,true);
     cue(f||"hold",f?"bad":"good");
-    const half=Math.floor(R.target/2);
-    if(half>=5&&R.reps==half&&!R.halfDone){R.halfDone=true;tone("rep");say(cue("half","good"),true)}
+    if(ex.switchSides&&half>=5&&R.reps==half&&!R.halfDone){R.halfDone=true;tone("rep");say(cue("half","good"),true)}
     else if(R.reps%5==0){tone("rep");say(String(R.reps),true)}
     else tone("tick");
    }else if(f)cue(f,"bad");
-  }else if(m<ex.rest){cue(ex.endCue)}
+  }else if(switchNow)cue(R.halfDone?"half":"firstLeg");else if(m<ex.rest)cue(ex.endCue);
   return;
  }
 
@@ -1132,6 +1340,11 @@ function step(lm,w){
   const vals=ex.metric2(lm,w);
   const ok0=!ex.altNeed||ex.altNeed[0].every(i=>ok(lm[i],.35));
   const ok1=!ex.altNeed||ex.altNeed[1].every(i=>ok(lm[i],.35));
+  for(const [i,visible] of [ok0,ok1].entries()){
+   const sub=R.sub[i];
+   sub.missing=visible?0:(sub.missing||0)+1;
+   if(sub.missing===3)R.sub[i]=mkSub();
+  }
   const m0=ok0?updateSub(R,R.sub[0],vals[0],gap,now,lm):(R.sub[0].smooth??vals[0]);
   const m1=ok1&&R.live&&!R.done?updateSub(R,R.sub[1],vals[1],gap,now,lm):(R.sub[1].smooth??vals[1]);
   const anyBad=R.sub.some(s=>s.state=="move"&&s.bad);
@@ -1149,13 +1362,28 @@ function step(lm,w){
 function stopCam(){
  const w=W;W=null;if(w){clearInterval(w.iv);clearTimeout(w.autoT)}
  stop($("cdv"));
- stream?.getTracks().forEach(t=>t.stop());stream=null;
+ releaseCamera();
  try{wl?.release()}catch{}wl=null;
  try{speechSynthesis.cancel()}catch{}
  return w;
 }
 $("quit").onclick=()=>{const w=W;if(!w)return;clearTimeout(w.autoT);w.autoT=0;if(!w.t0&&!w.done.length){stopCam();home();return}if(!w.cd&&run&&run.reps>0&&!w.done.includes(run))w.done.push(run);finish()};
-$("flip").onclick=async()=>{facing=facing=="user"?"environment":"user";try{await openCam()}catch(e){cue(L().fail+e.message,"bad")}};
+$("flip").onclick=async()=>{
+ const w=W;if(!w?.t0||w.flipping||run.done)return;
+ w.flipping=true;$("flip").disabled=true;
+ facing=facing=="user"?"environment":"user";resetSubs(run);
+ try{await openCam(w)}
+ catch(e){
+  if(W!==w)return;
+  facing=facing=="user"?"environment":"user";
+  try{await openCam(w)}catch(err){
+   if(W!==w)return;
+   clearInterval(w.iv);clearTimeout(w.autoT);stop($("cdv"));$("cd").hidden=$("pauseov").hidden=true;
+   w.paused=false;w.pausedAt||=Date.now();cameraError(w,err);return;
+  }
+ }
+ if(W===w){w.flipping=false;$("flip").disabled=w.paused;run.lt=0}
+};
 
 // ---------- result ----------
 function finish(){
@@ -1166,32 +1394,38 @@ function finish(){
   if(!R.reps)continue;
   prog(R.ex.id).log.push({d:today(),t:Date.now(),reps:R.reps,good:R.good,target:R.target,level:R.level});
   const x=per[R.ex.id]??={ex:R.ex,reps:0,good:0,target:0,all:true,bestSet:0};
-  x.reps+=R.reps;x.good+=R.good;x.target+=R.target;x.bestSet=Math.max(x.bestSet,R.reps);
+  x.reps+=R.reps;x.good+=R.good;x.bestSet=Math.max(x.bestSet,R.reps);
   if(R.reps<R.target||stars(R.good,R.reps,R.target)<3)x.all=false;
  }
  const secs=elapsedSecs(w);
- const planned=w.ids.reduce((a,id)=>a+lvl(EXM[id]).reps,0),got=w.done.reduce((a,R)=>a+R.reps,0);
- const gotGood=w.done.reduce((a,R)=>a+R.good,0);
- const real=w.ids.length>1&&got>=planned/2;
- if(w.t0&&(got||secs>=60))S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good,target:x.target}))});
+ const fraction=w.done.reduce((a,r)=>a+r.reps/r.target,0)/w.ids.length;
+ const percent=Math.floor(fraction*100+1e-8);
+ const real=w.ids.length>1&&percent>=50;
+ const got=w.done.reduce((a,r)=>a+r.reps,0),gotGood=w.done.reduce((a,r)=>a+r.good,0);
+ for(const x of Object.values(per)){
+  x.target=w.ids.filter(id=>id===x.ex.id).length*lvl(x.ex).reps;
+  if(x.reps<x.target)x.all=false;
+ }
+ if(w.t0&&got)S.sessions.push({d:today(),t:Date.now(),secs,w:real,ex:Object.values(per).map(x=>({id:x.ex.id,reps:x.reps,good:x.good,target:x.target}))});
  const ups=[];
  for(const x of Object.values(per)){const p=prog(x.ex.id);if(x.all&&p.level<x.ex.levels.length-1){p.level++;ups.push(x.ex)}}
  save();reschedule();
- const full=w.i>=w.ids.length,acc=got?Math.round(gotGood/got*100):0;
+ const headline=percent===100?(w.ids.length===1?t.practiceDone:t.finished):real?t.partial:t.short;
+ const acc=got?Math.round(gotGood/got*100):0;
  show("result");
  $("result").innerHTML=`<img class="big-coach" src="mascot/${real||w.ids.length<2?1:2}.png" alt="" width="148" height="148">
- <h1>${full&&(real||w.ids.length<2)?t.finished:t.short}</h1>
- ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(got,Math.ceil(planned/2))}</p>`:""}
+ <h1>${headline}</h1>
+ ${w.ids.length>1&&!real?`<p class="warn">${t.notCounted(percent)}</p>`:""}
  <div class="sumgrid">
    <div class="sumitem"><b>${clock(secs)}</b><span>${t.sumTime}</span></div>
-   <div class="sumitem"><b>${got}</b><span>${t.sumReps}</span></div>
+   <div class="sumitem"><b>${percent}%</b><span>${t.sumReps}</span></div>
    <div class="sumitem"><b>${got?acc+"%":"—"}</b><span>${t.sumForm}</span></div>
  </div>
  ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>{const isPB=prevBest[x.ex.id]>0&&x.bestSet>prevBest[x.ex.id];return`<div class="erow"><span>${esc(x.ex[S.lang])}${isPB?`<span class="pb">★ ${t.newBest}</span>`:""}</span><span>${x.reps}/${x.target} ${unit(x.ex,x.reps)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`}).join("")}</div>`:""}
  ${ups.length?`<div class="up">🎉 ${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e,lvl(e).reps)}`).join("<br>")}</div>`:`<p class="soft" style="margin:14px 0">${t.keep}</p>`}
  <button class="big" id="back" style="margin-top:8px">${t.finish}</button>`;
  if(ups.length||real)tone("win");
- say(ups.length?t.levelUp:full&&(real||w.ids.length<2)?t.finished:t.short,true);
+ say(ups.length?t.levelUp:headline,true);
  $("back").onclick=home;
 }
 
