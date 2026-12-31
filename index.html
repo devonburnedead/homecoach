@@ -301,6 +301,7 @@ html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,ht
   <section id="tab-today">
     <div id="today" class="today"></div>
     <div id="setup" class="setup" hidden></div>
+    <div id="ota-banner" class="setup" hidden></div>
     <h2 id="h-prog"></h2>
     <div id="week" class="week"></div>
     <div id="stats" class="stats"></div>
@@ -1199,15 +1200,28 @@ function renderSettings(){
  $("safety").textContent=t.safety;
 }
 
+let otaNativeUrl="";
+function renderOtaBanner(){
+ const box=$("ota-banner");if(!box)return;
+ if(!otaNativeUrl||!LN){box.hidden=true;return}
+ const hi=S.lang=="hi";
+ box.hidden=false;
+ box.innerHTML=`<b>⬆️ ${hi?"नया ऐप अपडेट उपलब्ध है":"New app update ready"}</b><p>${hi?"नए फ़ीचर और रिमाइंडर पाने के लिए नीचे दबाएँ।":"Tap below to install the latest native Android update."}</p><button class="big" id="ota-apk-btn">${hi?"अभी अपडेट करें":"Update app now"}</button>`;
+ $("ota-apk-btn").onclick=()=>CO?.openApkUpdate?.({url:otaNativeUrl}).catch(()=>{});
+}
+function showNativeUpdate(url){otaNativeUrl=url||"";renderOtaBanner()}
+
 const dateLabel=()=>new Date().toLocaleDateString(S.lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long"});
 function home(){
+ window.__hcInWorkout=false;
+ if(window.__hcOtaPending&&CO?.applyPendingOta){window.__hcOtaPending=false;CO.applyPendingOta().catch(()=>{})}
  show("home");
  const t=L();
  document.documentElement.lang=S.lang;
  $("hello").textContent=t.hello;
  $("todaydate").textContent=dateLabel();
  $("nav-today").textContent=t.nav.today;$("nav-ex").textContent=t.nav.ex;$("nav-hist").textContent=t.nav.hist;
- renderTodayCard();setup();renderProgress();renderExercises();renderHistory();renderSettings();
+ renderTodayCard();setup();renderOtaBanner();renderProgress();renderExercises();renderHistory();renderSettings();
  setTab(activeTab);
 }
 
@@ -1404,6 +1418,7 @@ async function retryCamera(w){
  intro(false);
 }
 async function start(ids){
+ window.__hcInWorkout=true;
  try{if(S.sound=="all")speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch{}
  const t=L();show("cam");
  const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,autoT:0,seen:new Set,paused:false,pausedAt:0,pauseMs:0};
@@ -1742,6 +1757,10 @@ function finish(){
 
 home();
 syncReminders();
+if(LN&&CO?.otaReady){
+ CO.otaReady().then(s=>{if(s?.nativeUpdateAvailable&&s.apkUrl)showNativeUpdate(s.apkUrl)}).catch(()=>{});
+ window.addEventListener("hc-native-update",e=>{if(e?.detail?.url)showNativeUpdate(e.detail.url)});
+}
 setTimeout(()=>getModel().catch(()=>{}),1200);
 if(!LN)navigator.serviceWorker?.register("sw.js").catch(()=>{});
 </script>

@@ -11,10 +11,10 @@ function parsePrecache(swContent) {
   return Array.from(block.matchAll(/"([^"]+)"/g), m => m[1]);
 }
 
-test("sw.js cache version is hc-v9 and precaches 100% of modules, demo, mascot and vendor assets", () => {
+test("sw.js cache version is hc-v10 and precaches 100% of modules, demo, mascot and vendor assets", () => {
   const swContent = fs.readFileSync(path.join(root, "sw.js"), "utf8");
   const ver = swContent.match(/const C = "([^"]+)";/)[1];
-  assert.equal(ver, "hc-v9");
+  assert.equal(ver, "hc-v10");
 
   const precache = parsePrecache(swContent);
   const precacheSet = new Set(precache);

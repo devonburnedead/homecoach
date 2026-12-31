@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "version": "6e9570acc6f47def",
+  "nativeVersionCode": 9,
+  "versionName": "2.1",
+  "apkUrl": "https://github.com/devonburnedead/homecoach/releases/latest/download/homecoach.apk",
+  "fileCount": 87,
+  "totalBytes": 28870069,
+  "files": {
+    "anim.js": {
+      "sha256": "26be425a1c7f871d12cb3d47c728f6e3904850b564e227517c73a1c4d30c6581",
+      "size": 938
+    },
+    "demo/abduct.jpg": {
+      "sha256": "f51272c27b5d654d1bc06ee76db7ee0a618297bbb1e4fdc92a8c4467d045adc1",
+      "size": 12140
+    },
+    "demo/abduct.mp4": {
+      "sha256": "2bfe5799e606a34668615e939614e9144d5d8276b8b33c7718ea387f96f7a29b",
+      "size": 44219
+    },
+    "demo/balance.jpg": {
+      "sha256": "71de551c725b14752d91d60f513144900c3ea1516337760bfbcb59f350d7bdd6",
+      "size": 11609
+    },
+    "demo/balance.mp4": {
+      "sha256": "388838e72c8564f69532691db60ffbc508045e2aedb652a1c7f555e2907887ce",
+      "size": 74059
+    },
+    "demo/bend.jpg": {
+      "sha256": "5fbc9c4b88f2975579a0284d83d53a1ff3365e23f8d430d50ec2f1e086f4100e",
+      "size": 10039
+    },
+    "demo/bend.mp4": {
+      "sha256": "7b03b899b49c39adcb95cc38502d7bea27b62992635d56587d472810342b68be",
+      "size": 99153
+    },
+    "demo/calf.jpg": {
+      "sha256": "b5e451c2c4c98328aa856f58e0e48da7ee0207cb9a5882bb2c7d7700c608d010",
+      "size": 9551
+    },
+    "demo/calf.mp4": {
+      "sha256": "99e7355f5dcfff9cfb45036a67097dec4ebac221ee99e713c22c9f01a80a0bef",
+      "size": 75552
+    },
+    "demo/chairmarch.jpg": {
+      "sha256": "d2624dd8492a572212bb0b911b5bc3de03a185e1f3eb928a0965a58fd8d1fc03",
+      "size": 12114
+    },
+    "demo/chairmarch.mp4": {
+      "sha256": "759a1d89347faff02242ced6492e272310d69f63beb9da5963c31c43656208b6",
+      "size": 98629
+    },
+    "demo/circles.jpg": {
+      "sha256": "9d607419acbd9b4300e3bce501d03619746b12e08b0b2bcfdb75cf5a76052fb7",
+      "size": 11000
+    },
+    "demo/circles.mp4": {
+      "sha256": "6eab19bdedce5115a206f3a4e6f95964029643ed4db064ceb054c3a1a9fae512",
+      "size": 44759
+    },
+    "demo/cross.jpg": {
+      "sha256": "b99edecbdedc1c0b2d0b56693b99017a8bb5207fb2dc0f6f3bfc7e1aa31664c3",
+      "size": 10012
+    },
+    "demo/cross.mp4": {
+      "sha256": "bb5803d3f9198ad3340776ea031119560de1f4f49209c34d3d4262776e211163",
+      "size": 105795
+    },
+    "demo/hamcurl.jpg": {
+      "sha256": "c892ad326936f1925f4ad80e5b4a7c2d2483fa2f7928532fd7af4ea62776e37d",
+      "size": 9402
+    },
+    "demo/hamcurl.mp4": {
+      "sha256": "11186a8eb5724ab58696f41a5ea402150290cb1f18e53feeb6d623b9254600c2",
+      "size": 42799
+    },
+    "demo/highreach.jpg": {
+      "sha256": "2f2434e8bb84ec0e70e863d38af6f717cafbc06e501e131718f420bf8af21095",
+      "size": 9657
+    },
+    "demo/highreach.mp4": {
+      "sha256": "ff624dcfa92e76fe983fd66fead5d26e476f9dad675a0e99ec7d97acee863a71",
+      "size": 98133
+    },
+    "demo/hinge.jpg": {
+      "sha256": "cfd336fcf3a99380051edcdd0eeb33b5f05ee5f47f6e8bd11f4ebdaa01d43c41",
+      "size": 9447
+    },
+    "demo/hinge.mp4": {
+      "sha256": "e5cfc372164446fd51901e330b98517854b1e1a9ca95d117f74c9559d0c10ad0",
+      "size": 87245
+    },
+    "demo/jacks.jpg": {
+      "sha256": "2bb36bcd0e767706ede57fe305d2557e5506712e3c83c288d2da9cae45858681",
+      "size": 9308
+    },
+    "demo/jacks.mp4": {
+      "sha256": "00425d8285dfff2b11cdc0f759aad1fb711644dddba85a70011c1505af57a2b9",
+      "size": 172653
+    },
+    "demo/kickback.jpg": {
+      "sha256": "13aef98b237e94dde14b1b98bc4f8b7d8c99fdd863f50c302880437a0127869c",
+      "size": 8713
+    },
+    "demo/kickback.mp4": {
+      "sha256": "f8477f40a53057d68cf4b1e2bb338ba1f794de54cf31dfc7a83eaef876f73982",
+      "size": 83856
+    },
+    "demo/kneeext.jpg": {
+      "sha256": "56e8916fcd5c72079c6e427ac781d79aea86b8475819c767947fdb92b378f1fb",
+      "size": 13192
+    },
+    "demo/kneeext.mp4": {
+      "sha256": "ffce0156e8ec533f280742435a6026cd5cb88c9f2c24c8af03cf93aef5bc7b5c",
+      "size": 105641
+    },
+    "demo/lateral.jpg": {
+      "sha256": "56daa10c0a3325a7364ef6aa8d4f8c6fc6f96c13a6582e868c61b79aac9fca1a",
+      "size": 7003
+    },
+    "demo/lateral.mp4": {
+      "sha256": "bccb15695d3b3f3149ac8fce7b230cf13c93201d7cfa68ac0c48a226ff2bd8fd",
+      "size": 85792
+    },
+    "demo/lunge.jpg": {
+      "sha256": "50846f391c7099f786e2ba1240911da8f3a9ed98075a65d82e6def62d3bd8197",
+      "size": 9434
+    },
+    "demo/lunge.mp4": {
+      "sha256": "7c95b028a1686c61b830c8abb26580f624072045f735ffefdd34af3ffef29d9e",
+      "size": 109127
+    },
+    "demo/march.jpg": {
+      "sha256": "a58ee55c0fb08ad612eb7784a073b8d5b606d0c84eab2a2528642735456ba5dc",
+      "size": 10075
+    },
+    "demo/march.mp4": {
+      "sha256": "87c66e52c99b885e854db60471a0c9fec4531b70bcde5ee7d6200534e447de33",
+      "size": 70115
+    },
+    "demo/open.jpg": {
+      "sha256": "aedbb4875a928aa93ec1b963982e824330c42af271d0fdff6f39eb53a9a0821e",
+      "size": 12137
+    },
+    "demo/open.mp4": {
+      "sha256": "b78c318f8070af1bd12ed820a1ce8e596df6f9d72fc77116d58b11fbb6010efc",
+      "size": 58125
+    },
+    "demo/press.jpg": {
+      "sha256": "bf49d51b8f692352ec30ccba86a6c9c1f9c0c32575fffe0931bbd1523b62d501",
+      "size": 9417
+    },
+    "demo/press.mp4": {
+      "sha256": "3502f7ce339382a38b461a85e6d20106dab0e8b054bc174ddd2a13b5f713215b",
+      "size": 41498
+    },
+    "demo/punch.jpg": {
+      "sha256": "5d924cca851f8db7fd0e9427d95bd3055ce2a04963602430817d672557340129",
+      "size": 9775
+    },
+    "demo/punch.mp4": {
+      "sha256": "729b0f66fb7343b534bbd29daac00b12d68795ac2ee4832a76ce60ef6bc43b72",
+      "size": 85949
+    },
+    "demo/raise.jpg": {
+      "sha256": "236111bf2a1729f726366d700d9d25b9c5ba3f98203c27ad4380434fb314676c",
+      "size": 9098
+    },
+    "demo/raise.mp4": {
+      "sha256": "23e0640e4b4eb0de13599a548c236b26a049c9b8da4c39e7381e44ae61a163a6",
+      "size": 92253
+    },
+    "demo/shrug.jpg": {
+      "sha256": "3b292f5e799a92746d7a5d8fe1627745b323d20fe2a87a497b8195a8ebe6692e",
+      "size": 11404
+    },
+    "demo/shrug.mp4": {
+      "sha256": "b73751aa40aee59a14050cc9d502e0080d2cdb719d18030f72a1e20d7edd0539",
+      "size": 80894
+    },
+    "demo/squat.jpg": {
+      "sha256": "b7b7bfaf4cff6018d369fe58cb1edeab8fbf83827053fece0f3cf47dc0e31768",
+      "size": 10606
+    },
+    "demo/squat.mp4": {
+      "sha256": "b0e5f4726f06638d7bb629fe458055aa52b72159708480bea24599b2d3ef2c9d",
+      "size": 223075
+    },
+    "demo/stand.jpg": {
+      "sha256": "b45dfefc7a98534ea21df3cd5720129cf80ff5e5a915bad3b6b2b2870c69463f",
+      "size": 9349
+    },
+    "demo/step.jpg": {
+      "sha256": "358a087e1708e229f30eb3a8ca6a75f241f7eb9549c7dbc7c8ffd7e8b3abd123",
+      "size": 10544
+    },
+    "demo/step.mp4": {
+      "sha256": "c71fa6844c2147292e787d8378a60b9d8e65ed8db04e98b3fa37be2b1ecdc110",
+      "size": 88567
+    },
+    "demo/sumo.jpg": {
+      "sha256": "07aa8e9ba71f923409f1bcfdb8e1bc49aa3a168a929c22b501f80ae5d1b75692",
+      "size": 10387
+    },
+    "demo/sumo.mp4": {
+      "sha256": "b767b648effde75727243918da1746e92b1f81ed8c057d9915bde04fe4a8ae21",
+      "size": 80870
+    },
+    "demo/tandem.jpg": {
+      "sha256": "c707df205c7db920fccaa042e07ef94aa3fb00b9925b455314fa4fb9f2c776d0",
+      "size": 10667
+    },
+    "demo/tandem.mp4": {
+      "sha256": "529b3891e706501dd961808656bfca75fe2a3c08a41d168c93dbaf2c9a73ef2b",
+      "size": 70424
+    },
+    "demo/thold.jpg": {
+      "sha256": "6a6c7cc4deb0c460e7a35a51199f304ac448a13d19b8150288e7b199f0f343ae",
+      "size": 7035
+    },
+    "demo/thold.mp4": {
+      "sha256": "2135073cc57779befeb5b36964424bd5b07f5b1f1d3786fb67e5ea9900479d00",
+      "size": 93379
+    },
+    "demo/twist.jpg": {
+      "sha256": "9274baf71331d0fc6c6340d6c2f645276b2696c985caf7fe9a77d4eca10bee7f",
+      "size": 11832
+    },
+    "demo/twist.mp4": {
+      "sha256": "9b1ebe2a3d399af660169645dd078d0ff3e600b7ca84b11cda8c5d260014767e",
+      "size": 112053
+    },
+    "demo/uppercut.jpg": {
+      "sha256": "8450b835e52786db428808d90451c84339ee38e61e90798a5dcf8a35d19ef53d",
+      "size": 8909
+    },
+    "demo/uppercut.mp4": {
+      "sha256": "b73fa4684bf7a902f784513dbaf549d04721de6eb43fd0b78189c4c6a149e3b2",
+      "size": 66462
+    },
+    "demo/wallangel.jpg": {
+      "sha256": "7b717d6e53a7051ca211825760a7200e0b3318441e84d6c5266c24953f2ad478",
+      "size": 9876
+    },
+    "demo/wallangel.mp4": {
+      "sha256": "724d86e345f453e19e6200745448445843f7212667c3df9917f913fbdf1bff85",
+      "size": 88040
+    },
+    "demo/widesqueeze.jpg": {
+      "sha256": "54f036305e9fabcfaf17443dbd385e374bdae43267571297c82c7a832b3b12b0",
+      "size": 9445
+    },
+    "demo/widesqueeze.mp4": {
+      "sha256": "3686698701c701e5cec4b53190a9d59833ede0daefd79176f8c47e6d5fa26cbf",
+      "size": 84807
+    },
+    "icon-192.png": {
+      "sha256": "5fff0ed4ca362ebabe179e1e56720baa7ae590e5746c9e496282c19c80488e27",
+      "size": 41858
+    },
+    "icon-512.png": {
+      "sha256": "c5f23e84c95e4487fb7cc9f54f0a26a1259dad0b6a01017036a3dcfd4372b2cf",
+      "size": 231495
+    },
+    "index.html": {
+      "sha256": "f9a6239cf38adccc5788fe2d364672f6ce0d27d56fb5ce7ed08e6a457da4807f",
+      "size": 131551
+    },
+    "manifest.json": {
+      "sha256": "717aa2e6b6a322133c12bc527182c376a887607c20b2bfaf0bbac6f286a19d2e",
+      "size": 273
+    },
+    "mascot/1.png": {
+      "sha256": "f7015e3eff8ab4c9d4843f4002d4970a331cdaa35b45af885096ca9c4c6ec2f5",
+      "size": 73770
+    },
+    "mascot/2.png": {
+      "sha256": "6bac0b01f51ad6c141d4a998dc51183403e78caa73947f775676abdd16c0ad7a",
+      "size": 71236
+    },
+    "mascot/3.png": {
+      "sha256": "64644bc069044ea9a130842d77788bd71f9b1f8160e2d0ae892e1411f9c81462",
+      "size": 76857
+    },
+    "mascot/4.png": {
+      "sha256": "e9b12fa822238dc910b4e813cf3b70220bf38c6d8ba6f05374cfcb56c3aeb0fc",
+      "size": 75798
+    },
+    "mascot/5.png": {
+      "sha256": "b05999ccb6a6c3b900fcf4de3d7e056b510260deb0e5f92878760de568622df9",
+      "size": 75905
+    },
+    "modules/a11y-prefs.js": {
+      "sha256": "4264074d3877378f23c165a76f8b6ed2187a4b6efb50870a669791ec025e0f31",
+      "size": 2132
+    },
+    "modules/analytics.js": {
+      "sha256": "c602ff8265a01487647c416a7b4cbc8e53ff897c86c98f36fd40ed8122789135",
+      "size": 7554
+    },
+    "modules/coach-audio.js": {
+      "sha256": "956af913854c05e20ca54e427506f3583136241d080df6192e58551b3b055b1a",
+      "size": 4500
+    },
+    "modules/perf-guard.js": {
+      "sha256": "c4b3c2b74f1aec6074314f6a10623c7d1f1795229ecba3a79f39cbfcb4635bf0",
+      "size": 2307
+    },
+    "modules/pose-signal.js": {
+      "sha256": "b3c1c929839096cfe3c936fa3dfe19a0688057062914feb9f35ee306f76e6bf9",
+      "size": 4079
+    },
+    "modules/progression.js": {
+      "sha256": "b8673e657b7b481e1f68e3925a57cd259af2d4d2ea3fff017072baa51e9139a5",
+      "size": 4226
+    },
+    "modules/reminders.js": {
+      "sha256": "f1d67238102de3cf42f50e7098926d2d3cc2e6f280c2d92e92fe264111a5bdfb",
+      "size": 23356
+    },
+    "modules/session-flow.js": {
+      "sha256": "b4baa06fd7583bc95fd2cbc72d9a640f2e6ba475153635b3e1045c40c4ca8e17",
+      "size": 3619
+    },
+    "modules/storage-safe.js": {
+      "sha256": "97fcfa5e46ab590b9d5479e843b9da36196bd8b74feac9d455a079c03c9de326",
+      "size": 5271
+    },
+    "sw.js": {
+      "sha256": "0772b60af2410ab43f9e4c8261ff60b36b4486d33152745e078e711865544fd7",
+      "size": 3834
+    },
+    "vendor/pose_landmarker_lite.task": {
+      "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+      "size": 5777746
+    },
+    "vendor/vision_bundle.mjs": {
+      "sha256": "e77f281f9619150d937023c355bae170e9120e3b9e43f1e23a2a7bee07197669",
+      "size": 136870
+    },
+    "vendor/wasm/vision_wasm_internal.js": {
+      "sha256": "9440cf0cc0cea21800e31581ec32aeedcc5fbf9df4509796bbc7d3f99e52ab9c",
+      "size": 209826
+    },
+    "vendor/wasm/vision_wasm_internal.wasm": {
+      "sha256": "f82a8e6c05e08a44cc9f9e7ec5f845935bcbb1b1500ebe8c2f4812fb4e2917dc",
+      "size": 9423986
+    },
+    "vendor/wasm/vision_wasm_nosimd_internal.js": {
+      "sha256": "abe9b6fbeaf86fcb53a5edce3926c82ccb0619e18fed4d9d9ce561ee7f55e054",
+      "size": 209735
+    },
+    "vendor/wasm/vision_wasm_nosimd_internal.wasm": {
+      "sha256": "38b61feab2fd7934e05cbe9f68baa308978a5e3b7f85c1913bb8ae89b8ef8b97",
+      "size": 9294247
+    }
+  }
+}

@@ -1,4 +1,4 @@
-const C = "hc-v9";
+const C = "hc-v10";
 
 const PRECACHE = [
   "./",
@@ -120,6 +120,27 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
+  const p = url.pathname;
+  const networkFirst = e.request.mode === "navigate"
+    || p.endsWith("/")
+    || p.endsWith("/index.html")
+    || p.endsWith("/anim.js")
+    || p.endsWith("/ota-manifest.json")
+    || p.includes("/modules/");
+
+  if (networkFirst) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(C).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match(e.request).then((hit) => hit || (e.request.mode === "navigate" ? caches.match("index.html") : new Response("", { status: 503 }))))
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       if (res.ok) {
@@ -127,6 +148,6 @@ self.addEventListener("fetch", (e) => {
         caches.open(C).then((c) => c.put(e.request, copy));
       }
       return res;
-    }).catch(() => e.request.mode === "navigate" ? caches.match("index.html") : new Response("", { status: 503 })))
+    }).catch(() => new Response("", { status: 503 })))
   );
 });

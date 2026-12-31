@@ -6,9 +6,10 @@ default:
 
 # Fast sanity check on web assets and JS syntax
 check:
+    node tools/gen-ota-manifest.mjs
     node --check anim.js
     node --check sw.js
-    jq empty manifest.json package.json capacitor.config.json
+    jq empty manifest.json package.json capacitor.config.json ota-manifest.json
 
 # Build static web bundle into www/
 build:

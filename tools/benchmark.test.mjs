@@ -153,7 +153,7 @@ test("Benchmark 1-10: measurable before->after verification across all 10 HomeCo
   guard.cleanupAll();
   assert.equal(stopped, 1);
   assert.equal(guard.activeCount(), 0);
-  assert.ok(SW_JS.includes("hc-v9"));
+  assert.ok(SW_JS.includes("hc-v10"));
   for (const mod of fs.readdirSync(path.join(ROOT, "modules")).filter((f) => f.endsWith(".js"))) {
     assert.ok(SW_JS.includes(`modules/${mod}`), `SW missing modules/${mod}`);
   }
