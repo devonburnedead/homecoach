@@ -18,13 +18,25 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import java.util.Calendar;
 
 // The coach's reminders, done natively so each one pops up on screen, shows the mascot big,
 // and plays the coach's own voice line (res/raw/v_<mood>_<lang>.ogg) instead of a beep.
 // The page sends the whole plan; it is kept in SharedPreferences so it survives restarts and reboots.
+// Quiet hours (8:00 PM - 8:00 AM) are strictly enforced both when scheduling and when firing.
 public class Reminders {
     static final String[] MOODS = {"gentle", "firm", "angry", "sad"};
     static final String[] LANGS = {"en", "hi"};
+    static final int QUIET_START_HOUR = 20; // Strict cutoff: no notifications at or after 8:00 PM
+    static final int QUIET_END_HOUR = 8;    // Earliest allowed reminder: 8:00 AM
+    static final int TEST_ID = 999;
+
+    static boolean isQuietTime(long millis) {
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(millis);
+        int hour = cal.get(Calendar.HOUR_OF_DAY);
+        return hour >= QUIET_START_HOUR || hour < QUIET_END_HOUR;
+    }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("reminders", Context.MODE_PRIVATE); }
 
@@ -34,8 +46,20 @@ public class Reminders {
 
     static void replaceAll(Context c, JSONArray items) {
         JSONArray old = load(c);
-        for (int i = 0; i < old.length(); i++) cancel(c, old.optJSONObject(i).optInt("id"));
-        prefs(c).edit().putString("items", items.toString()).apply();
+        for (int i = 0; i < old.length(); i++) {
+            JSONObject o = old.optJSONObject(i);
+            if (o != null) cancel(c, o.optInt("id"));
+        }
+        JSONArray allowed = new JSONArray();
+        for (int i = 0; i < items.length(); i++) {
+            JSONObject it = items.optJSONObject(i);
+            if (it == null) continue;
+            int id = it.optInt("id");
+            long at = it.optLong("at");
+            if (id != TEST_ID && isQuietTime(at)) continue;
+            allowed.put(it);
+        }
+        prefs(c).edit().putString("items", allowed.toString()).apply();
         armAll(c);
     }
 
@@ -45,7 +69,10 @@ public class Reminders {
         long now = System.currentTimeMillis();
         for (int i = 0; i < items.length(); i++) {
             JSONObject it = items.optJSONObject(i);
-            if (it != null && it.optLong("at") > now) arm(c, it.optInt("id"), it.optLong("at"));
+            if (it == null) continue;
+            int id = it.optInt("id");
+            long at = it.optLong("at");
+            if (at > now && (id == TEST_ID || !isQuietTime(at))) arm(c, id, at);
         }
     }
 
@@ -114,6 +141,7 @@ public class Reminders {
         @Override
         public void onReceive(Context c, Intent intent) {
             int id = intent.getIntExtra("id", -1);
+            if (id != TEST_ID && isQuietTime(System.currentTimeMillis())) return;
             JSONArray items = load(c);
             for (int i = 0; i < items.length(); i++) {
                 JSONObject it = items.optJSONObject(i);

@@ -258,6 +258,33 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
  #bar button{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Senior Ergonomics, High Contrast (WCAG AAA) & Upgrade Components */
+html[data-text-scale="large"] body{font-size:21px}
+html[data-text-scale="xl"] body{font-size:24px}
+html[data-contrast="high"]{
+  --bg:#ffffff;--ink:#000000;--soft:#1f2937;--line:#000000;--card:#ffffff;
+  --go:#005a32;--go2:#004425;--goink:#005a32;--tint:#d9f2e5;--empty:#d4d4d4;
+  --sun:#7a4f00;--sun-bg:#fff0c2;--bad:#a61e00;--bad-bg:#ffd6cc;
+}
+html[data-contrast="high"] .today{background:#004425;color:#ffffff}
+html[data-contrast="high"] .today .cta{background:#ffffff;color:#000000;border:2px solid #000000}
+html[data-reduced-motion="true"] *,html[data-reduced-motion="true"] *::before,html[data-reduced-motion="true"] *::after{animation:none!important;transition:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.tog,.chip{min-height:48px}
+.hm-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:15px;font-weight:700}
+.hm28{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.hmcell{aspect-ratio:1;border-radius:7px;background:var(--empty);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--soft)}
+.hmcell.lv1{background:var(--tint);color:var(--goink)}
+.hmcell.lv2{background:var(--go);color:#fff}
+.hmcell.lv3{background:var(--go2);color:#fff;box-shadow:inset 0 0 0 2px var(--sun)}
+.hmmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.hmmeta b{color:var(--ink)}
+.restctl{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.restctl .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45);min-width:110px}
+.checkin{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:14px 0;text-align:left;box-shadow:var(--sh)}
+.checkin h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.cooldown{background:var(--tint);color:var(--ink);border-radius:16px;padding:12px 14px;margin:12px 0;text-align:left;font-size:15px}
+.cooldown b{display:block;color:var(--goink);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -281,6 +308,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
       <div id="chart" class="chart"></div>
       <div id="chartinfo" class="chartinfo"></div>
     </div>
+    <div id="hmbox" class="chartbox" hidden></div>
   </section>
 
   <!-- TAB 2: EXERCISES -->
@@ -307,6 +335,15 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
       <p class="soft" id="l-lang" style="margin-top:14px"></p>
       <div class="row"><button class="btn" id="lang-en">English</button><button class="btn" id="lang-hi">हिंदी</button></div>
       <p class="soft" id="novoice" hidden></p>
+      <p class="soft" id="l-textsize" style="margin-top:14px"></p>
+      <div class="row" id="textsize"></div>
+      <p class="soft" id="l-vspeed" style="margin-top:14px"></p>
+      <div class="row" id="vspeed"></div>
+      <p class="soft" id="l-a11y" style="margin-top:14px"></p>
+      <div class="row" id="a11y"></div>
+      <p class="soft" id="l-remfreq" style="margin-top:14px"></p>
+      <div class="row" id="remfreq"></div>
+      <p class="soft" id="quiet-note"></p>
       <div id="remset"></div>
       <p class="soft" id="l-backup" style="margin-top:16px"></p>
       <div class="row">
@@ -362,11 +399,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 </div>
 
 <div id="result" class="wrap nonav" hidden></div>
+<div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
 <script type="module">
 // Pose engine and model ship with the app (vendor/, MediaPipe tasks-vision 0.10.14): starts offline and fast.
 import {PoseLandmarker,FilesetResolver} from "./vendor/vision_bundle.mjs";
 import {still,play,stop} from "./anim.js";
+import {createLandmarkSmoother} from "./modules/pose-signal.js";
+import {computeAdaptiveTarget,daysSinceLastSession,summarizeCheckin,PAIN_AREAS} from "./modules/progression.js";
+import {createVoiceCoach,playChime} from "./modules/coach-audio.js";
+import {WARMUP_STEPS,COOLDOWN_STEPS} from "./modules/session-flow.js";
+import {computeStreakWithGrace,buildHeatmap28,computePersonalBests,computeFormTrend} from "./modules/analytics.js";
+import {loadStateSafe,saveStateSafe,exportBackupJSON,importBackupJSON} from "./modules/storage-safe.js";
+import {buildDailyNagPlan,buildSnoozeNotification,syncNativeReminders,isWithinAllowedHours} from "./modules/reminders.js";
+import {createFrameBudget,createResourceGuard} from "./modules/perf-guard.js";
+import {normalizeA11yPrefs,applyA11yPrefs,announcePolite} from "./modules/a11y-prefs.js";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 
@@ -394,7 +441,7 @@ const T={
   replace:"Replace this phone’s progress with the backup?",backup:"Backup your progress",exp:"Save backup",imp:"Restore backup",
   expOk:"Backup file saved.",impOk:"Progress restored!",impBad:"Could not read that backup file.",
   safety:"Stop if anything hurts or you feel dizzy. Video never leaves this phone.",
-  retry:"Try again",denied:"Allow camera access in Settings, then try again.",pause:"Pause",resume:"Resume",flip:"Switch camera",skip:"Skip",
+  retry:"Try again",denied:"Allow camera access in Settings, then try again.",pause:"Pause",resume:"Resume",flip:"Switch camera",
   ready:"I'm ready",back:"Back",end:"End",next:"Next ▶",last:"Finish ✓",go:"Go now",
   paused:"Paused",pauseHint:"Take a breather. Tap ▶ below to continue.",
   loading:"Getting ready…",fail:"Camera did not start: ",
@@ -404,12 +451,22 @@ const T={
   finished:"Workout done!",short:"Good effort. Every bit counts.",levelUp:"Level up!",
   keep:"Hit the target with 3 stars to level up.",finish:"Done ✓",
   sumTime:"time",sumReps:"of plan",sumForm:"good form",newBest:"New best!",
-  setupH:"Turn on daily reminders",setupP:"The coach reminds you every 2 hours until today's workout is done, a bit crosser each time.",
+  setupH:"Turn on daily reminders",setupP:"The coach reminds you every 1–2 hours (8 AM–7 PM) until today's workout is done. Strictly quiet after 8 PM.",
+  remFreq:"Reminder frequency",remFreqs:{"1":"Every 1 hr","2":"Every 2 hrs"},quietNote:"No reminders after 8 PM (8 AM–7 PM only).",
+  snoozeQuiet:"Quiet hours start at 8 PM — see you tomorrow at 8 AM.",
   remindOn:"Turn on reminders",getApp:"Get the Android app",remOn:"Reminders are on",
   test:"Send test reminder",testSent:"A reminder will pop up in 5 seconds.",testT:"Test reminder",testB:"Reminders work on this phone.",
   blockedH:"Notifications are blocked",blockedP:"Tap below, then switch on notifications for Home Coach.",
   openSet:"Open settings",batt:"Keep reminders running",battP:"Some phones stop reminders to save battery. Tap and choose Allow.",
   gotIt:"Got it",notCounted:p=>`You completed ${p}% of the plan. Reach 50% to count toward today.`,partial:"Workout logged",practiceDone:"Practice complete",
+  textSize:"Text size",textSizes:{normal:"Normal",large:"Large",xl:"Extra Large"},
+  vSpeed:"Voice speed",vSpeeds:{"0.8":"Slow","0.9":"Normal","1.05":"Brisk"},
+  a11y:"Comfort & visibility",highContrast:"High contrast",reducedMotion:"Reduced motion",guidedFlow:"Warm-up & cool-down",
+  hmTitle:"28-day consistency",graceNote:n=>`${n} weekly rest day protected`,trendUp:d=>`Form +${d}%`,trendDown:d=>`Form ${d}%`,
+  snooze:"Snooze +30m",snoozeOk:"Reminder snoozed for 30 minutes.",
+  checkinQ:"How did that feel?",effort:{easy:"Easy",good:"Just right",hard:"Hard"},
+  painQ:"Any soreness today? (optional)",pain:{knees:"Knees",shoulders:"Shoulders",back:"Back",ankles:"Ankles"},
+  warmupTag:"Warm-up tip",cooldownTitle:"Gentle cool-down",moreRest:"+15s rest",
   cue:{shoulder:"Arms level with shoulders",longArms:"Straighten both arms",heel:"Lift your heel behind you",low:"Sit a bit lower",chest:"Keep your chest up",straight:"Keep your body straight",bend:"Bend your arms more",
     higher:"Arms higher",knee:"Lift your knee higher",tall:"Stand tall",lunge:"Bend both knees more",
     reach:"Punch all the way out",wide:"Step wider",side:"Bend further to the side",climb:"Knee closer to your chest",
@@ -417,6 +474,10 @@ const T={
     uppercut:"Drive your fist higher up",open:"Open both arms wider",
     cross:"Bring elbow closer to opposite knee",legout:"Lift your leg higher to the side",
     firstLeg:"Finish the first leg before switching",lift:"Lift one foot off the floor to hold",half:"Halfway! Switch legs",
+    calves:"Rise higher onto your toes",circles:"Make smooth circles at shoulder height",twist:"Turn your chest gently side to side",
+    kickback:"Extend your straight leg further back",wallangel:"Slide both hands higher overhead",extend:"Straighten your knee all the way out",
+    reachhigh:"Reach one hand high and across",shrug:"Lift both shoulders up toward your ears",tandem:"Stand heel-to-toe and hold steady",
+    chairmarch:"Lift your knee higher while seated tall",squeeze:"Pull elbows down and squeeze your back",
     hold:"Hold steady",good:"Good",body:"Step back so your whole body shows",go:"Go",fin:"Target done! Great job"}
  },
  hi:{
@@ -439,7 +500,7 @@ const T={
   replace:"इस फ़ोन की प्रगति को बैकअप से बदलें?",backup:"प्रगति सुरक्षित रखें",exp:"बैकअप सेव करें",imp:"बैकअप वापस लाएँ",
   expOk:"बैकअप फ़ाइल सेव हो गई।",impOk:"प्रगति वापस आ गई!",impBad:"बैकअप फ़ाइल नहीं पढ़ी जा सकी।",
   safety:"दर्द या चक्कर हो तो तुरंत रुकें। वीडियो इसी फ़ोन में रहता है।",
-  retry:"फिर कोशिश करें",denied:"सेटिंग में कैमरे की अनुमति दें और फिर कोशिश करें।",pause:"रोकें",resume:"जारी रखें",flip:"कैमरा बदलें",skip:"छोड़ें",
+  retry:"फिर कोशिश करें",denied:"सेटिंग में कैमरे की अनुमति दें और फिर कोशिश करें।",pause:"रोकें",resume:"जारी रखें",flip:"कैमरा बदलें",
   ready:"मैं तैयार हूँ",back:"वापस",end:"बंद करें",next:"अगला ▶",last:"पूरा ✓",go:"अभी शुरू",
   paused:"रुका हुआ",pauseHint:"थोड़ा आराम करें। जारी रखने के लिए ▶ दबाएँ।",
   loading:"तैयारी हो रही है…",fail:"कैमरा शुरू नहीं हुआ: ",
@@ -449,12 +510,22 @@ const T={
   finished:"व्यायाम पूरा!",short:"अच्छी कोशिश। हर थोड़ा मायने रखता है।",levelUp:"अगला लेवल!",
   keep:"अगले लेवल के लिए लक्ष्य 3 सितारों से पूरा करें।",finish:"हो गया ✓",
   sumTime:"समय",sumReps:"रूटीन पूरा",sumForm:"सही मुद्रा",newBest:"नया रिकॉर्ड!",
-  setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 2 घंटे में याद दिलाएगा, हर बार थोड़ा ज़्यादा नाराज़।",
+  setupH:"रोज़ की याद दिलाना चालू करें",setupP:"जब तक आज का व्यायाम न हो, कोच हर 1–2 घंटे (सुबह 8 से शाम 7 बजे तक) याद दिलाएगा। रात 8 बजे के बाद कोई रिमाइंडर नहीं।",
+  remFreq:"रिमाइंडर अंतराल",remFreqs:{"1":"हर 1 घंटे","2":"हर 2 घंटे"},quietNote:"रात 8 बजे के बाद कोई रिमाइंडर नहीं (सुबह 8–शाम 7)।",
+  snoozeQuiet:"रात 8 बजे के बाद शांत समय शुरू — कल सुबह 8 बजे मिलते हैं।",
   remindOn:"याद दिलाना चालू करें",getApp:"Android ऐप डाउनलोड करें",remOn:"याद दिलाना चालू है",
   test:"टेस्ट रिमाइंडर भेजें",testSent:"5 सेकंड में एक रिमाइंडर आएगा।",testT:"टेस्ट रिमाइंडर",testB:"इस फ़ोन पर रिमाइंडर काम कर रहे हैं।",
   blockedH:"नोटिफ़िकेशन बंद हैं",blockedP:"नीचे दबाएँ, फिर Home Coach के नोटिफ़िकेशन चालू करें।",
   openSet:"सेटिंग खोलें",batt:"रिमाइंडर चालू रखें",battP:"कुछ फ़ोन बैटरी बचाने के लिए रिमाइंडर रोक देते हैं। दबाएँ और Allow चुनें।",
   gotIt:"समझ गया",notCounted:p=>`रूटीन का ${p}% हुआ। आज के लक्ष्य में गिनने के लिए 50% पूरा करें।`,partial:"व्यायाम दर्ज हुआ",practiceDone:"अभ्यास पूरा हुआ",
+  textSize:"अक्षर का आकार",textSizes:{normal:"सामान्य",large:"बड़ा",xl:"बहुत बड़ा"},
+  vSpeed:"आवाज़ की गति",vSpeeds:{"0.8":"धीमी","0.9":"सामान्य","1.05":"तेज़"},
+  a11y:"सुविधा और स्पष्टता",highContrast:"हाई कॉन्ट्रास्ट",reducedMotion:"कम एनिमेशन",guidedFlow:"वार्म-अप और कूल-डाउन",
+  hmTitle:"28 दिन की निरंतरता",graceNote:n=>`${n} साप्ताहिक आराम दिन सुरक्षित`,trendUp:d=>`मुद्रा +${d}%`,trendDown:d=>`मुद्रा ${d}%`,
+  snooze:"+30 मिनट बाद याद दिलाएँ",snoozeOk:"30 मिनट बाद रिमाइंडर आएगा।",
+  checkinQ:"आज का व्यायाम कैसा लगा?",effort:{easy:"आसान",good:"बिल्कुल सही",hard:"कठिन"},
+  painQ:"क्या कहीं दर्द या थकान है? (वैकल्पिक)",pain:{knees:"घुटने",shoulders:"कंधे",back:"पीठ",ankles:"टखने"},
+  warmupTag:"वार्म-अप सुझाव",cooldownTitle:"आराम से कूल-डाउन",moreRest:"+15 सेकंड आराम",
   cue:{shoulder:"बाहें कंधों की ऊँचाई पर रखें",longArms:"दोनों बाहें सीधी रखें",heel:"एड़ी पीछे उठाएँ",low:"थोड़ा और नीचे बैठिए",chest:"सीना ऊपर रखिए",straight:"शरीर सीधा रखिए",bend:"बाहें और मोड़िए",
     higher:"हाथ और ऊपर",knee:"घुटना और ऊपर उठाइए",tall:"सीधे खड़े रहिए",lunge:"दोनों घुटने और मोड़िए",
     reach:"हाथ पूरा सीधा कीजिए",wide:"पैर और बगल में रखिए",side:"थोड़ा और बगल में झुकिए",climb:"घुटना सीने के और पास",
@@ -462,6 +533,10 @@ const T={
     uppercut:"मुक्का और ऊपर मारिए",open:"दोनों बाहें और चौड़ी फैलाएँ",
     cross:"कोहनी और घुटना और पास लाइए",legout:"पैर बगल में और ऊपर उठाइए",
     firstLeg:"पहले उसी पैर से समय पूरा करें",lift:"एक पैर थोड़ा उठाकर रुकें",half:"आधा हो गया! पैर बदलें",
+    calves:"पंजों के बल थोड़ा और ऊपर उठें",circles:"कंधों की ऊँचाई पर आराम से बाहें घुमाएँ",twist:"सीना धीरे-धीरे दोनों तरफ़ घुमाएँ",
+    kickback:"सीधा पैर थोड़ा और पीछे ले जाएँ",wallangel:"दोनों हाथ ऊपर की ओर और ले जाएँ",extend:"पैर पूरा सीधा करके सामने उठाएँ",
+    reachhigh:"हाथ तिरछा ऊपर पूरा खींचें",shrug:"दोनों कंधे कानों की ओर ऊपर उठाएँ",tandem:"एड़ी के आगे पंजा रखकर सीधे रुकें",
+    chairmarch:"कुर्सी पर सीधे बैठकर घुटना ऊपर उठाएँ",squeeze:"कोहनियाँ नीचे लाकर पीठ हल्के से सिकोड़ें",
     hold:"संतुलन बनाए रखिए",good:"बढ़िया",body:"थोड़ा पीछे जाइए, पूरा शरीर दिखना चाहिए",go:"शुरू",fin:"लक्ष्य पूरा! शाबाश"}
  }
 };
@@ -618,7 +693,73 @@ const EX=[
   levels:[L2("Hand on chair","कुर्सी पकड़कर",20),L2("Light touch","हल्का सहारा",30),L2("No hands","बिना सहारे",40),L2("No hands","बिना सहारे",50),L2("Arms out","बाहें फैलाकर",60),L2("Steady hold","पूरा संतुलन",75)],
   low:false,rest:10,act:16,ideal:22,endCue:"lift",
   metric:lm=>100*Math.abs(lm[27].y-lm[28].y)/torso(lm),
-  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null}
+  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null},
+ {id:"calf",cat:"strength",isNew:true,view:"side",sideOn:true,need:[23,25,27,31],en:"Calf raises",hi:"एड़ी उठाना",
+  tip:{en:"Hold a chair lightly. Rise up onto your toes smoothly, pause, and lower your heels slowly.",hi:"कुर्सी का हल्का सहारा लें। पंजों के बल ऊपर उठें, थोड़ा रुकें और धीरे एड़ी नीचे रखें।"},
+  levels:targets("Calf raises","एड़ी उठाना",12,16,20,24,28,32),
+  low:false,rest:112,act:124,ideal:134,endCue:"calves",
+  metric:lm=>{const[k,a,f]=side(lm,[25,27,31]);return ang(k,a,f)},
+  live:lm=>lean(...side(lm,[11,23]))>22?"tall":null},
+ {id:"circles",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Arm circles",hi:"बाहें घुमाना",
+  tip:{en:"Extend both arms out to your sides and draw smooth, gentle circles at shoulder height.",hi:"दोनों बाहें बगल में सीधी फैलाएँ और कंधों की ऊँचाई पर आराम से गोल घुमाएँ।"},
+  levels:targets("Arm circles","बाहें घुमाना",12,16,20,24,28,32),
+  low:false,rest:58,act:95,ideal:115,endCue:"circles",
+  metric:lm=>Math.min(...armAngles(lm)),
+  live:lm=>!straightArms(lm)?"longArms":null},
+ {id:"twist",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Torso twist",hi:"कमर घुमाना",
+  tip:{en:"Stand tall with hands by your chest. Gently turn your upper body left, then right.",hi:"सीधे खड़े हों, हाथ सीने के पास रखें। ऊपरी शरीर को धीरे बाएँ और दाएँ घुमाएँ।"},
+  levels:targets("Torso twist","कमर घुमाना",12,16,20,24,28,32),
+  low:false,rest:14,act:34,ideal:48,endCue:"twist",
+  metric:lm=>100*Math.abs(mid(lm[15],lm[16]).x-mid(lm[23],lm[24]).x)/torso(lm),
+  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>22?"tall":null},
+ {id:"kickback",cat:"strength",isNew:true,view:"side",sideOn:true,alt:true,need:[11,23,25,27],altNeed:[[23,25,27],[24,26,28]],en:"Hip kickback",hi:"पैर पीछे ले जाना",
+  tip:{en:"Hold a chair back and stand tall. Extend one straight leg behind you, lower, then switch.",hi:"कुर्सी पकड़कर सीधे खड़े हों। एक सीधा पैर पीछे ले जाएँ, वापस लाएँ और पैर बदलें।"},
+  levels:targets("Hip kickback","पैर पीछे ले जाना",12,16,20,24,28,32),
+  low:false,rest:16,act:34,ideal:48,endCue:"kickback",
+  metric2:lm=>[100*Math.abs(lm[27].x-lm[23].x)/torso(lm),100*Math.abs(lm[28].x-lm[24].x)/torso(lm)],
+  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"wallangel",cat:"mobility",isNew:true,view:"front",need:UPPER,en:"Wall angels",hi:"दीवार एंजल",
+  tip:{en:"Bend elbows at shoulder height like a W, slide both arms smoothly overhead into a Y, and return.",hi:"कोहनियाँ मोड़कर हाथ कंधों के पास रखें, दोनों बाहें सीधे ऊपर उठाएँ और फिर वापस लाएँ।"},
+  levels:targets("Wall angels","दीवार एंजल",10,12,16,20,24,28),
+  low:false,rest:18,act:52,ideal:70,endCue:"wallangel",
+  metric:lm=>100*(mid(lm[11],lm[12]).y-mid(lm[15],lm[16]).y)/torso(lm),
+  live:()=>null},
+ {id:"kneeext",cat:"strength",isNew:true,view:"side",sideOn:true,alt:true,need:[23,25,27],altNeed:[[23,25,27],[24,26,28]],en:"Seated knee lift",hi:"बैठकर पैर सीधा करना",
+  tip:{en:"Sit tall on a chair. Straighten one leg out in front of you, pause briefly, lower and switch.",hi:"कुर्सी पर सीधे बैठें। एक पैर सामने पूरा सीधा उठाएँ, हल्का रुकें, नीचे रखें और पैर बदलें।"},
+  levels:targets("Seated knee lift","बैठकर पैर सीधा करना",12,16,20,24,28,32),
+  low:false,rest:115,act:148,ideal:165,endCue:"extend",
+  metric2:(lm,w)=>pair(lm,w,23,25,27),
+  live:()=>null},
+ {id:"highreach",cat:"mobility",isNew:true,view:"front",alt:true,need:UPPER,altNeed:[[11,13,15],[12,14,16]],en:"High diagonal reach",hi:"तिरछा ऊपर खिंचाव",
+  tip:{en:"Reach one arm high up and slightly across overhead, lower smoothly, then reach with the other arm.",hi:"एक हाथ ऊपर और हल्का तिरछा पूरा खींचें, धीरे नीचे लाएँ और फिर दूसरे हाथ से करें।"},
+  levels:targets("High diagonal reach","तिरछा ऊपर खिंचाव",12,16,20,24,28,32),
+  low:false,rest:55,act:130,ideal:150,endCue:"reachhigh",
+  metric2:lm=>armAngles(lm),
+  live:()=>null},
+ {id:"shrug",cat:"mobility",isNew:true,view:"front",need:[0,11,12,23,24],en:"Shoulder shrugs",hi:"कंधे उचकाना",
+  tip:{en:"Stand or sit tall. Lift both shoulders gently up toward your ears, hold a moment, and drop them relaxed.",hi:"सीधे खड़े हों या बैठें। दोनों कंधे कानों की ओर ऊपर उठाएँ, थोड़ा रुकें और ढीले छोड़ दें।"},
+  levels:targets("Shoulder shrugs","कंधे उचकाना",12,16,20,24,28,32),
+  low:true,rest:42,act:33,ideal:26,endCue:"shrug",
+  metric:lm=>100*(mid(lm[11],lm[12]).y-lm[0].y)/torso(lm),
+  live:()=>null},
+ {id:"tandem",cat:"balance",isNew:true,switchSides:true,hold:true,view:"front",need:BODY,en:"Heel-to-toe hold",hi:"सीधी रेखा संतुलन",
+  tip:{en:"Place one foot directly in front of the other with a chair nearby. Hold upright, switch halfway.",hi:"कुर्सी पास रखकर एक पैर दूसरे के बिल्कुल आगे रखें। सीधे संतुलन बनाए रखें, आधे समय में पैर बदलें।"},
+  levels:[L2("Hand on chair","कुर्सी पकड़कर",20),L2("Light touch","हल्का सहारा",30),L2("No hands","बिना सहारे",40),L2("No hands","बिना सहारे",50),L2("Arms out","बाहें फैलाकर",60),L2("Steady hold","पूरा संतुलन",75)],
+  low:false,rest:50,act:72,ideal:85,endCue:"tandem",
+  metric:lm=>stance(lm)<0.85?Math.max(0,100-lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))*3):0,
+  live:lm=>lean(mid(lm[11],lm[12]),mid(lm[23],lm[24]))>15?"tall":null},
+ {id:"chairmarch",cat:"cardio",isNew:true,view:"side",sideOn:true,alt:true,need:[11,23,25],altNeed:[[11,23,25],[12,24,26]],en:"Seated chair march",hi:"कुर्सी पर मार्च",
+  tip:{en:"Sit tall on a chair. Lift one knee up gently, lower it, and march steadily in place.",hi:"कुर्सी पर सीधे बैठें। बारी-बारी से एक-एक घुटना ऊपर उठाएँ और आराम से मार्च करें।"},
+  levels:targets("Seated chair march","कुर्सी पर मार्च",20,28,36,44,52,60),
+  low:true,rest:92,act:76,ideal:65,minMs:180,endCue:"chairmarch",
+  metric2:(lm,w)=>pair(lm,w,11,23,25),
+  live:lm=>lean(...side(lm,[11,23]))>25?"tall":null},
+ {id:"widesqueeze",cat:"strength",isNew:true,view:"front",need:UPPER,en:"Back squeeze",hi:"पीठ और कंधे सिकोड़ना",
+  tip:{en:"Reach arms wide, then pull both elbows down toward your sides while squeezing your shoulder blades together.",hi:"बाहें चौड़ी फैलाएँ, फिर दोनों कोहनियाँ नीचे लाते हुए पीठ के कंधे हल्के से मिलाएँ।"},
+  levels:targets("Back squeeze","पीठ और कंधे सिकोड़ना",12,16,20,24,28,32),
+  low:true,rest:138,act:105,ideal:85,endCue:"squeeze",
+  metric:(lm,w)=>Math.max(...pair(lm,w,11,13,15)),
+  live:()=>null}
 ];
 const OLD=[["push","Push-up","पुश-अप"],["plank","Plank","प्लैंक",1],["kick","Butt kicks","बट किक"],["dip","Chair dip","कुर्सी डिप"],["climb","Mountain climber","माउंटेन क्लाइंबर"],["wall","Wall sit","वॉल सिट",1],["situp","Sit-up","सिट-अप"],["curl","Arm curls","बाहें मोड़ना"],["wallpush","Wall push-up","दीवार पुश-अप"]];
 const EXM=Object.fromEntries([...OLD.map(([id,en,hi,h])=>[id,{id,en,hi,hold:!!h,old:1}]),...EX.map(e=>[e.id,e])]);
@@ -632,6 +773,9 @@ const routines=[
  {id:"steady",en:"Steady feet",hi:"कदम और संतुलन",ids:["step","hamcurl","abduct","balance"]},
  {id:"mobility",en:"Stretch & move",hi:"हल्का व्यायाम",ids:["lateral","open","bend","raise","hinge"]},
  {id:"front",en:"Face the phone",hi:"फ़ोन के सामने",ids:["step","open","sumo","punch","abduct","uppercut","jacks","bend","thold"]},
+ {id:"chair",en:"Chair gentle",hi:"कुर्सी पर हल्का",ids:["chairmarch","kneeext","circles","shrug","open","widesqueeze"]},
+ {id:"posture",en:"Back & posture",hi:"कमर और मुद्रा",ids:["shrug","circles","wallangel","widesqueeze","twist","hinge","highreach"]},
+ {id:"lower",en:"Lower body & balance",hi:"पैर और संतुलन",ids:["squat","calf","kickback","hamcurl","abduct","tandem","balance"]},
  {id:"full",en:"Full circuit",hi:"सभी व्यायाम",ids:EX.map(e=>e.id)}
 ];
 const DEFAULT_ON=routines[0].ids;
@@ -650,18 +794,31 @@ function selectedMoves(ids){
 }
 
 // ---------- storage ----------
-let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
+let S=null;
+const rawPrimary=localStorage.getItem(KEY);
+if(rawPrimary!=null){
+ try{S=JSON.parse(rawPrimary)}catch{
+  if(typeof loadStateSafe==="function"){const rec=loadStateSafe(localStorage,KEY);if(rec.recovered&&rec.state)S=rec.state}
+ }
+}
 if(!S){
- for(const k of Object.keys(localStorage).filter(k=>k.startsWith(KEY+":"))){try{const o=JSON.parse(localStorage[k]);
+ for(const k of Object.keys(localStorage).filter(k=>k.startsWith(KEY+":")&&k!==KEY+":lkg")){try{const o=JSON.parse(localStorage[k]);
   S??={lang:o.lang,data:{},sessions:[]};S.on??=o.on;S.rounds??=o.rounds;S.sessions.push(...(o.sessions||[]));
   for(const[id,q]of Object.entries(o.data||{})){const p=S.data[id]??={level:0,log:[]};p.level=Math.max(p.level,q.level||0);p.log.push(...(q.log||[]))}}catch{}}
 }
 if(!S){try{const o=JSON.parse(localStorage.getItem("homecoach1"));if(o.data[o.who])S={lang:o.lang,data:o.data[o.who]}}catch{}}
+if(!S&&typeof loadStateSafe==="function"){const rec=loadStateSafe(localStorage,KEY);if(rec.recovered&&rec.state)S=rec.state}
+function defaultPrefs(raw){
+ const base=typeof normalizeA11yPrefs==="function"?normalizeA11yPrefs(raw||{}):{textScale:"normal",highContrast:false,reducedMotion:false,speechRate:0.9};
+ return{...base,guidedFlow:raw?.guidedFlow!==false};
+}
 function normalize(o){
  o.lang=o.lang==="hi"?"hi":"en";
  o.on=selectedMoves(o.on);
  o.rounds=[1,2,3].includes(o.rounds)?o.rounds:1;
  o.sound=["all","chime","off"].includes(o.sound)?o.sound:"all";
+ o.remFreq=[1,2].includes(o.remFreq)?o.remFreq:1;
+ o.prefs=defaultPrefs(o.prefs);
  for(const e of EX){
   const p=o.data[e.id];
   if(p)p.level=Number.isInteger(p.level)?Math.max(0,Math.min(e.levels.length-1,p.level)):0;
@@ -677,8 +834,11 @@ if((S.v??0)<3){
  const byDay={};for(const l of logs)if(!l.used)(byDay[l.d]??=[]).push(l);
  for(const[d,ls]of Object.entries(byDay))S.sessions.push({d,t:Math.max(...ls.map(l=>l.t)),secs:0,ex:ls.map(row)});
 }
-S.v=8;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+S.v=9;
+const save=()=>{
+ if(typeof saveStateSafe==="function"){saveStateSafe(localStorage,S,KEY);return}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+};
 navigator.storage?.persist?.().catch(()=>{});
 save();
 
@@ -719,6 +879,10 @@ function tone(kind){
  if(S.sound=="off")return;
  try{
   unlockAudio();if(!actx)return;
+  if(typeof playChime==="function"){
+   const map={rep:"rep",warn:"rest",tick:"restTick",win:"complete",milestone:"milestone"};
+   if(map[kind]){playChime(actx,map[kind]);return}
+  }
   const t=actx.currentTime,playNote=(f,dt,dur,vol=.12,type="triangle")=>{
    const o=actx.createOscillator(),g=actx.createGain();
    o.type=type;o.frequency.setValueAtTime(f,t+dt);
@@ -732,51 +896,105 @@ function tone(kind){
   else if(kind=="win"){[523.25,659.25,783.99,1046.5].forEach((f,i)=>playNote(f,i*.085,.18,.13))}
  }catch{}
 }
+const voiceCoach=typeof createVoiceCoach==="function"?createVoiceCoach({
+ lang:S.lang,muted:S.sound!="all",debounceMs:2500,rate:S.prefs?.speechRate??0.9,
+ cancelFn:()=>{try{if(typeof speechSynthesis!=="undefined")speechSynthesis.cancel()}catch{}},
+ speakFn:(text,{lang,rate})=>{
+  try{
+   if(typeof speechSynthesis==="undefined")return;
+   if(speechSynthesis.speaking)speechSynthesis.cancel();
+   const u=new SpeechSynthesisUtterance(text);
+   if(lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";
+   u.rate=rate;speechSynthesis.speak(u);
+  }catch{}
+ }
+}):null;
 let lastSay=0;
 function say(t,force){
  if(S.sound!="all")return;
+ if(voiceCoach){
+  voiceCoach.setLang(S.lang);voiceCoach.setMuted(S.sound!="all");voiceCoach.setRate(S.prefs?.speechRate??0.9);
+  voiceCoach.cue(t,{priority:force?3:1});
+  return;
+ }
  if(!force&&Date.now()-lastSay<3000)return;
  lastSay=Date.now();
- try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=.95;speechSynthesis.speak(u)}catch{}
+ try{if(speechSynthesis.speaking)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(S.lang=="hi"){u.lang="hi-IN";if(hv)u.voice=hv}else u.lang="en-IN";u.rate=S.prefs?.speechRate??.95;speechSynthesis.speak(u)}catch{}
 }
-function cue(k,cls){const t=L().cue[k]??k;$("cue").textContent=t;$("cue").className=cls||"";return t}
+function cue(k,cls){
+ const t=L().cue[k]??k;
+ $("cue").textContent=t;$("cue").className=cls||"";
+ if(typeof announcePolite==="function")announcePolite($("sr-live"),t);
+ return t;
+}
 
 // ---------- native reminders (Android app) ----------
 const LN=window.Capacitor?.isNativePlatform?.()?window.Capacitor.Plugins.LocalNotifications:null,CO=window.Capacitor?.Plugins?.Coach;
-const SLOTS=[9,11,13,15,17,19,21];
+const QUIET_AFTER=20,QUIET_UNTIL=8;
+const SLOTS_1H=[8,9,10,11,12,13,14,15,16,17,18,19],SLOTS_2H=[8,10,12,14,16,18];
 const NAG=[
  ["gentle",1,"Good morning!","Your routine is ready. Shall we start?","सुप्रभात!","आज का रूटीन तैयार है। चलिए शुरू करें?"],
- ["gentle",1,"The coach is waiting","Try the Short break routine today.","कोच इंतज़ार कर रहा है","आज छोटा ब्रेक रूटीन आज़माएँ।"],
- ["firm",2,"Hmm… workout?","It's afternoon. Before lunch or after, but today.","हम्म… व्यायाम?","दोपहर हो गई। खाने से पहले या बाद में, पर आज ज़रूर।"],
+ ["gentle",1,"The coach is waiting","Try the Chair gentle or Short break routine today.","कोच इंतज़ार कर रहा है","आज कुर्सी वाला या छोटा ब्रेक रूटीन आज़माएँ।"],
+ ["firm",2,"Hmm… workout?","It's midday. Before lunch or after, but today.","हम्म… व्यायाम?","दोपहर हो गई। खाने से पहले या बाद में, पर आज ज़रूर।"],
  ["firm",2,"Still nothing?","I'm counting. Workouts today: 0. Not good.","अभी भी नहीं?","मैं गिन रहा हूँ। आज 0 व्यायाम। ये ठीक नहीं है।"],
  ["angry",3,"That's enough","Pick up the phone and start the workout. Now.","बस, बहुत हो गया","फ़ोन उठाइए, व्यायाम शुरू कीजिए। अभी।"],
  ["angry",4,"The coach is angry","The whole day is gone. Make time for a few moves.","कोच नाराज़ है","पूरा दिन निकल गया। थोड़ा समय व्यायाम के लिए निकालें।"],
- ["angry",4,"Last chance","The day is almost over. Work out now, or I'll be back tomorrow.","आख़िरी मौका","आज का दिन ख़त्म होने वाला है। अभी व्यायाम कीजिए, वरना कल फिर याद दिलाऊँगा।"]
+ ["angry",4,"Last chance before 8 PM","Quiet hours start at 8 PM. Work out now before I sign off!","रात 8 बजे से पहले आख़िरी मौका","8 बजे के बाद मैं शांत रहूँगा। अभी व्यायाम पूरा कीजिए!"]
 ];
 const BROKE=["sad",5,"Your streak broke",n=>`No workout yesterday, and your ${n}-day streak is gone. That's OK, let's start again today.`,"लड़ी टूट गई",n=>`कल व्यायाम नहीं हुआ और ${n} दिन की लड़ी टूट गई। कोई बात नहीं, आज से फिर शुरू करते हैं।`];
 const QUIT=["sad",5,"These reminders aren't working","So I'll stop sending them for now. Open the app any time and I'll be back.","याद दिलाना काम नहीं कर रहा","इसलिए अभी के लिए बंद कर रहा हूँ। ऐप खोलिए, मैं फिर से याद दिलाऊँगा।"];
 const RISK={en:n=>` 🔥 Your ${n}-day streak is on the line!`,hi:n=>` 🔥 ${n} दिन की लड़ी दाँव पर है!`};
 function remindPlan(now=new Date()){
- const out=[],done=S.sessions.some(s=>s.d==today()&&counted(s)),st=streakNow(),hi=S.lang=="hi",last=done?0:-1;
- const add=(d,hr,[ch,mood,et,eb,ht,hb],n,extra="")=>{const at=new Date(now);at.setDate(at.getDate()+d);at.setHours(hr,0,0,0);
+ const done=S.sessions.some(s=>s.d==today()&&counted(s)),st=streakNow(),freq=S.remFreq===2?2:1;
+ if(typeof buildDailyNagPlan==="function"){
+  return buildDailyNagPlan({freqHours:freq,lang:S.lang,completedToday:done,streak:st,days:7,now}).items;
+ }
+ const out=[],hi=S.lang=="hi",last=done?0:-1,slots=freq===2?SLOTS_2H:SLOTS_1H;
+ const add=(d,hr,idx,[ch,mood,et,eb,ht,hb],n,extra="")=>{const at=new Date(now);at.setDate(at.getDate()+d);at.setHours(hr,0,0,0);
+  if(at.getHours()>=QUIET_AFTER||at.getHours()<QUIET_UNTIL)return;
   const b=hi?hb:eb;
-  if(at>now)out.push({id:d*10+SLOTS.indexOf(hr)+1,at:+at,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,ch,mood,lang:S.lang})};
+  if(at>now)out.push({id:d*20+idx+1,at:+at,title:hi?ht:et,body:(typeof b=="function"?b(n):b)+extra,ch,mood,lang:S.lang})};
  for(let d=0;d<7;d++){
   const gap=d-last;
   if(gap<1)continue;
-  if(gap==4){add(d,11,QUIT);break}
-  SLOTS.forEach((hr,i)=>{
-   if(i==0&&gap==2&&st>=2)return add(d,hr,BROKE,st);
-   add(d,hr,NAG[i],0,gap==1&&st?RISK[S.lang](st):"")});
+  if(gap==4){add(d,11,0,QUIT);break}
+  slots.forEach((hr,i)=>{
+   if(i==0&&gap==2&&st>=2)return add(d,hr,i,BROKE,st);
+   add(d,hr,i,NAG[Math.min(NAG.length-1,Math.floor(i*NAG.length/slots.length))],0,gap==1&&st?RISK[S.lang](st):"")});
  }
  return out;
 }
 async function reschedule(extra){
- if(!LN||!S.remind||!CO)return;
+ if(!LN||!S.remind)return;
+ if(!CO&&typeof syncNativeReminders==="function"){
+  try{
+   const done=S.sessions.some(s=>s.d==today()&&counted(s));
+   await syncNativeReminders(LN,{lang:S.lang,completedToday:done,streak:streakNow()});
+  }catch(e){console.warn("reminders",e)}
+  return;
+ }
+ if(!CO)return;
  try{
   const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(n=>({id:n.id}))});
   await CO.schedule({items:[...remindPlan(),...(extra?[extra]:[])]});
  }catch(e){console.warn("reminders",e)}
+}
+async function snoozeReminder(){
+ const t=L();
+ if(!LN)return;
+ const at=new Date(Date.now()+30*60000);
+ const allowed=typeof isWithinAllowedHours==="function"?isWithinAllowedHours(at):(at.getHours()>=QUIET_UNTIL&&at.getHours()<QUIET_AFTER);
+ if(!allowed){
+  say(t.snoozeQuiet,true);if($("tested"))$("tested").textContent=t.snoozeQuiet;
+  return;
+ }
+ if(CO){
+  await reschedule({id:998,at:+at,title:t.testT,body:t.snoozeOk,ch:"gentle",mood:1,lang:S.lang});
+ }else if(typeof buildSnoozeNotification==="function"){
+  const item=buildSnoozeNotification({minutes:30,lang:S.lang});
+  if(!item.suppressedByQuietHours&&item.schedule)await LN.schedule({notifications:[item]});
+ }
+ say(t.snoozeOk,true);if($("tested"))$("tested").textContent=t.snoozeOk;
 }
 let blocked=false,battFree=true;
 async function enableReminders(){
@@ -802,8 +1020,9 @@ async function testReminder(){
 const APK="https://github.com/devonburnedead/homecoach/releases/latest/download/homecoach.apk";
 function setup(){
  const t=L(),el=$("setup");
- $("remset").innerHTML=LN&&S.remind?`<p class="soft" style="margin-top:16px">🔔 ${t.remOn}</p><div class="row"><button class="btn" id="test">${t.test}</button>${battFree?"":`<button class="btn" id="batt">${t.batt}</button>`}</div><p class="soft" id="tested">${battFree?"":t.battP}</p>`:"";
+ $("remset").innerHTML=LN&&S.remind?`<p class="soft" style="margin-top:16px">🔔 ${t.remOn}</p><div class="row"><button class="btn" id="test">${t.test}</button><button class="btn" id="snooze">${t.snooze}</button>${battFree?"":`<button class="btn" id="batt">${t.batt}</button>`}</div><p class="soft" id="tested">${battFree?"":t.battP}</p>`:"";
  if($("test"))$("test").onclick=testReminder;
+ if($("snooze"))$("snooze").onclick=snoozeReminder;
  if($("batt"))$("batt").onclick=()=>CO?.askBatteryFree().catch(()=>{});
  el.hidden=!!S.remind;if(S.remind)return;
  if(LN&&blocked){el.innerHTML=`<b>🔕 ${t.blockedH}</b><p class="soft">${t.blockedP}</p><button class="big" id="remind">${t.openSet}</button>`;$("remind").onclick=()=>CO?.openNotificationSettings().catch(()=>{});return}
@@ -876,12 +1095,15 @@ function renderProgress(){
  // Last 7 days strip
  const wk=[...Array(7)].map((_,i)=>{const ms=Date.now()-(6-i)*DAY,d=ymd(ms);return{d,dn:new Date(ms).getDay(),done:nOn(d)>=GOAL,now:i==6}});
  $("week").innerHTML=wk.map(x=>`<div class="wday ${x.now?"now":""}"><span>${DAYS[S.lang][x.dn]}</span><div class="wdot ${x.done?"done":""}">${x.done?"✓":""}</div></div>`).join("");
- // 4 stats
+ // 4 stats (streak with weekly rest-day grace)
  const totReps=Object.values(byDay).reduce((a,b)=>a+b.reps,0);
  const wkCount=wk.reduce((a,x)=>a+nOn(x.d),0);
+ const stGrace=typeof computeStreakWithGrace==="function"?computeStreakWithGrace(S.sessions):null;
+ const curStreak=stGrace?Math.max(streakNow(),stGrace.currentStreak):streakNow();
+ const maxStreak=stGrace?Math.max(bestStreak(),stGrace.bestStreak):bestStreak();
  $("stats").innerHTML=[
-  [`${streakNow()} 🔥`,t.streak],
-  [`${bestStreak()} 🏆`,t.bestStreak],
+  [`${curStreak} 🔥`,t.streak],
+  [`${maxStreak} 🏆`,t.bestStreak],
   [wkCount,t.nWeek],
   [totReps.toLocaleString(loc),t.totReps]
  ].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
@@ -900,6 +1122,19 @@ function renderProgress(){
   };
   drawChart();
   $("chart").onclick=e=>{const b=e.target.closest("[data-d]");if(b){selDay=b.dataset.d;drawChart()}};
+ }
+ // 28-day consistency heatmap, form trend & personal bests
+ const hmbox=$("hmbox");
+ if(hmbox){
+  if(S.sessions.length&&typeof buildHeatmap28==="function"){
+   const hm=buildHeatmap28(S.sessions);
+   const trend=typeof computeFormTrend==="function"?computeFormTrend(S.sessions):null;
+   const pbs=typeof computePersonalBests==="function"?computePersonalBests(S.sessions):{};
+   const topPB=Object.entries(pbs).filter(([id])=>EXM[id]).sort((a,b)=>b[1].bestReps-a[1].bestReps)[0];
+   const trendPill=trend&&trend.deltaPct!==0?`<span class="pill">${trend.deltaPct>0?t.trendUp(trend.deltaPct):t.trendDown(trend.deltaPct)}</span>`:"";
+   hmbox.hidden=false;
+   hmbox.innerHTML=`<div class="hm-head"><span>${t.hmTitle}</span>${trendPill}</div><div class="hm28">${hm.map(c=>`<div class="hmcell lv${c.level}" title="${c.date}: ${c.count}">${c.date.slice(8)}</div>`).join("")}</div><div class="hmmeta">${stGrace?.graceUsed?`<span>🛡️ ${t.graceNote(stGrace.graceUsed)}</span>`:""}${topPB?`<span>🏆 <b>${esc(EXM[topPB[0]][S.lang])}</b> · ${t.best} ${topPB[1].bestReps}</span>`:""}</div>`;
+  }else hmbox.hidden=true;
  }
 }
 
@@ -948,6 +1183,17 @@ function renderSettings(){
  $("q-en").className=S.lang=="en"?"on":"";
  $("q-hi").className=S.lang=="hi"?"on":"";
  $("novoice").textContent=t.novoice;$("novoice").hidden=!(S.lang=="hi"&&!hv);
+ const p=S.prefs=defaultPrefs(S.prefs);
+ if($("l-textsize"))$("l-textsize").textContent=t.textSize;
+ if($("textsize"))$("textsize").innerHTML=["normal","large","xl"].map(k=>`<button class="btn ${p.textScale==k?"on":""}" data-ts="${k}">${esc(t.textSizes[k])}</button>`).join("");
+ if($("l-vspeed"))$("l-vspeed").textContent=t.vSpeed;
+ if($("vspeed"))$("vspeed").innerHTML=["0.8","0.9","1.05"].map(k=>`<button class="btn ${Math.abs((p.speechRate??0.9)-+k)<.03?"on":""}" data-vr="${k}">${esc(t.vSpeeds[k])}</button>`).join("");
+ if($("l-a11y"))$("l-a11y").textContent=t.a11y;
+ if($("a11y"))$("a11y").innerHTML=`<button class="btn ${p.highContrast?"on":""}" data-a11y="highContrast">${p.highContrast?"✓ ":""}${esc(t.highContrast)}</button><button class="btn ${p.reducedMotion?"on":""}" data-a11y="reducedMotion">${p.reducedMotion?"✓ ":""}${esc(t.reducedMotion)}</button><button class="btn ${p.guidedFlow?"on":""}" data-a11y="guidedFlow">${p.guidedFlow?"✓ ":""}${esc(t.guidedFlow)}</button>`;
+ if($("l-remfreq"))$("l-remfreq").textContent=t.remFreq;
+ if($("remfreq"))$("remfreq").innerHTML=[1,2].map(h=>`<button class="btn ${(S.remFreq||1)==h?"on":""}" data-rf="${h}">${esc(t.remFreqs[String(h)])}</button>`).join("");
+ if($("quiet-note"))$("quiet-note").textContent=t.quietNote;
+ if(typeof applyA11yPrefs==="function"&&typeof document!=="undefined"&&document.documentElement)applyA11yPrefs(document,p);
  $("l-backup").textContent=t.backup;
  $("b-export").textContent=t.exp;$("b-import").textContent=t.imp;
  $("safety").textContent=t.safety;
@@ -970,6 +1216,10 @@ $("q-en").onclick=$("lang-en").onclick=()=>setLang("en");
 $("q-hi").onclick=$("lang-hi").onclick=()=>setLang("hi");
 $("rounds").onclick=e=>{const b=e.target.closest("[data-r]");if(b){S.rounds=+b.dataset.r;save();renderTodayCard();renderExercises();renderSettings()}};
 $("sound").onclick=e=>{const b=e.target.closest("[data-snd]");if(b){S.sound=b.dataset.snd;save();renderSettings();if(S.sound!="off")tone("rep")}};
+if($("textsize"))$("textsize").onclick=e=>{const b=e.target.closest("[data-ts]");if(b){S.prefs.textScale=b.dataset.ts;save();renderSettings()}};
+if($("vspeed"))$("vspeed").onclick=e=>{const b=e.target.closest("[data-vr]");if(b){S.prefs.speechRate=+b.dataset.vr;save();renderSettings();if(S.sound=="all")say(L().hello,true)}};
+if($("a11y"))$("a11y").onclick=e=>{const b=e.target.closest("[data-a11y]");if(b){const k=b.dataset.a11y;S.prefs[k]=!S.prefs[k];save();renderSettings()}};
+if($("remfreq"))$("remfreq").onclick=e=>{const b=e.target.closest("[data-rf]");if(b){S.remFreq=+b.dataset.rf===2?2:1;save();renderSettings();reschedule()}};
 $("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){activeCat=b.dataset.cat;renderExercises()}};
 $("presets").onclick=e=>{
  const b=e.target.closest("[data-pr]");if(!b)return;
@@ -992,9 +1242,10 @@ $("list").onclick=e=>{
  renderTodayCard();
 };
 
-// Backup export & restore
+// Backup export & restore (checksummed v2 + legacy compatible)
 $("b-export").onclick=()=>{
- const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+ const payload=typeof exportBackupJSON==="function"?exportBackupJSON(S):JSON.stringify(S,null,2);
+ const blob=new Blob([payload],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`homecoach-backup-${today()}.json`;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
  $("backup-msg").textContent=L().expOk;
@@ -1003,18 +1254,26 @@ $("b-import").onclick=()=>$("f-import").click();
 $("f-import").onchange=async e=>{
  const f=e.target.files?.[0];e.target.value="";if(!f)return;
  try{
-  const o=JSON.parse(await f.text());
-  const validRow=r=>r&&Number.isSafeInteger(r.reps)&&r.reps>=0&&
-   [r.target,r.good].every(n=>n==null||Number.isSafeInteger(n)&&n>=0);
-  if(!o?.data||typeof o.data!=="object"||Array.isArray(o.data)||!Array.isArray(o.sessions)||
-   !Object.hasOwn(T,o.lang)||!Array.isArray(o.on)||
-   !Object.values(o.data).every(p=>Array.isArray(p?.log)&&p.log.every(validRow))||
-   !o.sessions.every(x=>x&&typeof x.d==="string"&&Number.isFinite(Date.parse(x.d))&&
-    Number.isFinite(x.t)&&Array.isArray(x.ex)&&x.ex.every(r=>validRow(r)&&typeof r.id==="string")))throw 0;
-  const restored=normalize({...o,remind:S.remind,v:8});
+  const rawText=await f.text();
+  let restored=null;
+  const parsed=JSON.parse(rawText);
+  if(parsed&&parsed.checksum&&parsed.state&&typeof importBackupJSON==="function"){
+   const res=importBackupJSON(rawText,S);
+   if(!res?.state)throw 0;
+   restored=normalize({...res.state,remind:S.remind,v:8});
+  }else{
+   const o=parsed;
+   const validRow=r=>r&&Number.isSafeInteger(r.reps)&&r.reps>=0&&
+    [r.target,r.good].every(n=>n==null||Number.isSafeInteger(n)&&n>=0);
+   if(!o?.data||typeof o.data!=="object"||Array.isArray(o.data)||!Array.isArray(o.sessions)||
+    !Object.hasOwn(T,o.lang)||!Array.isArray(o.on)||
+    !Object.values(o.data).every(p=>Array.isArray(p?.log)&&p.log.every(validRow))||
+    !o.sessions.every(x=>x&&typeof x.d==="string"&&Number.isFinite(Date.parse(x.d))&&
+     Number.isFinite(x.t)&&Array.isArray(x.ex)&&x.ex.every(r=>validRow(r)&&typeof r.id==="string")))throw 0;
+   restored=normalize({...o,remind:S.remind,v:8});
+  }
   if(!confirm(L().replace))return;
-  localStorage.setItem(KEY,JSON.stringify(restored));
-  S=restored;home();reschedule();$("backup-msg").textContent=L().impOk;
+  S=restored;save();home();reschedule();$("backup-msg").textContent=L().impOk;
   $("backup-msg").scrollIntoView({block:"center"});
  }catch{$("backup-msg").textContent=L().impBad}
 };
@@ -1039,6 +1298,9 @@ function place(ids){
 
 // ---------- camera + pose engine ----------
 let landmarker=null,modelP=null,delegate="GPU",stream=null,facing="user",run=null,W=null,wl=null,loop=0;
+const poseSmoother=typeof createLandmarkSmoother==="function"?createLandmarkSmoother({minCutoff:1.0,beta:0.02,minVisibility:0.45}):null;
+const frameBudget=typeof createFrameBudget==="function"?createFrameBudget({targetFps:18}):null;
+const resGuard=typeof createResourceGuard==="function"?createResourceGuard():null;
 const cvCtx=$("cv").getContext("2d");
 const MODEL="vendor/pose_landmarker_lite.task";
 function getModel(){
@@ -1051,7 +1313,7 @@ function getModel(){
 }
 const TESTVID=new URLSearchParams(location.search).get("video");
 const TESTFPS=+new URLSearchParams(location.search).get("fps")||0;
-// Cap live detection at ~20 fps (48 ms) to cut mobile GPU heat & battery drain without losing rep fidelity.
+// Cap live detection via 18 Hz frame budget to cut mobile GPU heat & battery drain without losing rep fidelity.
 const MIN_DET_MS=TESTFPS?1000/TESTFPS:48;
 let lastDet=0,lastTs=0,detErr=0;
 async function openCam(owner){
@@ -1060,6 +1322,7 @@ async function openCam(owner){
  const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}},audio:false});
  if(W!==owner||owner.failed){next.getTracks().forEach(track=>track.stop());return}
  stream=next;
+ resGuard?.trackStream(next);
  const v=$("vid");v.srcObject=stream;await v.play();
  v.classList.toggle("mirror",facing=="user");$("cv").classList.toggle("mirror",facing=="user");
 }
@@ -1067,7 +1330,7 @@ async function wake(){
  const owner=W;
  try{
   const lock=await navigator.wakeLock?.request("screen");
-  if(owner===W)wl=lock;else lock?.release();
+  if(owner===W){wl=lock;if(lock)resGuard?.trackWakeLock(lock)}else lock?.release();
  }catch{}
 }
 document.addEventListener("visibilitychange",()=>{
@@ -1089,7 +1352,22 @@ window.onBack=()=>{
 
 const mkSub=()=>({state:"rest",armed:false,restMs:0,peakMs:0,endMs:0,smooth:null,ext:0,bad:false,liveN:0,why:null,ms:0,lastRep:0});
 const resetSubs=R=>{for(const s of R.sub){s.state="rest";s.armed=false;s.restMs=0;s.peakMs=0;s.endMs=0;s.smooth=null;s.bad=false;s.liveN=0;s.why=null}};
-const mkRun=id=>{const ex=EXM[id],l=lvl(ex);return{ex,target:l.reps,level:prog(id).level,reps:0,good:0,holdSec:0,goodSec:0,halfDone:false,lt:0,lost:0,live:false,done:false,sidePref:null,sub:[mkSub(),mkSub()]}};
+const mkRun=id=>{
+ const ex=EXM[id],l=lvl(ex);
+ let target=l.reps;
+ if(typeof computeAdaptiveTarget==="function"){
+  const inactiveDays=S.sessions.length&&typeof daysSinceLastSession==="function"?daysSinceLastSession(S.sessions):0;
+  if(S.lastCheckin||inactiveDays>=7){
+   const adapt=computeAdaptiveTarget({
+    baseTarget:l.reps,level:prog(id).level,maxLevel:ex.levels.length-1,
+    daysSinceLast:Number.isFinite(inactiveDays)?inactiveDays:0,
+    checkin:S.lastCheckin||null,moveId:id
+   });
+   if(adapt?.target>0)target=adapt.target;
+  }
+ }
+ return{ex,target,level:prog(id).level,reps:0,good:0,holdSec:0,goodSec:0,halfDone:false,lt:0,lost:0,live:false,done:false,sidePref:null,sub:[mkSub(),mkSub()]};
+};
 const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 function showCount(R,pulse=false){
  const el=$("count");
@@ -1112,7 +1390,7 @@ function cameraError(w,err){
  $("cue").hidden=false;
  cue(err.name==="NotAllowedError"?L().denied:L().fail+err.message,"bad");
  $("flip").disabled=$("pause").disabled=true;
- $("next").textContent=L().retry;$("next").disabled=false;
+ $("next").hidden=false;$("next").textContent=L().retry;$("next").disabled=false;
 }
 async function retryCamera(w){
  w.failed=false;$("next").disabled=true;cue(L().loading);
@@ -1130,7 +1408,7 @@ async function start(ids){
  const t=L();show("cam");
  const w=W={ids,i:0,cd:0,t0:0,done:[],iv:0,autoT:0,seen:new Set,paused:false,pausedAt:0,pauseMs:0};
  run=mkRun(ids[0]);
- $("quit").textContent=t.end;$("next").textContent=ids.length>1?t.next:t.last;
+ $("quit").textContent=t.end;$("next").hidden=false;$("next").textContent=ids.length>1?t.next:t.last;
  $("name").textContent="";$("time").textContent="";$("step").textContent="";$("count").textContent="";
  $("progfill").style.transform="scaleX(0)";$("progfill").classList.remove("done");$("next").classList.remove("ready");
  $("stage").classList.remove("lost");$("pauseov").hidden=true;$("cd").hidden=true;$("cue").hidden=false;
@@ -1146,21 +1424,26 @@ async function start(ids){
 }
 function intro(first){
  const t=L(),w=W,ex=run.ex,l=lvl(ex);
+ poseSmoother?.reset();
+ voiceCoach?.resetSet();
  w.cd=first?15:w.seen.has(ex.id)?7:12;w.seen.add(ex.id);run.live=false;
  $("name").textContent=ex[S.lang];showCount(run);$("step").textContent=t.stepOf(w.i+1,w.ids.length);
- $("next").textContent=t.go;$("next").classList.remove("ready");
+ $("next").hidden=false;$("next").disabled=!!w.paused;$("next").textContent=t.go;$("next").classList.remove("ready");
  $("stage").classList.remove("lost");
+ const warmTip=first&&S.prefs?.guidedFlow&&typeof WARMUP_STEPS!=="undefined"?`<div class="h">${t.warmupTag}: ${esc(WARMUP_STEPS[0][S.lang])}</div>`:"";
  $("cd").hidden=false;
- $("cd").innerHTML=`<div class="h">${t.upNext}</div><div class="demo" id="cdv"></div><div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":" · "+esc(l.name)}</div><div class="t">${esc(ex.tip[S.lang])}</div><div class="h">${run.target} ${unit(ex,run.target)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div>`;
+ $("cd").innerHTML=`<div class="h">${t.upNext}</div>${warmTip}<div class="demo" id="cdv"></div><div class="x">${esc(ex[S.lang])}${l.name==ex[S.lang]?"":" · "+esc(l.name)}</div><div class="t">${esc(ex.tip[S.lang])}</div><div class="h">${run.target} ${unit(ex,run.target)} · ${t.view[ex.view]}</div><div class="n" id="cdn">${w.cd}</div><div class="restctl"><button class="btn" id="cd-more">${t.moreRest}</button><button class="btn" id="cd-skip">${t.go}</button></div>`;
+ if($("cd-more"))$("cd-more").onclick=()=>{if(!W||!W.cd)return;W.cd+=15;if($("cdn"))$("cdn").textContent=W.cd};
+ if($("cd-skip"))$("cd-skip").onclick=()=>{if(W&&W.cd)go()};
  play($("cdv"),ex.id);
  $("cue").hidden=true;
  cvCtx.clearRect(0,0,$("cv").width,$("cv").height);
  say(`${ex[S.lang]}. ${t.view[ex.view]}.`,true);
 }
 function go(){
- const w=W,t=L();w.cd=0;$("cd").hidden=true;stop($("cdv"));$("cd").innerHTML="";
+ const w=W;w.cd=0;poseSmoother?.reset();$("cd").hidden=true;stop($("cdv"));$("cd").innerHTML="";
  $("cue").hidden=false;run.live=true;run.lt=0;
- $("next").textContent=t.skip;
+ $("next").hidden=true;$("next").disabled=true;
  tone("rep");say(cue("go"),true);
 }
 function second(){
@@ -1173,7 +1456,7 @@ function second(){
 }
 function setPauseIcon(paused){
  $("pause").setAttribute("aria-label",paused?L().resume:L().pause);
- $("next").disabled=paused;
+ $("next").disabled=paused||(!W?.cd&&!run?.done&&!W?.failed);
  $("flip").disabled=paused||!!W?.flipping;
  $("pauseico").innerHTML=paused?'<polygon points="7,5 19,12 7,19"/>':'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>';
 }
@@ -1188,6 +1471,7 @@ function advanceRun(){
 function completeRun(){
  const w=W,R=run;if(!w||!R||!R.live||R.done)return;
  R.live=false;R.done=true;
+ $("next").hidden=false;$("next").disabled=!!w.paused;
  $("next").textContent=w.i===w.ids.length-1?L().last:L().next;
  R.reps=Math.min(R.reps,R.target);R.good=Math.min(R.good,R.reps);
  showCount(R,true);
@@ -1212,6 +1496,7 @@ $("next").onclick=()=>{
  }
  if(!w.t0)return;
  if(w.cd)return go();
+ if(!run?.done)return;
  advanceRun();
 };
 
@@ -1228,13 +1513,17 @@ function draw(lm,color){
 function tick(g){
  if(!W||g!=loop)return;
  const v=$("vid"),now=performance.now();
- // Efficiency: skip MediaPipe inference when hidden, paused, or during countdown overlay.
- const shouldDetect=!document.hidden&&!W.paused&&!W.flipping&&!W.cd&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0&&landmarker&&(now-lastDet>=MIN_DET_MS);
+ // Efficiency: skip MediaPipe inference when hidden, paused, countdown active, or outside 18Hz frame budget.
+ const budgetOk=TESTFPS?(now-lastDet>=MIN_DET_MS):(frameBudget?frameBudget.shouldRun(now):(now-lastDet>=MIN_DET_MS));
+ const shouldDetect=!document.hidden&&!W.paused&&!W.flipping&&!W.cd&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0&&landmarker&&budgetOk;
  if(shouldDetect){
   lastDet=now;AR=v.videoWidth/v.videoHeight;
   const ts=Math.max(lastTs+1,Math.round(now));lastTs=ts;
-  try{const r=landmarker.detectForVideo(v,ts);detErr=0;step(r.landmarks?.[0],r.worldLandmarks?.[0])}
-  catch(e){
+  try{
+   const r=landmarker.detectForVideo(v,ts);detErr=0;
+   const sm=poseSmoother&&r.landmarks?.[0]?poseSmoother.filter(r.landmarks[0],now):r.landmarks?.[0];
+   step(sm,r.worldLandmarks?.[0]);
+  }catch(e){
    if(++detErr>=3&&delegate=="GPU"){detErr=0;delegate="CPU";const old=landmarker;landmarker=null;modelP=null;try{old.close()}catch{}getModel().catch(()=>cue(L().fail+e.message,"bad"))}
   }
  }
@@ -1247,8 +1536,9 @@ function scoreRep(R,bad,why){
  if(R.reps>=R.target){completeRun();return}
  showCount(R,true);
  cue(bad?why:"good",bad?"bad":"good");
- tone(bad?"warn":"rep");
- say(R.target>20?String(R.reps):R.reps+". "+L().cue[bad?why:"good"],true);
+ const hitMilestone=Boolean(voiceCoach&&!bad&&voiceCoach.onRep(R.reps,R.target)?.spoken);
+ tone(bad?"warn":hitMilestone?"milestone":"rep");
+ if(!hitMilestone)say(R.target>20?String(R.reps):R.reps+". "+L().cue[bad?why:"good"],true);
 }
 
 function updateSub(R,sub,raw,gap,now,lm){
@@ -1362,6 +1652,9 @@ function step(lm,w){
 function stopCam(){
  const w=W;W=null;if(w){clearInterval(w.iv);clearTimeout(w.autoT)}
  stop($("cdv"));
+ poseSmoother?.reset();
+ frameBudget?.reset();
+ resGuard?.cleanupAll();
  releaseCamera();
  try{wl?.release()}catch{}wl=null;
  try{speechSynthesis.cancel()}catch{}
@@ -1423,9 +1716,27 @@ function finish(){
  </div>
  ${Object.keys(per).length?`<div class="dcard">${Object.values(per).map(x=>{const isPB=prevBest[x.ex.id]>0&&x.bestSet>prevBest[x.ex.id];return`<div class="erow"><span>${esc(x.ex[S.lang])}${isPB?`<span class="pb">★ ${t.newBest}</span>`:""}</span><span>${x.reps}/${x.target} ${unit(x.ex,x.reps)} <span class="st">${"★".repeat(stars(x.good,x.reps,x.target))}</span></span></div>`}).join("")}</div>`:""}
  ${ups.length?`<div class="up">🎉 ${t.levelUp}<br>${ups.map(e=>`${esc(e[S.lang])}: ${esc(lvl(e).name)}, ${lvl(e).reps} ${unit(e,lvl(e).reps)}`).join("<br>")}</div>`:`<p class="soft" style="margin:14px 0">${t.keep}</p>`}
+ ${S.prefs?.guidedFlow&&typeof COOLDOWN_STEPS!=="undefined"?`<div class="cooldown"><b>🧘 ${t.cooldownTitle}</b>${COOLDOWN_STEPS.map(c=>esc(c[S.lang])).join(" · ")}</div>`:""}
+ <div class="checkin" id="checkin">
+   <h3>${t.checkinQ}</h3>
+   <div class="row" id="ci-effort">${["easy","good","hard"].map(k=>`<button class="btn" data-eff="${k}">${esc(t.effort[k])}</button>`).join("")}</div>
+   <p class="soft" style="margin-top:8px">${t.painQ}</p>
+   <div class="row" id="ci-pain">${(typeof PAIN_AREAS!=="undefined"?PAIN_AREAS:["knees","shoulders","back","ankles"]).map(k=>`<button class="btn" data-pain="${k}">${esc(t.pain[k])}</button>`).join("")}</div>
+   <p class="soft" id="ci-msg" style="margin-top:8px"></p>
+ </div>
  <button class="big" id="back" style="margin-top:8px">${t.finish}</button>`;
  if(ups.length||real)tone("win");
  say(ups.length?t.levelUp:headline,true);
+ const ci={effort:S.lastCheckin?.effort||"good",pain:[]};
+ const renderCheckin=()=>{
+  const effEl=$("ci-effort"),painEl=$("ci-pain"),msgEl=$("ci-msg");
+  if(!effEl||!painEl)return;
+  effEl.querySelectorAll("[data-eff]").forEach(b=>b.classList.toggle("on",b.dataset.eff===ci.effort));
+  painEl.querySelectorAll("[data-pain]").forEach(b=>b.classList.toggle("on",ci.pain.includes(b.dataset.pain)));
+  if(msgEl&&typeof summarizeCheckin==="function")msgEl.textContent=summarizeCheckin(ci,S.lang);
+ };
+ if($("ci-effort"))$("ci-effort").onclick=e=>{const b=e.target.closest("[data-eff]");if(!b)return;ci.effort=b.dataset.eff;S.lastCheckin={...ci,t:Date.now()};save();renderCheckin()};
+ if($("ci-pain"))$("ci-pain").onclick=e=>{const b=e.target.closest("[data-pain]");if(!b)return;const k=b.dataset.pain;ci.pain=ci.pain.includes(k)?ci.pain.filter(x=>x!==k):[...ci.pain,k];S.lastCheckin={...ci,t:Date.now()};save();renderCheckin()};
  $("back").onclick=home;
 }
 

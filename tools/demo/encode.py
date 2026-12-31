@@ -13,7 +13,10 @@ MOVES = {"march": (["f_march"], 6), "raise": (["f_raise"], 0), "squat": (["f_sq1
          "punch": (["f_punch"], 10), "step": (["f_st1", "f_st2"], 10), "jacks": (["f_jk1", "f_jk2"], 0),
          "bend": (["f_bend"], 18), "hinge": (["f_bow"], 31), "stand": (["f_bow"], 0),
          "press": (["f_press"], 28), "hamcurl": (["f_hamcurl"], 13), "open": (["f_open"], 33), "lunge": (["f_lunge"], 20), "balance": (["f_balance"], 24),
-         "uppercut": (["f_uppercut"], 12), "cross": (["f_cross"], 14), "sumo": (["f_sumo"], 30), "abduct": (["f_abduct"], 14)}
+         "uppercut": (["f_uppercut"], 12), "cross": (["f_cross"], 14), "sumo": (["f_sumo"], 30), "abduct": (["f_abduct"], 14),
+         "calf": (["f_calf"], 24), "circles": (["f_circles"], 14), "twist": (["f_twist"], 16), "kickback": (["f_kickback"], 14),
+         "wallangel": (["f_wallangel"], 32), "kneeext": (["f_kneeext"], 15), "highreach": (["f_highreach"], 14),
+         "shrug": (["f_shrug"], 26), "tandem": (["f_tandem"], 20), "chairmarch": (["f_chairmarch"], 12), "widesqueeze": (["f_widesqueeze"], 28)}
 only = set(sys.argv[3:])
 for mid, (dirs, key) in MOVES.items():
     if only and mid not in only:
